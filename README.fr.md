@@ -1,5 +1,7 @@
 # Kuprea 1.0.0
 
+*[English version](README.md)*
+
 **Combien de cuivre devient un déchet parce que le courant est coupé ?** Kuprea mesure l'effet des
 coupures de courant, du secours diesel et du solaire sur la production et le seuil de rentabilité
 d'une mine. La bonne roche jetée à cause du courant est le « minerai fantôme ».
