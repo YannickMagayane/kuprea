@@ -1,0 +1,192 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[english]{babel}
+\usepackage{kuprea}
+\input{chiffres_en}
+\hypersetup{pdftitle={Power outages, cut-off grade and maintenance timing in copper mines},pdfauthor={Yannick Magayane}}
+\fancyhead[L]{\sffamily\footnotesize Preprint, not peer reviewed}
+\fancyhead[R]{\sffamily\footnotesize Magayane, 2026}
+\fancyfoot[C]{\sffamily\footnotesize\thepage}
+\begin{document}
+\entete{Research article}
+{Power outages, cut-off grade and maintenance timing in copper mines: a decision method motivated by the Democratic Republic of the Congo}
+{\textbf{Status}\\Preprint, not peer reviewed\\[2mm]\textbf{Version}\\1.0, 16 December 2026\\[2mm]\textbf{Software}\\Kuprea 1.0.0, Apache 2.0\\[2mm]\textbf{Data}\\Public and simulated data; no data from a Congolese mine}
+{Yannick Magayane}{Independent researcher}
+{Abstract}
+{Copper mines in the Democratic Republic of the Congo (DRC) lose production to an unreliable power grid. At Kamoa-Kakula, the operator estimated that 36,000 tonnes of copper were lost in the first nine months of 2024, or \rPerteKamoa\% of potential output. This study asks whether outages also change which rock is worth processing, and whether maintenance can be timed to reduce their cost. We link lost capacity and backup energy to the cut-off grade, then apply the method to simulated mines and to a real copper deposit. With the published Kamoa-Kakula loss and 35\% fixed costs, between \rKamoaQuatre\% and \rKamoaSept\% of the profitable copper of this deposit falls below the new cut-off, depending on the initial cut-off. The effect is negligible in rich, homogeneous ore. We also propose an adaptive method that learns the local rhythm of outages. On \rCalendriers{} South African load-shedding schedules, its daily two-hour maintenance window covers \rKuprea{} hours of outage, against \rRegle{} for the best simple rule and \rMaxi{} for perfect foresight. These results support a four-step decision tool, which still has to be tested with data from a real mine.}
+{\textbf{Keywords:} copper mining; power outages; cut-off grade; maintenance scheduling; online learning; Democratic Republic of the Congo}
+
+\section{Introduction}
+\subsection{The problem in Congolese mines}
+Copper and cobalt production in the DRC required an estimated 1,699~MW of electricity in 2025, and mining consumes more than half of the electricity produced in the country \cite{lubenga2026}. Supply does not follow. The electricity deficit of the copper-cobalt belt was reported at 900~MW in 2016 and 1,300~MW in 2021, and it limits the production capacity of mining companies despite their diesel generators \cite{lubenga2026}. An earlier study reported that only about 461.7~MW of the roughly 900~MW of power capacity in Katanga was available \cite{imasiku2020}.
+
+Mining companies and the government describe the same problem:
+\begin{itemize}
+\item In January 2014, the government asked miners to postpone expansion projects that required more energy, and rationed the available power \cite{bloomberg2014}.
+\item Katanga Mining was \enquote{severely disrupted} by power disruptions in 2012, which caused 67 days of lost production \cite{glencore2013}.
+\item At Kamoa-Kakula, about 36,000 tonnes of copper were lost to intermittent power in the first nine months of 2024, while 303,328 tonnes were produced \cite{ivanhoe2024q3}.
+\item By the end of 2024, Kamoa-Kakula had installed more than 190~MW of diesel backup \cite{ivanhoe2025}. A trade publication reports that generator power in the DRC cost more than US\$0.80 per kWh in 2026 \cite{eta2026}.
+\end{itemize}
+
+These sources measure lost tonnes. They do not say whether outages also change \emph{which} rock is worth processing.
+
+\begin{table*}[t]
+\caption{Data used in this study and what each source can and cannot show.}\label{tab:data}
+\small\begin{tabularx}{\textwidth}{@{}p{30mm}p{17mm}LL@{}}\toprule
+Source & Nature & Content & Limit\\\midrule
+Simulated mines & Simulated & Three fictional mines, 2006 to 2026, \rLignesTotal{} million rows in total, including plant data per minute & Checks the measurement method only\\
+KD deposit \cite{espinoza2013} & Real & Arizona, USA: \rKdBlocs{} blocks, \rKdCuivre{} with copper, mean grade \rKdTeneur\% & Grades below 0.3\% appear to have been removed\\
+Load shedding \cite{kane2026} & Real & South Africa: \rZones{} areas, \rCalendriers{} distinct schedules, \rDistributeurs{} utilities, \rJours{} days & Scheduled outages, not observed ones\\
+Company reports \cite{ivanhoe2024q3,glencore2013} & Real & Production lost to power disruptions in the DRC & Estimated by the companies\\\bottomrule
+\end{tabularx}\end{table*}
+
+\subsection{Related work and research gap}
+Power shortages reduce the revenue of Indian manufacturers by 5 to 10\% on average \cite{allcott2016}, and unreliable supply is associated with lower sales in 14 African countries \cite{cole2018}. In East Africa, generators offset losses during outages, but they only pay off if outages are severe enough \cite{kupzig2023}. These studies do not deal with ore selection.
+
+The cut-off grade is the copper content below which rock is not worth processing. Lane showed that it depends on the capacity that limits production \cite{lane1964}; later work has refined and reviewed this theory \cite{goycoolea2021,asad2016}. Other studies have examined variable plant capacity \cite{abdollahisharif2012}, carbon pricing \cite{rijsdijk2022}, grinding energy \cite{hekmat2025} and the link between capacity and reserves \cite{guzman2026}.
+
+On the operations side, a Zimbabwean mine aligned its shifts with the schedule of its power utility \cite{ngoroyemoto2022}, and unplanned outages in South Africa have been forecast with machine learning \cite{sivhugwana2025}.
+
+We ran 23 queries on OpenAlex, completed by web searches. To our knowledge, no published work directly connects power outages, backup energy and the cut-off grade of a mine, or evaluates outage forecasts by the maintenance time they save. This is not proof of novelty: mostly abstracts were read, and patents and internal reports were not searched.
+
+\subsection{Research questions and hypotheses}
+The main question is: \emph{how do power outages change the value of ore, and which decisions can reduce their cost?} We test three hypotheses, which were not preregistered:
+\begin{description}[leftmargin=0pt]
+\item[H1.] An outage costs more capacity than its duration alone, because the plant must restart.
+\item[H2.] Outages raise the cut-off grade enough to turn more than 1\% of profitable copper into waste.
+\item[H3.] Past outages are enough to choose a better maintenance window than simple rules, even for a utility never seen before.
+\end{description}
+
+\section{Data}
+Table~\ref{tab:data} separates real data from simulated data.
+
+
+The simulated mines have different grids and backup systems. A restart time of 60 minutes and a temporary drop in copper recovery are built into the simulator. The size of this drop (4.5 points) follows an incident at the Mufulira concentrator in Zambia, which was not a power outage \cite{ngandu2001}.
+
+The outage data run from 8 July 2022 to 25 March 2024. Areas with identical schedules were reduced to one, so that the same schedule is not counted twice.
+
+\section{Methods}
+\begin{figure*}[t]\centering\includegraphics[width=.94\textwidth]{figures/simulation_en}
+\caption{Simulated mines. \textbf{a}, Capacity lost by cause. \textbf{b}, Plant throughput after power returns; shaded bands show 95\% confidence intervals.}\label{fig:sim}\end{figure*}
+
+\subsection{Cut-off grade with outages}
+Fixed costs, such as wages, are paid even when the plant is stopped. When the plant limits production, fewer tonnes carry these costs. Following Lane's reasoning for a plant-limited mine \cite{lane1964}, we write the break-even cut-off grade as
+\begin{equation}
+g=\frac{c\left(1-\varphi+\varphi/A\right)+e}{P\,r},\label{eq:cutoff}
+\end{equation}
+where $c$ is the cost per tonne of ore with stable power, $\varphi$ the share of fixed costs, $A$ the available share of capacity, $e$ the extra cost of backup energy per tonne, $P$ the copper price and $r$ the recovery. Without backup cost and with constant recovery, the relative rise is
+\begin{equation}
+\frac{g}{g_0}-1=\varphi\left(\frac{1}{A}-1\right),\label{eq:rise}
+\end{equation}
+where $g_0$ is the cut-off with stable power ($A=1$, $e=0$). If the plant does not limit production, the fixed-cost term does not apply and $\varphi$ must be set to 0.
+
+\subsection{Ghost ore}
+We call \emph{ghost ore} the rock whose grade lies between $g_0$ and $g$: profitable with stable power, but not with outages. We report its copper as a share of all copper above $g_0$.
+
+\subsection{Capacity loss}
+In the simulated mines, the reference throughput is measured more than six hours after any outage, in the same mine and year. The loss is split into three parts: during the outage, during restart, and through lower recovery. Only days with ore waiting at the plant are used.
+
+For the DRC, we derive the loss from published figures. For Kamoa-Kakula, it is $36{,}000/(303{,}328+36{,}000)=\rPerteKamoa\%$. For Katanga Mining, it is $67/366=\rPerteKatanga\%$.
+
+\begin{figure*}[t]\centering\includegraphics[width=.94\textwidth]{figures/gisement_en}
+\caption{Real KD deposit. \textbf{a}, Tonnage by copper grade. \textbf{b}, Ghost copper against capacity lost, for four initial cut-offs and 35\% fixed costs. Dotted lines mark the losses derived from company reports in the DRC.}\label{fig:kd}\end{figure*}
+
+\begin{table*}[t]
+\caption{Scenario: losses published in the DRC applied to the KD deposit. The last four columns give ghost copper as a percentage of profitable copper, for four initial cut-offs. These values are not estimates for the two Congolese mines, whose ore is different.}\label{tab:scenario}
+\small\centering\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Published loss & Capacity lost (\%) & Fixed costs & Cut-off rise (\%) & 0.4\% & 0.5\% & 0.6\% & 0.7\%\\\midrule
+\rTableScenario\bottomrule\end{tabular}\end{table*}
+
+\subsection{Adaptive prediction of outages}
+Every day at 6~p.m., the mine chooses a two-hour maintenance window for the next day. The score is the number of outage hours that fall inside this window.
+
+Utilities repeat their schedules in different ways. Our method therefore follows 31 rules at the same time: one repeats the same day of previous months, and the others repeat cycles of 2 to 31 days. For each area, it applies the rule with the best total score over the last 60 known days. This belongs to the family of online learning methods that track the best expert \cite{herbster1998}. It needs no prior training and no official schedule.
+
+\subsection{Evaluation}
+The test period runs from 1 October 2023 to 25 March 2024 (\rJoursExamen{} days). Methods are compared with a random window, the previous day, the same weekday, the same day of the month, and perfect foresight. We also train a gradient boosting model \cite{friedman2001,pedregosa2011}; it is always judged on a utility excluded from its training.
+
+Confidence intervals (95\%) resample entire weeks, because neighboring days are similar \cite{kunsch1989}. Automated tests check that no future information is used.
+
+\section{Results}
+\begin{figure*}[t]\centering\includegraphics[width=.96\textwidth]{figures/prevision_en}
+\caption{Outage hours covered by a two-hour daily maintenance window in South Africa. \textbf{a}, All schedules, with 95\% confidence intervals. \textbf{b}, By utility, with the number of schedules in brackets.}\label{fig:pred}\end{figure*}
+
+\subsection{Capacity loss in the simulated mines}
+The three mines lose \rPerteA\%, \rPerteB\% and \rPerteC\% of their capacity (Fig.~\ref{fig:sim}a). Restart and lower recovery add \rRedemMin{} to \rRedemMax{} points to the loss during the outages. The method thus recovers the restart time placed in the simulator (Fig.~\ref{fig:sim}b). This validates the measurement, but it is not evidence about real mines.
+
+
+\subsection{Value and cost of backup power}
+In the simulation, backup power preserves a margin of about US\$\rMarge{} million for US\$\rSurcout{} million of extra energy cost, excluding the purchase of equipment. It is therefore worth using on average, but not for all rock. At US\$0.80 per kWh and \rKwhTonne{} kWh per tonne, the cut-off based on variable costs rises from \rSeuilReseau\% to \rSeuilDiesel\% copper. If only rock between these two grades is available, waiting for the grid is the better choice.
+
+\subsection{Ghost ore}
+In the simulated mines, ghost ore is negligible: about \rFantomeSimTonnes{} tonnes of copper, or \rFantomeSimPart\% of profitable copper, with 35\% fixed costs. Their ore is rich, and little of it lies near the cut-off. Delayed production matters far more (about US\$\rRetard{} million of margin), although this copper remains in the ground.
+
+In a theoretical deposit with lognormal grades and the same mean, ghost ore exceeds 1\% once \rBasculeDisperse\% of capacity is lost if grades are highly dispersed, \rBasculeMoyen\% if moderately dispersed, and \rBasculeHomogene\% if homogeneous.
+
+The real KD deposit confirms the role of the cut-off (Fig.~\ref{fig:kd}, Table~\ref{tab:scenario}). With the Kamoa-Kakula loss and 35\% fixed costs, the cut-off rises by \rHausseKamoa\%. Ghost ore then represents \rKamoaQuatre\% of profitable copper for an initial cut-off of 0.4\%, but \rKamoaSix\% at 0.6\% and \rKamoaSept\% at 0.7\%.
+
+
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/dashboard_en}
+\caption{Screenshot of the interactive dashboard. The user changes the capacity loss, costs and prices, and sees the new cut-off on the real KD deposit.}\label{fig:dash}\end{figure}
+
+\subsection{Predicting outages}
+The adaptive method covers \rKuprea{} hours of outage per day (95\% interval: \rKupreaBas{} to \rKupreaHaut), or \rPartMax\% of the best possible result (Fig.~\ref{fig:pred}a). The best simple rule covers \rRegle{} hours. The gain is \rGain{} hours per day (\rGainBas{} to \rGainHaut).
+
+
+Gradient boosting reaches only \rBoosting{} hours on unseen utilities, less than the simple monthly rule: it learns the rhythm of the training utilities. The adaptive method equals or approaches the best simple rule in every utility, and clearly exceeds it in Nelson Mandela Bay, whose cycle is neither weekly nor monthly (Fig.~\ref{fig:pred}b).
+
+The result also holds from January to September 2023 (\rAutreKuprea{} hours, against \rAutreRegle{} for the monthly rule and \rAutreMaxi{} at best) and for a four-hour window (\rQuatreKuprea, \rQuatreRegle{} and \rQuatreMaxi{} hours). Memories of 30, 60 and 90 days give the same score to two decimals.
+
+\subsection{Verdict on the hypotheses}
+Table~\ref{tab:verdict} summarizes the evidence.
+\begin{table}[!ht]
+\caption{Verdict on each hypothesis.}\label{tab:verdict}
+\small\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}p{19mm}L@{}}\toprule
+ & Verdict & Evidence\\\midrule
+H1 & Not yet tested on real data & Found in the simulation, where it had been placed\\
+H2 & Partly supported & False for rich, homogeneous ore; true in KD for cut-offs of 0.6\% or more\\
+H3 & Supported in South Africa & Better than simple rules on average, without prior training; not tested in the DRC\\\bottomrule
+\end{tabularx}\end{table}
+
+\section{Proposed solution}
+Kuprea does not repair the grid. It helps a mine make better decisions while outages last, in four steps:
+\begin{enumerate}
+\item \textbf{Measure.} From a daily Excel or CSV file, estimate the tonnes lost per hour without grid power, with a confidence interval.
+\item \textbf{Correct.} Recalculate the cut-off grade with Equation~\ref{eq:cutoff}.
+\item \textbf{Choose.} Compare the cost of diesel with the margin of the available ore, then run the generators or wait.
+\item \textbf{Schedule.} Place maintenance in the window most likely to be without power.
+\end{enumerate}
+
+The first two steps are automated in a program that reads the file of a mine. The third is supported by the cut-off formula and the dashboard (Fig.~\ref{fig:dash}). The fourth is implemented as a research module and is not yet connected to the program.
+
+
+For a plant processing 10~million tonnes per year without backup, with daily two-hour maintenance, the adaptive method would save about \rHeuresGagnees{} more operating hours per year than the monthly rule. At the mean KD grade, this represents about \rCuivreGagne{} tonnes of contained copper. This is an order of magnitude, not a forecast.
+
+\section{Discussion}
+Outages have two effects that must not be confused. Lost production is large and visible, but the copper stays in the ground. Ghost ore is smaller, but the rock may be sent to waste permanently. Its size depends on how much rock lies near the cut-off, not on the outages alone. A rich mine should therefore first reduce its downtime, whereas a mine working close to its cut-off should also check its ore selection.
+
+The prediction results suggest a practical lesson: recognizing the local rhythm was more useful than a more complex model. They also set a condition. The method only helps if outages follow some rhythm, and a mine that receives a reliable schedule should simply use it.
+
+\subsection{Limitations}
+\begin{itemize}
+\item \textbf{No mine data.} No Congolese mine has provided operating data. The DRC figures come from company reports and cannot be checked independently.
+\item \textbf{Different places.} The deposit is in Arizona and the outages are South African. Nothing yet shows that outages in the DRC follow a regular rhythm.
+\item \textbf{Scheduled outages.} The outage data describe the schedule, not what actually happened. Sudden failures will be harder to predict.
+\item \textbf{Design after inspection.} The adaptive method was designed after seeing the errors of the boosting model on the test period. The check on 2023 reduces this risk but does not remove it.
+\item \textbf{Simplified economics.} The model ignores cobalt, the time value of money, stockpiling of low-grade ore and equipment purchases. The 35\% share of fixed costs is an assumption.
+\item \textbf{Bottleneck.} Equation~\ref{eq:cutoff} only applies if the plant limits production, which must be checked for each mine.
+\item \textbf{Diesel price.} The value of US\$0.80 per kWh comes from a single secondary source.
+\end{itemize}
+
+\section{Conclusion}
+Power outages cost copper mines more than lost hours: they can also change which rock is worth processing. In the real deposit studied, the loss published for Kamoa-Kakula would turn \rKamoaQuatre\% to \rKamoaSept\% of profitable copper into ghost ore, depending on the cut-off. An adaptive method that learns the rhythm of outages reached \rPartMax\% of the best possible maintenance timing on South African schedules. The next step is to test the four-step method with several months of data from a mine in the DRC.
+
+\section*{Data and code availability}
+The code, notebooks and aggregated results are in the Kuprea repository (\url{https://github.com/YannickMagayane/kurpea}), which is private at the time of writing. The KD file and the load-shedding data are not redistributed; a script downloads them from their original sources. The load-shedding data are licensed for non-commercial use only.
+
+\section*{Declarations}
+\textbf{Competing interests.} The author plans to offer services based on Kuprea.
+\textbf{Use of AI tools.} An AI assistant (Claude, Anthropic) was used to write code, search the literature and draft this text. The author is responsible for the content.
+
+\printbibliography
+\end{document}
