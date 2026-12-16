@@ -533,34 +533,124 @@
     "seuil 0,7 %": 7.323473722
    },
    {
-    "perte publiée": "Katanga Mining 2012",
-    "capacité perdue (%)": 18.30601093,
+    "perte publiée": "KCC 2012",
+    "capacité perdue (%)": 18.31739526,
     "coûts fixes": "20%",
-    "hausse du seuil (%)": 4.481605351,
+    "hausse du seuil (%)": 4.485017422,
     "seuil 0,4 %": 0.1072604263,
     "seuil 0,5 %": 0.7326309835,
     "seuil 0,6 %": 2.275416912,
     "seuil 0,7 %": 5.214747296
    },
    {
-    "perte publiée": "Katanga Mining 2012",
-    "capacité perdue (%)": 18.30601093,
+    "perte publiée": "KCC 2012",
+    "capacité perdue (%)": 18.31739526,
     "coûts fixes": "35%",
-    "hausse du seuil (%)": 7.842809365,
+    "hausse du seuil (%)": 7.848780488,
     "seuil 0,4 %": 0.2532463962,
     "seuil 0,5 %": 1.221884234,
     "seuil 0,6 %": 4.25500065,
     "seuil 0,7 %": 9.951483546
    },
    {
-    "perte publiée": "Katanga Mining 2012",
-    "capacité perdue (%)": 18.30601093,
+    "perte publiée": "KCC 2012",
+    "capacité perdue (%)": 18.31739526,
     "coûts fixes": "50%",
-    "hausse du seuil (%)": 11.20401338,
+    "hausse du seuil (%)": 11.21254355,
     "seuil 0,4 %": 0.4391399157,
     "seuil 0,5 %": 1.884282193,
     "seuil 0,6 %": 6.766712642,
     "seuil 0,7 %": 14.65667048
+   },
+   {
+    "perte publiée": "KCC 2013",
+    "capacité perdue (%)": 21.98630137,
+    "coûts fixes": "20%",
+    "hausse du seuil (%)": 5.636523266,
+    "seuil 0,4 %": 0.1495483082,
+    "seuil 0,5 %": 0.872423143,
+    "seuil 0,6 %": 2.964955275,
+    "seuil 0,7 %": 6.877824401
+   },
+   {
+    "perte publiée": "KCC 2013",
+    "capacité perdue (%)": 21.98630137,
+    "coûts fixes": "35%",
+    "hausse du seuil (%)": 9.863915716,
+    "seuil 0,4 %": 0.3497996863,
+    "seuil 0,5 %": 1.600918336,
+    "seuil 0,6 %": 5.840853633,
+    "seuil 0,7 %": 12.68172299
+   },
+   {
+    "perte publiée": "KCC 2013",
+    "capacité perdue (%)": 21.98630137,
+    "coûts fixes": "50%",
+    "hausse du seuil (%)": 14.09130817,
+    "seuil 0,4 %": 0.6298276352,
+    "seuil 0,5 %": 2.657460067,
+    "seuil 0,6 %": 8.811193816,
+    "seuil 0,7 %": 18.94383862
+   },
+   {
+    "perte publiée": "KCC 2014",
+    "capacité perdue (%)": 10.59360731,
+    "coûts fixes": "20%",
+    "hausse du seuil (%)": 2.369765066,
+    "seuil 0,4 %": 0.06537459478,
+    "seuil 0,5 %": 0.3410460998,
+    "seuil 0,6 %": 1.223445071,
+    "seuil 0,7 %": 2.758571233
+   },
+   {
+    "perte publiée": "KCC 2014",
+    "capacité perdue (%)": 10.59360731,
+    "coûts fixes": "35%",
+    "hausse du seuil (%)": 4.147088866,
+    "seuil 0,4 %": 0.0988388295,
+    "seuil 0,5 %": 0.6365900229,
+    "seuil 0,6 %": 2.114569866,
+    "seuil 0,7 %": 4.810782852
+   },
+   {
+    "perte publiée": "KCC 2014",
+    "capacité perdue (%)": 10.59360731,
+    "coûts fixes": "50%",
+    "hausse du seuil (%)": 5.924412666,
+    "seuil 0,4 %": 0.1495483082,
+    "seuil 0,5 %": 0.9483269884,
+    "seuil 0,6 %": 3.196455538,
+    "seuil 0,7 %": 7.323473722
+   },
+   {
+    "perte publiée": "Kinsevere 2025",
+    "capacité perdue (%)": 20.96090791,
+    "coûts fixes": "20%",
+    "hausse du seuil (%)": 5.303934383,
+    "seuil 0,4 %": 0.1410257331,
+    "seuil 0,5 %": 0.8076589992,
+    "seuil 0,6 %": 2.788242514,
+    "seuil 0,7 %": 6.522158198
+   },
+   {
+    "perte publiée": "Kinsevere 2025",
+    "capacité perdue (%)": 20.96090791,
+    "coûts fixes": "35%",
+    "hausse du seuil (%)": 9.28188517,
+    "seuil 0,4 %": 0.314507184,
+    "seuil 0,5 %": 1.47741273,
+    "seuil 0,6 %": 5.09274211,
+    "seuil 0,7 %": 11.77779834
+   },
+   {
+    "perte publiée": "Kinsevere 2025",
+    "capacité perdue (%)": 20.96090791,
+    "coûts fixes": "50%",
+    "hausse du seuil (%)": 13.25983596,
+    "seuil 0,4 %": 0.5839502886,
+    "seuil 0,5 %": 2.413079676,
+    "seuil 0,6 %": 8.269293153,
+    "seuil 0,7 %": 17.71873137
    }
   ]
  },
@@ -678,7 +768,7 @@
   },
   "par_distributeur": [
    {
-    "distributeur": "buffalo-city",
+    "distributeur": "Buffalo City (East London)",
     "calendriers": 19,
     "Au hasard": 0.1825250919,
     "Comme hier": 0.1115075825,
@@ -689,7 +779,7 @@
     "Boosting (autres distributeurs)": 0.2674596094
    },
    {
-    "distributeur": "city-of-cape-town",
+    "distributeur": "Cape Town",
     "calendriers": 16,
     "Au hasard": 0.1928912839,
     "Comme hier": 0.4304378531,
@@ -700,7 +790,7 @@
     "Boosting (autres distributeurs)": 0.562694209
    },
    {
-    "distributeur": "city-power",
+    "distributeur": "City Power (Johannesburg)",
     "calendriers": 16,
     "Au hasard": 0.2600343896,
     "Comme hier": 0.2390007062,
@@ -711,7 +801,7 @@
     "Boosting (autres distributeurs)": 0.5158250941
    },
    {
-    "distributeur": "eskom",
+    "distributeur": "Eskom (clients directs)",
     "calendriers": 32,
     "Au hasard": 0.2690521883,
     "Comme hier": 0.5578448682,
@@ -722,7 +812,7 @@
     "Boosting (autres distributeurs)": 0.8628442797
    },
    {
-    "distributeur": "ethekwini",
+    "distributeur": "eThekwini (Durban)",
     "calendriers": 48,
     "Au hasard": 0.09707807938,
     "Comme hier": 0.05357619272,
@@ -733,7 +823,7 @@
     "Boosting (autres distributeurs)": 0.6245193817
    },
    {
-    "distributeur": "gauteng-ekurhuleni",
+    "distributeur": "Ekurhuleni (Gauteng)",
     "calendriers": 15,
     "Au hasard": 0.2170998122,
     "Comme hier": 0.5050156939,
@@ -744,7 +834,7 @@
     "Boosting (autres distributeurs)": 0.7119585723
    },
    {
-    "distributeur": "gauteng-emfuleni",
+    "distributeur": "Emfuleni (Gauteng)",
     "calendriers": 23,
     "Au hasard": 0.1404754022,
     "Comme hier": 0.129452223,
@@ -755,7 +845,7 @@
     "Boosting (autres distributeurs)": 0.5208138868
    },
    {
-    "distributeur": "mangaung",
+    "distributeur": "Mangaung (Bloemfontein)",
     "calendriers": 6,
     "Au hasard": 0.2867627392,
     "Comme hier": 0.4639516636,
@@ -766,7 +856,7 @@
     "Boosting (autres distributeurs)": 1.338151287
    },
    {
-    "distributeur": "msunduzi",
+    "distributeur": "Msunduzi (Pietermaritzburg)",
     "calendriers": 6,
     "Au hasard": 0.2193113895,
     "Comme hier": 0.120527307,
@@ -777,7 +867,7 @@
     "Boosting (autres distributeurs)": 1.3782172
    },
    {
-    "distributeur": "nelson-mandela-bay",
+    "distributeur": "Nelson Mandela Bay (Gqeberha)",
     "calendriers": 19,
     "Au hasard": 0.2206893431,
     "Comme hier": 0.07288631182,
@@ -791,45 +881,45 @@
   "controles": [
    {
     "methode": "Au hasard",
-    "examen, 2 h": 0.1885058954,
+    "test, 2 h": 0.1885058954,
     "janvier à septembre 2023, 2 h": 0.3218075863,
-    "examen, 4 h": 0.3692712986
+    "test, 4 h": 0.3692712986
    },
    {
     "methode": "Comme hier",
-    "examen, 2 h": 0.2434835217,
+    "test, 2 h": 0.2434835217,
     "janvier à septembre 2023, 2 h": 0.5149215507,
-    "examen, 4 h": 0.4088126177
+    "test, 4 h": 0.4088126177
    },
    {
     "methode": "Même jour de la semaine",
-    "examen, 2 h": 0.4287631827,
+    "test, 2 h": 0.4287631827,
     "janvier à septembre 2023, 2 h": 0.5420164836,
-    "examen, 4 h": 0.6637895481
+    "test, 4 h": 0.6637895481
    },
    {
     "methode": "Même jour du mois (12 mois)",
-    "examen, 2 h": 0.6323837105,
+    "test, 2 h": 0.6323837105,
     "janvier à septembre 2023, 2 h": 0.9205070218,
-    "examen, 4 h": 0.8781360646
+    "test, 4 h": 0.8781360646
    },
    {
     "methode": "Kuprea (adaptative)",
-    "examen, 2 h": 0.9735635599,
+    "test, 2 h": 0.9735635599,
     "janvier à septembre 2023, 2 h": 1.356925215,
-    "examen, 4 h": 1.242902543
+    "test, 4 h": 1.242902543
    },
    {
     "methode": "Maximum possible",
-    "examen, 2 h": 1.134724576,
+    "test, 2 h": 1.134724576,
     "janvier à septembre 2023, 2 h": 1.468782662,
-    "examen, 4 h": 1.426624765
+    "test, 4 h": 1.426624765
    },
    {
     "methode": "Boosting (autres distributeurs)",
-    "examen, 2 h": 0.6027306971,
+    "test, 2 h": 0.6027306971,
     "janvier à septembre 2023, 2 h": null,
-    "examen, 4 h": null
+    "test, 4 h": null
    }
   ],
   "valeur": [

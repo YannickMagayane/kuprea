@@ -7796,7 +7796,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cc52e226">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=295e25a7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7835,7 +7835,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=048fe326">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=cd8f7221">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7872,7 +7872,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a99a0596">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f9dadb1c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7882,7 +7882,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e6ca54fe">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e2d930f6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7899,7 +7899,7 @@ a.anchor-link {
 <span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">minerai</span><span class="o">.</span><span class="n">cu</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1.9</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">),</span> <span class="n">weights</span><span class="o">=</span><span class="n">minerai</span><span class="o">.</span><span class="n">tonnes</span> <span class="o">/</span> <span class="mf">1e6</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLEU</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">"Gisement KD : tonnage par teneur"</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"teneur en cuivre (%)"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"millions de tonnes"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">minerai</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> blocs contiennent du cuivre ; teneur moyenne </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">minerai</span><span class="o">.</span><span class="n">cu</span><span class="p">,</span><span class="w"> </span><span class="n">weights</span><span class="o">=</span><span class="n">minerai</span><span class="o">.</span><span class="n">tonnes</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> %"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">minerai</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span><span class="w"> </span><span class="s2">" "</span><span class="p">)</span><span class="si">}</span><span class="s2"> blocs contiennent du cuivre ; teneur moyenne </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">minerai</span><span class="o">.</span><span class="n">cu</span><span class="p">,</span><span class="w"> </span><span class="n">weights</span><span class="o">=</span><span class="n">minerai</span><span class="o">.</span><span class="n">tonnes</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> %"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Blocs entre 0 et 0,30 % : </span><span class="si">{</span><span class="p">((</span><span class="n">minerai</span><span class="o">.</span><span class="n">cu</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">minerai</span><span class="o">.</span><span class="n">cu</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.3</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -7919,7 +7919,7 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>6,085 blocs contiennent du cuivre ; teneur moyenne 0.82 %
+<pre>6 085 blocs contiennent du cuivre ; teneur moyenne 0.82 %
 Blocs entre 0 et 0,30 % : 152
 </pre>
 </div>
@@ -7927,7 +7927,7 @@ Blocs entre 0 et 0,30 % : 152
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5af47e56">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=64e7791f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7938,7 +7938,7 @@ Blocs entre 0 et 0,30 % : 152
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4c09176b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=54b4c38a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8054,22 +8054,24 @@ Blocs entre 0 et 0,30 % : 152
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9b97dbd3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=68c43795">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Avec-des-pertes-r%C3%A9ellement-publi%C3%A9es-en-RDC">Avec des pertes réellement publiées en RDC<a class="anchor-link" href="#Avec-des-pertes-r%C3%A9ellement-publi%C3%A9es-en-RDC">¶</a></h3><p>Deux sociétés ont chiffré l'effet des coupures sur leur production au Congo :</p>
+<h3 id="Avec-des-pertes-r%C3%A9ellement-publi%C3%A9es-en-RDC">Avec des pertes réellement publiées en RDC<a class="anchor-link" href="#Avec-des-pertes-r%C3%A9ellement-publi%C3%A9es-en-RDC">¶</a></h3><p>Trois exploitations ont publié un chiffre utilisable :</p>
 <ul>
 <li><strong>Kamoa-Kakula, janvier à septembre 2024</strong> : environ 36 000 t de cuivre perdues, pour 303 328 t produites (<a href="https://www.ivanhoemines.com/news-stories/news-release/ivanhoe-mines-issues-third-quarter-2024-financial-results/">Ivanhoe Mines, 30 octobre 2024</a>) ;</li>
-<li><strong>Katanga Mining, 2012</strong> : 67 jours de production perdus (<a href="https://www.glencore.com/.rest/api/v1/documents/13a542c98d8bce45a375f44ad5563463/GLEN-Production-report-2012.pdf">Glencore, 12 février 2013</a>).</li>
+<li><strong>Kamoto Copper Company (KCC)</strong>, chiffres publiés par Katanga Mining, qui détenait alors 75 % de KCC : 1 609 heures perdues en 2012 (<a href="https://www.prnewswire.com/news-releases/katanga-mining-announces-2012-year-end-results-511950551.html">résultats 2012</a>), 1 926 en 2013 et 928 en 2014 (<a href="https://minedocs.com/17/KatangaMining_mda-2014.pdf">rapport de gestion 2014</a>) ;</li>
+<li><strong>Kinsevere, 2025</strong> : objectif réduit d'environ 14 000 t à cause du courant (<a href="https://www.mmg.com/content/uploads/2025/10/e_2025-10-21_3QTR-Production-Report.pdf">MMG, 3e trimestre 2025</a>), pour 52 791 t produites (<a href="https://www.mmg.com/content/uploads/2026/01/e_2026-01-22_4QTR-Production-Report.pdf">MMG, 4e trimestre 2025</a>).</li>
 </ul>
+<p>Ces trois mesures ne sont pas identiques : des tonnes perdues estimées, des heures d'arrêt, et un écart avec un objectif.</p>
 <p>On applique ces pertes au gisement KD. C'est un <strong>scénario</strong>, pas une estimation pour ces mines : leur roche est différente.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f115a907">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1de4b88c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8077,13 +8079,19 @@ Blocs entre 0 et 0,30 % : 152
 <div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">PERTES_RDC</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Kamoa-Kakula 2024"</span><span class="p">:</span> <span class="mi">36_000</span> <span class="o">/</span> <span class="p">(</span><span class="mi">303_328</span> <span class="o">+</span> <span class="mi">36_000</span><span class="p">),</span> <span class="s2">"Katanga Mining 2012"</span><span class="p">:</span> <span class="mi">67</span> <span class="o">/</span> <span class="mi">366</span><span class="p">}</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">PERTES_RDC</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"Kamoa-Kakula 2024"</span><span class="p">:</span> <span class="mi">36_000</span> <span class="o">/</span> <span class="p">(</span><span class="mi">303_328</span> <span class="o">+</span> <span class="mi">36_000</span><span class="p">),</span>
+    <span class="s2">"KCC 2012"</span><span class="p">:</span> <span class="mi">1_609</span> <span class="o">/</span> <span class="p">(</span><span class="mi">366</span> <span class="o">*</span> <span class="mi">24</span><span class="p">),</span>
+    <span class="s2">"KCC 2013"</span><span class="p">:</span> <span class="mi">1_926</span> <span class="o">/</span> <span class="p">(</span><span class="mi">365</span> <span class="o">*</span> <span class="mi">24</span><span class="p">),</span>
+    <span class="s2">"KCC 2014"</span><span class="p">:</span> <span class="mi">928</span> <span class="o">/</span> <span class="p">(</span><span class="mi">365</span> <span class="o">*</span> <span class="mi">24</span><span class="p">),</span>
+    <span class="s2">"Kinsevere 2025"</span><span class="p">:</span> <span class="mi">14_000</span> <span class="o">/</span> <span class="p">(</span><span class="mi">52_791</span> <span class="o">+</span> <span class="mi">14_000</span><span class="p">),</span>
+<span class="p">}</span>
 <span class="n">scenario</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([</span>
     <span class="p">{</span><span class="s2">"perte publiée"</span><span class="p">:</span> <span class="n">nom</span><span class="p">,</span> <span class="s2">"capacité perdue (%)"</span><span class="p">:</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">p</span><span class="p">,</span> <span class="s2">"coûts fixes"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">f</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
      <span class="s2">"hausse du seuil (%)"</span><span class="p">:</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">f</span> <span class="o">*</span> <span class="n">p</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">p</span><span class="p">),</span>
      <span class="o">**</span><span class="p">{</span><span class="sa">f</span><span class="s2">"seuil </span><span class="si">{</span><span class="n">s</span><span class="si">}</span><span class="s2"> %"</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"."</span><span class="p">,</span> <span class="s2">","</span><span class="p">):</span> <span class="n">fantome_kd</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">)}}</span>
     <span class="k">for</span> <span class="n">nom</span><span class="p">,</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">PERTES_RDC</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)])</span>
-<span class="n">scenario</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">scenario</span><span class="p">[</span><span class="n">scenario</span><span class="p">[</span><span class="s2">"coûts fixes"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"35%"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8126,17 +8134,6 @@ Blocs entre 0 et 0,30 % : 152
 </thead>
 <tbody>
 <tr>
-<th>0</th>
-<td>Kamoa-Kakula 2024</td>
-<td>10.61</td>
-<td>20%</td>
-<td>2.37</td>
-<td>0.07</td>
-<td>0.34</td>
-<td>1.22</td>
-<td>2.76</td>
-</tr>
-<tr>
 <th>1</th>
 <td>Kamoa-Kakula 2024</td>
 <td>10.61</td>
@@ -8148,48 +8145,48 @@ Blocs entre 0 et 0,30 % : 152
 <td>4.81</td>
 </tr>
 <tr>
-<th>2</th>
-<td>Kamoa-Kakula 2024</td>
-<td>10.61</td>
-<td>50%</td>
-<td>5.93</td>
-<td>0.15</td>
-<td>0.95</td>
-<td>3.20</td>
-<td>7.32</td>
-</tr>
-<tr>
-<th>3</th>
-<td>Katanga Mining 2012</td>
-<td>18.31</td>
-<td>20%</td>
-<td>4.48</td>
-<td>0.11</td>
-<td>0.73</td>
-<td>2.28</td>
-<td>5.21</td>
-</tr>
-<tr>
 <th>4</th>
-<td>Katanga Mining 2012</td>
-<td>18.31</td>
+<td>KCC 2012</td>
+<td>18.32</td>
 <td>35%</td>
-<td>7.84</td>
+<td>7.85</td>
 <td>0.25</td>
 <td>1.22</td>
 <td>4.26</td>
 <td>9.95</td>
 </tr>
 <tr>
-<th>5</th>
-<td>Katanga Mining 2012</td>
-<td>18.31</td>
-<td>50%</td>
-<td>11.20</td>
-<td>0.44</td>
-<td>1.88</td>
-<td>6.77</td>
-<td>14.66</td>
+<th>7</th>
+<td>KCC 2013</td>
+<td>21.99</td>
+<td>35%</td>
+<td>9.86</td>
+<td>0.35</td>
+<td>1.60</td>
+<td>5.84</td>
+<td>12.68</td>
+</tr>
+<tr>
+<th>10</th>
+<td>KCC 2014</td>
+<td>10.59</td>
+<td>35%</td>
+<td>4.15</td>
+<td>0.10</td>
+<td>0.64</td>
+<td>2.11</td>
+<td>4.81</td>
+</tr>
+<tr>
+<th>13</th>
+<td>Kinsevere 2025</td>
+<td>20.96</td>
+<td>35%</td>
+<td>9.28</td>
+<td>0.31</td>
+<td>1.48</td>
+<td>5.09</td>
+<td>11.78</td>
 </tr>
 </tbody>
 </table>
@@ -8199,7 +8196,7 @@ Blocs entre 0 et 0,30 % : 152
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d66a269e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4c43484f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8209,10 +8206,10 @@ Blocs entre 0 et 0,30 % : 152
 <p><strong>Trois familles de méthodes sont comparées :</strong></p>
 <ul>
 <li>des <strong>règles simples</strong> : même heure qu'hier, même jour de la semaine, même jour du mois ;</li>
-<li>un <strong>modèle de boosting</strong>, appris sur les autres distributeurs ;</li>
+<li>un <strong>modèle de boosting</strong>, une IA classique, apprise sur les autres distributeurs d'électricité ;</li>
 <li>la <strong>méthode adaptative de Kuprea</strong>. Elle suit 31 règles de répétition (même jour du mois, ou cycle de 2 à 31 jours) et applique à chaque zone celle qui a le mieux réussi sur les 60 derniers jours. Elle apprend en continu à partir de l'historique de la zone, sans données d'autres distributeurs.</li>
 </ul>
-<p><strong>L'examen est strict :</strong></p>
+<p><strong>Le test est strict :</strong></p>
 <ul>
 <li>période jugée : du 1er octobre 2023 au 25 mars 2024 ;</li>
 <li>aucune méthode ne connaît le calendrier officiel ;</li>
@@ -8223,7 +8220,7 @@ Blocs entre 0 et 0,30 % : 152
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7813f690">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6008311d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8245,7 +8242,7 @@ Blocs entre 0 et 0,30 % : 152
 <span class="n">h</span><span class="p">,</span> <span class="n">zones</span> <span class="o">=</span> <span class="n">h</span><span class="p">[</span><span class="n">uniques</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">zones</span><span class="p">)[</span><span class="n">uniques</span><span class="p">]</span>
 <span class="n">distributeur</span> <span class="o">=</span> <span class="n">fournisseur</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">zones</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
 <span class="n">mensuel</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="n">dates</span><span class="p">)</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">"MS"</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">TOTAL_ZONES</span><span class="si">}</span><span class="s2"> zones, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">zones</span><span class="p">)</span><span class="si">}</span><span class="s2"> calendriers différents, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">distributeur</span><span class="p">))</span><span class="si">}</span><span class="s2"> distributeurs, </span><span class="si">{</span><span class="n">h</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> jours"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">TOTAL_ZONES</span><span class="si">}</span><span class="s2"> zones, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">zones</span><span class="p">)</span><span class="si">}</span><span class="s2"> calendriers différents, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">distributeur</span><span class="p">))</span><span class="si">}</span><span class="s2"> distributeurs d'électricité, </span><span class="si">{</span><span class="n">h</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> jours"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Moyenne : </span><span class="si">{</span><span class="n">h</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> heures sans courant par jour"</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -8259,14 +8256,14 @@ Blocs entre 0 et 0,30 % : 152
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>639 zones, 200 calendriers différents, 10 distributeurs, 627 jours
+<pre>639 zones, 200 calendriers différents, 10 distributeurs d'électricité, 627 jours
 Moyenne : 3.0 heures sans courant par jour
 </pre>
 </div>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5f688259">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0dc8208f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8360,17 +8357,17 @@ Part du maximum atteinte : 86 %
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c3b85a86">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=78d938a2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Est-ce-vrai-partout-?">Est-ce vrai partout ?<a class="anchor-link" href="#Est-ce-vrai-partout-?">¶</a></h3><p>Le rythme des coupures change d'un distributeur à l'autre. Le tableau montre chaque distributeur séparément.</p>
+<h3 id="Est-ce-vrai-partout-?">Est-ce vrai partout ?<a class="anchor-link" href="#Est-ce-vrai-partout-?">¶</a></h3><p>Un <strong>distributeur d'électricité</strong> est la ville ou la compagnie qui vend le courant et programme les coupures. Chacun a son propre rythme, donc le tableau les montre séparément. Les valeurs sont les heures de coupure couvertes par jour, pour une maintenance de 2 h, d'octobre 2023 à mars 2024. La colonne « calendriers » indique combien de calendriers de coupure différents ont été testés.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=58a2db7a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4e4f4d3a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8379,7 +8376,13 @@ Part du maximum atteinte : 86 %
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">par_distributeur</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="n">nom</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">distributeur</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="k">for</span> <span class="n">nom</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">m</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+<span class="n">VILLES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"buffalo-city"</span><span class="p">:</span> <span class="s2">"Buffalo City (East London)"</span><span class="p">,</span> <span class="s2">"city-of-cape-town"</span><span class="p">:</span> <span class="s2">"Cape Town"</span><span class="p">,</span> <span class="s2">"city-power"</span><span class="p">:</span> <span class="s2">"City Power (Johannesburg)"</span><span class="p">,</span>
+          <span class="s2">"eskom"</span><span class="p">:</span> <span class="s2">"Eskom (clients directs)"</span><span class="p">,</span> <span class="s2">"ethekwini"</span><span class="p">:</span> <span class="s2">"eThekwini (Durban)"</span><span class="p">,</span> <span class="s2">"gauteng-ekurhuleni"</span><span class="p">:</span> <span class="s2">"Ekurhuleni (Gauteng)"</span><span class="p">,</span>
+          <span class="s2">"gauteng-emfuleni"</span><span class="p">:</span> <span class="s2">"Emfuleni (Gauteng)"</span><span class="p">,</span> <span class="s2">"mangaung"</span><span class="p">:</span> <span class="s2">"Mangaung (Bloemfontein)"</span><span class="p">,</span>
+          <span class="s2">"msunduzi"</span><span class="p">:</span> <span class="s2">"Msunduzi (Pietermaritzburg)"</span><span class="p">,</span> <span class="s2">"nelson-mandela-bay"</span><span class="p">:</span> <span class="s2">"Nelson Mandela Bay (Gqeberha)"</span><span class="p">}</span>
 <span class="n">par_distributeur</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"calendriers"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">distributeur</span><span class="p">)</span><span class="o">.</span><span class="n">value_counts</span><span class="p">())</span>
+<span class="k">assert</span> <span class="nb">set</span><span class="p">(</span><span class="n">par_distributeur</span><span class="o">.</span><span class="n">index</span><span class="p">)</span> <span class="o">==</span> <span class="nb">set</span><span class="p">(</span><span class="n">VILLES</span><span class="p">)</span>
+<span class="n">par_distributeur</span> <span class="o">=</span> <span class="n">par_distributeur</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">VILLES</span><span class="p">)</span><span class="o">.</span><span class="n">rename_axis</span><span class="p">(</span><span class="s2">"distributeur d'électricité"</span><span class="p">)</span>
 <span class="n">colonnes</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"calendriers"</span><span class="p">,</span> <span class="s2">"Même jour de la semaine"</span><span class="p">,</span> <span class="n">REGLE</span><span class="p">,</span> <span class="s2">"Boosting (autres distributeurs)"</span><span class="p">,</span> <span class="n">IA</span><span class="p">,</span> <span class="s2">"Maximum possible"</span><span class="p">]</span>
 <span class="n">par_distributeur</span><span class="p">[</span><span class="n">colonnes</span><span class="p">]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"calendriers"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 </pre></div>
@@ -8419,10 +8422,19 @@ Part du maximum atteinte : 86 %
 <th>Kuprea (adaptative)</th>
 <th>Maximum possible</th>
 </tr>
+<tr>
+<th>distributeur d'électricité</th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
 </thead>
 <tbody>
 <tr>
-<th>ethekwini</th>
+<th>eThekwini (Durban)</th>
 <td>48</td>
 <td>0.74</td>
 <td>0.13</td>
@@ -8431,7 +8443,7 @@ Part du maximum atteinte : 86 %
 <td>0.78</td>
 </tr>
 <tr>
-<th>eskom</th>
+<th>Eskom (clients directs)</th>
 <td>32</td>
 <td>0.18</td>
 <td>1.30</td>
@@ -8440,7 +8452,7 @@ Part du maximum atteinte : 86 %
 <td>1.44</td>
 </tr>
 <tr>
-<th>gauteng-emfuleni</th>
+<th>Emfuleni (Gauteng)</th>
 <td>23</td>
 <td>0.62</td>
 <td>0.23</td>
@@ -8449,7 +8461,7 @@ Part du maximum atteinte : 86 %
 <td>0.69</td>
 </tr>
 <tr>
-<th>buffalo-city</th>
+<th>Buffalo City (East London)</th>
 <td>19</td>
 <td>0.13</td>
 <td>1.07</td>
@@ -8458,7 +8470,7 @@ Part du maximum atteinte : 86 %
 <td>1.09</td>
 </tr>
 <tr>
-<th>nelson-mandela-bay</th>
+<th>Nelson Mandela Bay (Gqeberha)</th>
 <td>19</td>
 <td>0.09</td>
 <td>0.26</td>
@@ -8467,7 +8479,7 @@ Part du maximum atteinte : 86 %
 <td>1.35</td>
 </tr>
 <tr>
-<th>city-of-cape-town</th>
+<th>Cape Town</th>
 <td>16</td>
 <td>0.19</td>
 <td>1.03</td>
@@ -8476,7 +8488,7 @@ Part du maximum atteinte : 86 %
 <td>1.20</td>
 </tr>
 <tr>
-<th>city-power</th>
+<th>City Power (Johannesburg)</th>
 <td>16</td>
 <td>0.24</td>
 <td>0.47</td>
@@ -8485,7 +8497,7 @@ Part du maximum atteinte : 86 %
 <td>1.37</td>
 </tr>
 <tr>
-<th>gauteng-ekurhuleni</th>
+<th>Ekurhuleni (Gauteng)</th>
 <td>15</td>
 <td>0.11</td>
 <td>1.33</td>
@@ -8494,7 +8506,7 @@ Part du maximum atteinte : 86 %
 <td>1.44</td>
 </tr>
 <tr>
-<th>mangaung</th>
+<th>Mangaung (Bloemfontein)</th>
 <td>6</td>
 <td>1.49</td>
 <td>0.41</td>
@@ -8503,7 +8515,7 @@ Part du maximum atteinte : 86 %
 <td>1.58</td>
 </tr>
 <tr>
-<th>msunduzi</th>
+<th>Msunduzi (Pietermaritzburg)</th>
 <td>6</td>
 <td>1.44</td>
 <td>0.28</td>
@@ -8519,17 +8531,17 @@ Part du maximum atteinte : 86 %
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bdba540e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ae3bcad0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Trois-contr%C3%B4les">Trois contrôles<a class="anchor-link" href="#Trois-contr%C3%B4les">¶</a></h3><p>La méthode adaptative a été imaginée <strong>après</strong> avoir vu les erreurs du boosting sur la période d'examen. On vérifie donc qu'elle tient aussi sur une autre période, avec une autre durée de mémoire et une autre durée de maintenance.</p>
+<h3 id="Trois-contr%C3%B4les">Trois contrôles<a class="anchor-link" href="#Trois-contr%C3%B4les">¶</a></h3><p>La méthode adaptative a été imaginée <strong>après</strong> avoir vu les erreurs du boosting sur la période de test. On vérifie donc qu'elle tient aussi sur une autre période, avec une autre durée de mémoire et une autre durée de maintenance.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=95e13413">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=47bd0698">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8541,9 +8553,9 @@ Part du maximum atteinte : 86 %
 <span class="n">avant</span><span class="p">,</span> <span class="n">quatre</span> <span class="o">=</span> <span class="n">methodes_sans_entrainement</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">JAN</span><span class="p">,</span> <span class="n">EXAMEN</span><span class="p">),</span> <span class="n">methodes_sans_entrainement</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
 <span class="n">gains2</span> <span class="o">=</span> <span class="n">gains_des_regles</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">dates</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
 <span class="n">memoire</span> <span class="o">=</span> <span class="p">{</span><span class="n">f</span><span class="p">:</span> <span class="n">appliquer_choix</span><span class="p">(</span><span class="n">gains2</span><span class="p">,</span> <span class="n">choix_adaptatif</span><span class="p">(</span><span class="n">gains2</span><span class="p">,</span> <span class="n">f</span><span class="p">))[:,</span> <span class="n">EXAMEN</span> <span class="o">-</span> <span class="n">DEBUT_REGLES</span><span class="p">:]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">90</span><span class="p">)}</span>
-<span class="n">controles</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"examen, 2 h"</span><span class="p">:</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">m</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span>
+<span class="n">controles</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"test, 2 h"</span><span class="p">:</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">m</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span>
                           <span class="s2">"janvier à septembre 2023, 2 h"</span><span class="p">:</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">avant</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span>
-                          <span class="s2">"examen, 4 h"</span><span class="p">:</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">quatre</span><span class="o">.</span><span class="n">items</span><span class="p">()}})</span>
+                          <span class="s2">"test, 4 h"</span><span class="p">:</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">quatre</span><span class="o">.</span><span class="n">items</span><span class="p">()}})</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Mémoire de la méthode adaptative :"</span><span class="p">,</span> <span class="p">{</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">f</span><span class="si">}</span><span class="s2"> jours"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">memoire</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
 <span class="n">controles</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 </pre></div>
@@ -8583,9 +8595,9 @@ Part du maximum atteinte : 86 %
 <thead>
 <tr style="text-align: right;">
 <th></th>
-<th>examen, 2 h</th>
+<th>test, 2 h</th>
 <th>janvier à septembre 2023, 2 h</th>
-<th>examen, 4 h</th>
+<th>test, 4 h</th>
 </tr>
 </thead>
 <tbody>
@@ -8639,17 +8651,17 @@ Part du maximum atteinte : 86 %
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=46e0699f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b7df0343">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Combien d'historique faut-il ?</strong> La méthode n'apprend rien sur d'autres réseaux, mais elle a besoin du passé de la zone. On refait l'examen en supposant que la mine n'a commencé à noter ses coupures que 3, 6 ou 12 mois plus tôt.</p>
+<p><strong>Combien d'historique faut-il ?</strong> La méthode n'apprend rien sur d'autres réseaux, mais elle a besoin du passé de la zone. On refait le test en supposant que la mine n'a commencé à noter ses coupures que 3, 6 ou 12 mois plus tôt.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4ca6a29a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ed59f744">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8726,7 +8738,7 @@ Part du maximum atteinte : 86 %
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c2fba0db">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f3f9da14">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8736,7 +8748,7 @@ Part du maximum atteinte : 86 %
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=719c74fd">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6fa0ff85">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8836,14 +8848,14 @@ Part du maximum atteinte : 86 %
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=58dbd03d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=392cf803">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="4.-Conclusions">4. Conclusions<a class="anchor-link" href="#4.-Conclusions">¶</a></h2><ol>
-<li><strong>Le minerai fantôme dépend du seuil de la mine.</strong> Dans le gisement réel KD, il est négligeable avec un seuil de 0,3 ou 0,4 %. Avec les pertes publiées à Kamoa-Kakula en 2024 (10,6 % de capacité), il atteint 2,1 % du cuivre rentable pour un seuil de 0,6 % et 35 % de coûts fixes.</li>
+<li><strong>Le minerai fantôme dépend du seuil de la mine.</strong> Dans le gisement réel KD, il est négligeable avec un seuil de 0,3 ou 0,4 %. Trois exploitations de RDC ont publié des pertes équivalentes à 10,6 à 22,0 % de leur capacité. Avec ces pertes, il atteint 2,1 à 5,8 % du cuivre rentable pour un seuil de 0,6 % et 35 % de coûts fixes.</li>
 <li><strong>L'IA adaptative fonctionne.</strong> La fenêtre choisie couvre 0,97 h de coupure sur 1,13 h possible, soit 86 % du maximum, contre 0,63 h pour la meilleure règle simple.</li>
 <li><strong>Elle se transfère à d'autres réseaux</strong>, car elle apprend le rythme local toute seule. Elle fait au moins aussi bien que la meilleure règle simple chez presque tous les distributeurs.</li>
 <li><strong>Un modèle plus complexe n'est pas meilleur.</strong> Le boosting, jugé sur un distributeur inconnu, atteint 0,60 h : moins que la règle mensuelle.</li>
@@ -8852,8 +8864,8 @@ Part du maximum atteinte : 86 %
 <li>Les coupures sud-africaines suivent un calendrier publié. Une mine qui possède ce calendrier doit l'utiliser. La méthode retrouve un rythme caché ; <strong>des coupures sans aucun rythme, comme les pannes soudaines, resteront imprévisibles</strong>.</li>
 <li>Ces données viennent d'Afrique du Sud. Rien ne prouve encore que les coupures de RDC ont un rythme régulier.</li>
 <li>Les coupures sont programmées, pas observées. Certains calendriers ont été appliqués à des dates antérieures par les auteurs des données.</li>
-<li>La méthode adaptative a été conçue après avoir vu les erreurs du boosting sur la période d'examen. Le contrôle de janvier à septembre 2023 réduit ce risque sans le supprimer.</li>
-<li>L'examen couvre d'octobre à mars. Les heures sauvées par an prolongent ces six mois à toute l'année.</li>
+<li>La méthode adaptative a été conçue après avoir vu les erreurs du boosting sur la période de test. Le contrôle de janvier à septembre 2023 réduit ce risque sans le supprimer.</li>
+<li>Le test couvre d'octobre à mars. Les heures sauvées par an prolongent ces six mois à toute l'année.</li>
 <li>Une maintenance de 2 h chaque jour est une hypothèse simple. Déplacer des équipes a aussi un coût, non compté ici.</li>
 <li>Les teneurs de KD sous 0,3 % semblent avoir été retirées du fichier public.</li>
 <li>Aucune mine réelle n'a encore fourni ses données. <code>scripts/analyser_mine.py</code> est prêt pour ce test.</li>
@@ -8862,7 +8874,7 @@ Part du maximum atteinte : 86 %
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9c2d6c0f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=65746fcc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8872,7 +8884,7 @@ Part du maximum atteinte : 86 %
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f82f712e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=bdfecd8c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
