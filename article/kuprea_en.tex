@@ -13,7 +13,7 @@
 {Yannick Magayane}{Independent researcher}
 {Abstract}
 {Copper mines in the Democratic Republic of the Congo (DRC) lose production to an unreliable power grid. Figures published by three operations, Kamoa-Kakula, Kamoto Copper Company (KCC) and Kinsevere, correspond to \rPerteMin\% to \rPerteMax\% of capacity lost, depending on the mine and year. This study asks whether outages also change which rock is worth processing, and whether better maintenance timing can limit both effects. We link lost capacity and backup energy to the cut-off grade, then apply the method to simulated mines and to a real copper deposit. With these losses and 35\% fixed costs, between \rSixMin\% and \rSixMax\% of the profitable copper of this deposit falls below the new cut-off when the initial cut-off is 0.6\%. This result is very sensitive to the copper price and the cost per tonne. The effect is negligible in rich, homogeneous ore. We also test a method that recognizes the rhythm of outages from about three months of local history. On \rCalendriers{} South African load-shedding schedules, its daily two-hour maintenance window covers \rKuprea{} hours of outage, against \rRegle{} for a monthly rule, \rLocal{} for gradient boosting with local history and \rMaxi{} for perfect foresight. Choosing the best cycle of each area once, before the test, works equally well. We outline a four-step decision method, which remains a proof of concept until it is tested with data from a real mine.}
-{\textbf{Keywords:} copper mining; power outages; cut-off grade; maintenance scheduling; online learning; Democratic Republic of the Congo}
+{\textbf{Keywords:} copper mining; power outages; cut-off grade; mining geology; maintenance scheduling; online learning; Democratic Republic of the Congo}
 
 \section{Introduction}
 \subsection{The problem in Congolese mines}
@@ -68,9 +68,15 @@ The simulated mines have different grids and backup systems. A restart time of 6
 
 The outage data run from 8 July 2022 to 25 March 2024. Areas with identical schedules were reduced to one, so that the same schedule is not counted twice.
 
+\subsection{Geological setting}
+
+The deposits of the Central African Copperbelt lie in the Katanga sedimentary basin, in the south of the DRC and the north of Zambia. Copper occurs there in sedimentary rocks of Neoproterozoic age \cite{taylor2013}. These deposits are rich: the median grade of 78 sediment-hosted stratabound deposits is 2.70\% copper, against 1.17\% for similar deposits elsewhere \cite{taylor2013}. By comparison, half of the world's porphyry copper deposits have a grade below about 0.44\% \cite{singer2008}.
+
+KD has a mean grade of \rKdTeneur\%. Its source describes it only as a copper deposit in Arizona \cite{espinoza2013}, so we do not assign it a geological type. This difference matters, because ghost ore depends on the position of the cut-off relative to the grades. In KD, a cut-off of 0.6\% is 73\% of the mean grade. In a deposit with a mean of 2.70\%, the same relative position would require a cut-off of about 2.0\%. At equal cut-off and similar relative dispersion, a typical Copperbelt deposit should therefore contain less ghost ore than KD. Low-grade zones and stockpiles could be more exposed, but we have no data to test this.
+
 \section{Methods}
 \begin{figure*}[t]\centering\includegraphics[width=.94\textwidth]{figures/simulation_en}
-\caption{Simulated mines. \textbf{a}, Capacity lost by cause. \textbf{b}, Plant throughput after power returns; 95\% confidence bands are drawn, but most are narrower than the lines.}\label{fig:sim}\end{figure*}
+\caption{Simulated mines. \textbf{a}, Capacity lost by cause; lower recovery (0.05 to 0.21 points) is too small to be visible. \textbf{b}, Plant throughput after power returns; 95\% confidence bands are drawn, but most are narrower than the lines.}\label{fig:sim}\end{figure*}
 
 \subsection{Cut-off grade with outages}
 Fixed costs, such as wages, are paid even when the plant is stopped. When the plant limits production, fewer tonnes carry these costs. Following Lane's reasoning for a plant-limited mine \cite{lane1964}, we write the break-even cut-off grade as
@@ -98,8 +104,8 @@ In the simulated mines, the reference throughput is measured more than six hours
 For the DRC, we derive the loss from published figures. These give lost copper, lost hours or a missed target, not capacity. Using them as lost capacity assumes constant ore grade and recovery, and they already include the effect of existing backup power. The three operations do not report the same measure:
 \begin{itemize}
 \item Kamoa-Kakula, January to September 2024, estimated lost copper: $36{,}000/(303{,}328+36{,}000)=\rPerteKamoa\%$.
-\item KCC, lost production hours divided by the hours in the year: \rPerteKccDouze\% in 2012, \rPerteKccTreize\% in 2013 and \rPerteKccQuatorze\% in 2014. These hours include the return to normal capacity.
-\item Kinsevere, 2025, gap with the initial target: $14{,}000/(52{,}791+14{,}000)=\rPerteKinsevere\%$. This is less direct, because a target is not a measured capacity.
+\item KCC, lost production hours divided by the hours in the year: \rPerteKccDouze\% in 2012, \rPerteKccTreize\% in 2013 and \rPerteKccQuatorze\% in 2014. These hours include the return to normal capacity. For 2013 and 2014, the report states that they exclude the effect of abrupt shutdowns on equipment availability \cite{katanga2015}, so these losses are probably low estimates.
+\item Kinsevere, 2025, gap with the previous target: $14{,}000/(52{,}791+14{,}000)=\rPerteKinsevere\%$. This is less direct, because a target is not a measured capacity.
 \end{itemize}
 Ruashi, Tenke Fungurume and Kipushi published no total loss that can be used, so we do not assign them a percentage.
 
@@ -135,7 +141,7 @@ Confidence intervals (95\%) resample entire weeks and entire utilities, because 
 \caption{Outage hours covered by a two-hour daily maintenance window in South Africa. \textbf{a}, All schedules, with 95\% confidence intervals. \textbf{b}, By utility, with the number of schedules in brackets.}\label{fig:pred}\end{figure*}
 
 \subsection{Capacity loss in the simulated mines}
-The three mines lose \rPerteA\%, \rPerteB\% and \rPerteC\% of their capacity (Fig.~\ref{fig:sim}a). Restart and lower recovery add \rRedemMin{} to \rRedemMax{} points to the loss during the outages. The method thus recovers the restart time placed in the simulator (Fig.~\ref{fig:sim}b). This checks the estimator, but it is not a test of H1 on real mines. The only figure found for a Congolese plant, at Tenke Fungurume, is longer than the 60 minutes of the simulator: 1.5 to 2 hours \cite{tfm2021}.
+The three mines lose \rPerteA\%, \rPerteB\% and \rPerteC\% of their capacity (Fig.~\ref{fig:sim}a). Restart and lower recovery add \rRedemMin{} to \rRedemMax{} points to the loss during the outages. The method thus recovers the restart time placed in the simulator (Fig.~\ref{fig:sim}b). This checks the estimator, but it is not a test of H1 on real mines. The only figure found for a Congolese plant, at Tenke Fungurume, is longer than the 60 minutes of the simulator: 1.5 to 2 hours \cite{tfm2021}. KCC reported 431 power disruptions in 2013 and 439 in 2014 \cite{katanga2015}, or on average 4.5 and 2.1 lost hours per event, including the return to normal capacity. The number of events was almost the same, but the loss was halved. The duration of these outages was not published, so the share due to restart cannot be isolated.
 
 
 \subsection{Value and cost of backup power}
@@ -206,7 +212,7 @@ The prediction results suggest a practical lesson: recognizing the local cycle w
 
 \subsection{Limitations}
 \begin{itemize}
-\item \textbf{No mine data.} No Congolese mine has provided operating data. The DRC figures come from company reports and cannot be checked independently.
+\item \textbf{No mine data.} We had no access to the operating data of a Congolese mine, so this article presents a method and scenarios. The DRC figures come from company reports and cannot be checked independently.
 \item \textbf{Different places.} The deposit is in Arizona and the outages are South African. KD is a low-grade deposit, unlike Kamoa-Kakula, where the effect should be smaller. South African mines with a curtailment agreement are removed from ordinary load-shedding schedules \cite{sithole2023}. Nothing yet shows that outages in the DRC follow a regular rhythm.
 \item \textbf{Published losses.} The DRC figures measure lost copper, lost hours or a missed target, which we treat as lost capacity. They cannot be used to rank the mines. The Tenke Fungurume figure is a statement to the press, not a measurement.
 \item \textbf{Scheduled outages.} The outage data describe the schedule, not what actually happened. Sudden failures will be harder to predict. The \rCalendriers{} schedules come from only \rDistributeurs{} utilities, which explains the wide intervals.
@@ -220,7 +226,7 @@ The prediction results suggest a practical lesson: recognizing the local cycle w
 Power outages cost copper mines more than lost hours: they can also change which rock is worth processing. In the real deposit studied, the losses published by three Congolese operations would turn \rSixMin\% to \rSixMax\% of profitable copper into ghost ore for a cut-off of 0.6\%, and much less for a cut-off of 0.4\%. This range depends strongly on prices and costs. Recognizing the local cycle of outages reached \rPartMax\% of the best possible maintenance timing on South African schedules. These results show that the method is feasible, not that it works in a Congolese mine. The next step is to test it with several months of data from a mine in the DRC.
 
 \section*{Data and code availability}
-The code, notebooks and aggregated results are in the Kuprea repository (\url{https://github.com/YannickMagayane/kurpea}), which is private at the time of writing. The KD file and the load-shedding data are not redistributed; a script downloads them from their original sources. The load-shedding data are licensed for non-commercial use only.
+The code, notebooks and aggregated results are in the Kuprea repository (\url{https://github.com/YannickMagayane/kurpea}), which is public. The KD file and the load-shedding data are not redistributed; a script downloads them from their original sources. The load-shedding data are licensed for non-commercial use only.
 
 \section*{Declarations}
 \textbf{Competing interests.} The author plans to offer services based on Kuprea.
