@@ -107,8 +107,8 @@ and refuses to conclude otherwise.
 You need Python 3.13 or later and [uv](https://docs.astral.sh/uv/).
 
 ```bash
-git clone https://github.com/YannickMagayane/kurpea.git
-cd kurpea
+git clone https://github.com/YannickMagayane/kuprea.git
+cd kuprea
 uv sync                                # install dependencies
 uv run scripts/generer_donnees.py      # build the dataset
 uv run pytest                          # run the tests
