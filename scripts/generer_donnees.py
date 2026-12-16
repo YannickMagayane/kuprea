@@ -128,3 +128,39 @@ def creer_territoire(rng):
             "insecurite": ((champ(rng, 22) + 2.5) / 5).clip(0, 1),
         }
     )
+
+
+def creer_gisements(rng, t, n=170):
+    logit = AFFINITE[t.code_roche] + 2.0 * np.exp(-t.distance_faille_m / 900)
+    p = np.exp(1.3 * logit).to_numpy()
+    c = t.iloc[rng.choice(len(t), n, replace=False, p=p / p.sum())]
+    return pd.DataFrame(
+        {
+            "gisement_id": np.arange(n),
+            "x_m": c.x_m.to_numpy() + rng.uniform(-90, 90, n),
+            "y_m": c.y_m.to_numpy() + rng.uniform(-90, 90, n),
+            "grand_axe_m": rng.lognormal(6.0, 0.45, n).clip(180, 1300),
+            "rapport_axes": rng.uniform(0.3, 0.8, n),
+            "angle_rad": rng.uniform(0, np.pi, n),
+            "cu_pct": rng.lognormal(0.55, 0.5, n).clip(0.5, 6),
+            "co_pct": rng.lognormal(-1.6, 0.6, n).clip(0.02, 1.2),
+            "toit_m": rng.gamma(2.2, 55, n).clip(5, 420),
+            "epaisseur_m": rng.lognormal(3.2, 0.45, n).clip(8, 110),
+        }
+    )
+
+
+def minerai_au_point(x, y, gis):
+    """Teneurs, toit et épaisseur du meilleur gisement sous chaque point."""
+    n = len(x)
+    cu, co, toit, ep = np.zeros(n), np.zeros(n), np.full(n, np.nan), np.zeros(n)
+    for g in gis.itertuples():
+        dx, dy = x - g.x_m, y - g.y_m
+        u = (dx * np.cos(g.angle_rad) + dy * np.sin(g.angle_rad)) / g.grand_axe_m
+        v = (dy * np.cos(g.angle_rad) - dx * np.sin(g.angle_rad)) / (g.grand_axe_m * g.rapport_axes)
+        r2 = u * u + v * v
+        declin = 1 - 0.6 * r2
+        m = (r2 < 1) & (g.cu_pct * declin > cu)
+        cu[m], co[m], toit[m] = g.cu_pct * declin[m], g.co_pct * declin[m], g.toit_m
+        ep[m] = g.epaisseur_m * np.sqrt(1 - 0.8 * r2[m])
+    return cu, co, toit, ep
