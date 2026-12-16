@@ -1,0 +1,4 @@
+date,mine,minerai_traite_t,teneur_entree_cu_pct,cuivre_produit_t,heures_sans_reseau,energie_reseau_kwh,energie_diesel_kwh,energie_solaire_kwh
+2026-01-01,EXEMPLE,22100,2.1,385.0,0.0,795000,0,0
+2026-01-02,EXEMPLE,18400,2.0,301.0,5.5,560000,70000,32000
+2026-01-03,EXEMPLE,20950,2.2,382.0,1.5,725000,18000,11000
