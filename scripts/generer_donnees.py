@@ -464,3 +464,116 @@ def alimenter_usine(tonnes, teneur, rep, candidat, capacite, pile_max, stock):
         pile -= traite[j]
         metal -= traite[j] * ten_jour[j]
     return accepte, traite, ten_jour, (pile, metal)
+
+
+def exploitation_annee(rng, mine, rang, debut, an, coupure, trajets_jour, stock=(0.0, 0.0)):
+    """Un an d'une mine : camions, usine et pannes, puis la pile d'attente au 31 décembre."""
+    nj = part_annee(an)
+    jours = pd.date_range(f"{an}-01-01", periods=nj, freq="D")
+    age = an - debut + np.arange(nj) / 365.25
+    pluie = np.isin(jours.month, [11, 12, 1, 2, 3])
+    n = rng.poisson(trajets_jour * np.where(pluie, 0.85, 1.08)).clip(1)
+    rep = np.repeat(np.arange(nj), n)
+    m = len(rep)
+    ordre = np.arange(m) - np.repeat(np.cumsum(n) - n, n)
+    secondes = ((ordre + rng.random(m)) / n[rep] * 86400).astype(int)
+    dist = (2.2 + 0.12 * age[rep] + rng.normal(0, 0.2, m)).clip(0.8)
+    tonnes = rng.normal(91, 6, m).clip(50, 110).round(1)
+    teneur = (2.9 - 0.25 * rang) * np.exp(-0.035 * age[rep]) * rng.lognormal(0, 0.22, m)
+    candidat = (rng.random(m) < 0.62) & (teneur >= coupure)
+
+    forme = (nj, PAR_JOUR)
+    coupe = simuler_coupures(rng, nj, pluie, INTENSITE_COUPURES[mine] * rng.lognormal(0, 0.25))
+    solaire, diesel = part_secours(mine, an, coupe)
+    marche, perturbe = regime_usine(coupe, solaire + diesel)
+    capacite_max = CAPACITE_PAR_TRAJET * trajets_jour
+    possible = capacite_max / PAR_JOUR * marche * rng.gamma(30, 1 / 30, forme)
+    capacite = possible.sum(axis=1)
+    vers_usine, traite, ten_jour, stock = alimenter_usine(
+        tonnes, teneur, rep, candidat, capacite, PILE_JOURS * capacite_max, stock
+    )
+    duree = (9 + dist * 5.2) * np.where(pluie[rep], 1.18, 1.0) * rng.lognormal(0, 0.12, m)
+    camions = pd.DataFrame(
+        {
+            "horodatage": jours[rep] + pd.to_timedelta(secondes, unit="s"),
+            "mine": mine,
+            "camion_id": np.char.add(
+                f"{mine[-1]}", np.char.zfill((np.arange(m) % CAMIONS_PAR_MINE + 1).astype(str), 2)
+            ),
+            "tonnes": tonnes.astype("float32"),
+            "teneur_estimee_cu_pct": teneur.round(3).astype("float32"),
+            "distance_km": dist.round(2).astype("float32"),
+            "duree_min": duree.round(1).astype("float32"),
+            "carburant_l": (dist * 8.2 * rng.normal(1, 0.08, m)).round(1).astype("float32"),
+            "destination": np.where(vers_usine, "usine", "sterile_ou_stock"),
+        }
+    )
+
+    debit = possible * np.divide(traite, capacite, out=np.zeros(nj), where=capacite > 0)[:, None]
+    acide = rng.normal(28, 4, forme).clip(10, 50)
+    recup = 0.80 + 0.0025 * (acide - 28) + 0.003 * age[:, None] + rng.normal(0, 0.015, forme)
+    recup -= PERTE_REPRISE * perturbe
+    recup = recup.clip(0.5, 0.95)
+    ten = ten_jour[:, None] * rng.normal(1, 0.04, forme)
+    arret = debit == 0
+    energie = debit * rng.normal(36, 3, forme)
+    # Part de chaque source dans l'énergie réellement consommée
+    source = np.divide(1.0, marche, out=np.zeros(forme), where=marche > 0)
+    kwh_solaire = energie * np.minimum(solaire * source, 1)
+    kwh_diesel = energie * np.minimum(diesel * source, 1)
+    usine = pd.DataFrame(
+        {
+            "horodatage": pd.date_range(
+                jours[0], periods=nj * PAR_JOUR, freq=f"{1440 // PAR_JOUR}min"
+            ),
+            "mine": mine,
+            "alimentation_t": debit.ravel().round(3).astype("float32"),
+            "teneur_entree_cu_pct": np.where(arret, np.nan, ten).ravel().round(3).astype("float32"),
+            "acide_kg_t": np.where(arret, np.nan, acide).ravel().round(1).astype("float32"),
+            "recuperation_cu": np.where(arret, np.nan, recup).ravel().round(4).astype("float32"),
+            "cuivre_produit_t": (debit * ten / 100 * recup).ravel().round(4).astype("float32"),
+            "energie_kwh": energie.ravel().round(1).astype("float32"),
+            "energie_diesel_kwh": kwh_diesel.ravel().round(1).astype("float32"),
+            "energie_solaire_kwh": kwh_solaire.ravel().round(1).astype("float32"),
+            "coupure_courant": coupe.ravel(),
+        }
+    )
+
+    k = rng.poisson(1.1 * nj)
+    pannes = pd.DataFrame(
+        {
+            "horodatage": jours[0] + pd.to_timedelta(rng.integers(0, nj * 86400, k), unit="s"),
+            "mine": mine,
+            "equipement": rng.choice(
+                ["camion", "pelle", "concasseur", "pompe", "convoyeur"],
+                k,
+                p=[0.45, 0.15, 0.12, 0.18, 0.10],
+            ),
+            "arret_h": rng.lognormal(1.2, 0.9, k).round(1).astype("float32"),
+            "cout_usd": rng.lognormal(7.8, 1.0, k).round(0),
+        }
+    )
+    return {"camions": camions, "usine_minute": usine, "pannes": pannes}, stock
+
+
+def ecrire_exploitation(rng, dossier, marche, trajets_jour):
+    """Écrit mine par mine et année par année pour limiter la mémoire utilisée."""
+    coupure = coupure_annuelle(marche)
+    ecrivains = {}
+    try:
+        for rang, (mine, debut) in enumerate(MINES.items()):
+            stock = (0.0, 0.0)
+            for an in range(debut, ANNEES[-1] + 1):
+                blocs, stock = exploitation_annee(
+                    rng, mine, rang, debut, an, coupure[an], trajets_jour, stock
+                )
+                for nom, d in blocs.items():
+                    bloc = pa.Table.from_pandas(d, preserve_index=False)
+                    if nom not in ecrivains:
+                        ecrivains[nom] = pq.ParquetWriter(
+                            dossier / f"{nom}.parquet", bloc.schema, compression="zstd"
+                        )
+                    ecrivains[nom].write_table(bloc)
+    finally:
+        for e in ecrivains.values():
+            e.close()
