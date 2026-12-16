@@ -206,7 +206,7 @@ def figure_prevision(r, langue):
         a.text(
             ic[i, 1] + 0.03, i, f"{x:.2f}".replace(".", "," if langue == "fr" else "."), va="center"
         )
-    a.set(title="a", xlabel=t["heures"], xlim=(0, 1.55))
+    a.set(title="a", xlabel=t["heures"], xlim=(0, 1.75))
     a.grid(axis="y", visible=False)
     d = sorted(p["par_distributeur"], key=lambda x: x[KUPREA] / x[MAXIMUM])
     for i, x in enumerate(d):
@@ -217,8 +217,9 @@ def figure_prevision(r, langue):
             (KUPREA, BLEU, "o"),
             (MAXIMUM, ENCRE, "|"),
         ):
-            b.scatter(x[k], i, color=c, marker=marque, s=70 if k == KUPREA else 20, zorder=2 if k == KUPREA else 3,
-                      label=noms.get(k, k) if i == 0 else None, lw=1.2 if marque == "|" else 0)  # fmt: skip
+            b.scatter(x[k], i, marker=marque, s=75 if k == KUPREA else 20, zorder=2 if k == KUPREA else 3,
+                      label=noms.get(k, k) if i == 0 else None, lw=1.4 if marque in "|o" else 0,
+                      **({"facecolors": "white", "edgecolors": c} if k == KUPREA else {"color": c}))  # fmt: skip
     b.set_yticks(
         range(len(d)), [f"{x['distributeur'].split(' (')[0]} ({x['calendriers']})" for x in d]
     )
