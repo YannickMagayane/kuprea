@@ -1,7 +1,10 @@
 """Prévoit les coupures du lendemain et choisit la meilleure fenêtre de maintenance.
 
-Décision prise chaque jour à 18 h : seules les heures déjà écoulées sont utilisées. Le modèle est
-appris sur certaines zones et évalué sur d'autres zones, à une période postérieure.
+Décision prise chaque jour à 18 h : seules les heures déjà écoulées sont utilisées.
+
+- Méthode adaptative (retenue) : 31 règles de répétition sont suivies en continu. Pour chaque zone,
+  on applique celle qui a le mieux réussi récemment. Aucun entraînement préalable.
+- Modèle de boosting (comparaison) : appris sur certains distributeurs, jugé sur les autres.
 """
 
 import numpy as np
@@ -11,6 +14,8 @@ from sklearn.ensemble import HistGradientBoostingRegressor
 HEURE_DECISION = 18
 RETARDS = (2, 3, 4, 5, 6, 7, 14, 21, 28)  # en jours
 PREMIER_JOUR = 31  # jours d'historique nécessaires
+CYCLES = tuple(range(2, 32))  # périodes de répétition testées, en jours
+DEBUT_REGLES = 70  # premier jour où toutes les règles peuvent être calculées
 
 
 def serie_horaire(coupures, debut, fin):
@@ -75,10 +80,6 @@ def apprendre(h, dates, jours, graine=0):
     return modele.fit(x, y)
 
 
-def predire(modele, h, dates, jour):
-    return modele.predict(variables(h, jour, dates)).reshape(len(h), 24).clip(0, 1)
-
-
 def meilleure_fenetre(score, duree):
     """Heure de début de la fenêtre de `duree` heures qui a le plus grand score, par zone."""
     return fenetres(score, duree).argmax(axis=1)
@@ -88,3 +89,61 @@ def fenetres(valeur, duree):
     """Somme de `valeur` sur chaque fenêtre de `duree` heures contenue dans la journée."""
     cumul = np.concatenate([np.zeros((len(valeur), 1)), np.cumsum(valeur, axis=1)], axis=1)
     return cumul[:, duree:] - cumul[:, :-duree]
+
+
+def predire_periode(modele, h, dates, jours):
+    """Prévisions pour plusieurs jours : tableau (zones, jours, 24)."""
+    x = np.stack([variables(h, j, dates) for j in jours])
+    y = modele.predict(x.reshape(-1, x.shape[-1])).clip(0, 1)
+    return y.reshape(len(jours), len(h), 24).transpose(1, 0, 2)
+
+
+def score_mois(h, dates, jour, nombre=12):
+    """Moyenne du même jour du mois, sur les mois précédents disponibles."""
+    indices = [
+        (dates[jour] - pd.DateOffset(months=m) - dates[0]).days for m in range(1, nombre + 1)
+    ]
+    return np.mean([h[:, i] for i in indices if i >= 0], axis=0)
+
+
+def score_cycle(h, jour, periode, longueur=56):
+    """Moyenne des jours situés `periode` jours plus tôt, 2 fois plus tôt, etc."""
+    indices = [
+        i for i in range(jour - periode, max(jour - max(longueur, 2 * periode), 0) - 1, -periode)
+    ]
+    return np.mean([h[:, i] for i in indices if i <= jour - 2], axis=0)
+
+
+def couverture(h, jour, debut, duree):
+    """Heures de coupure qui tombent dans la fenêtre choisie, par zone."""
+    return fenetres(h[:, jour], duree)[np.arange(len(h)), debut]
+
+
+def choix_adaptatif(gains, fenetre=60):
+    """Pour chaque zone et chaque jour, choisit la méthode qui a le mieux réussi récemment.
+
+    `gains` : tableau (méthodes, zones, jours). Seuls les jours jusqu'à l'avant-veille comptent,
+    car la veille n'est pas terminée au moment de décider.
+    """
+    cumul = np.concatenate([np.zeros((*gains.shape[:2], 1)), np.cumsum(gains, axis=2)], axis=2)
+    jours = np.arange(gains.shape[2])
+    fin = np.maximum(jours - 1, 0)
+    return (cumul[:, :, fin] - cumul[:, :, np.maximum(fin - fenetre, 0)]).argmax(axis=0)
+
+
+def gains_des_regles(h, dates, duree):
+    """Heures couvertes par chaque règle : (méthodes, zones, jours à partir de DEBUT_REGLES).
+
+    La méthode 0 répète le même jour du mois ; la méthode k répète un cycle de CYCLES[k - 1] jours.
+    """
+    jours = range(DEBUT_REGLES, len(dates))
+    gains = np.zeros((1 + len(CYCLES), len(h), len(jours)))
+    for a, j in enumerate(jours):
+        scores = [score_mois(h, dates, j), *(score_cycle(h, j, p) for p in CYCLES)]
+        for k, score in enumerate(scores):
+            gains[k, :, a] = couverture(h, j, meilleure_fenetre(score, duree), duree)
+    return gains
+
+
+def appliquer_choix(gains, choix):
+    return np.take_along_axis(gains, choix[None], axis=0)[0]
