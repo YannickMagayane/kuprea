@@ -43,3 +43,9 @@ d'entreprise et littérature non anglophone peu couverts.
 | P7 français | 0 | `("teneur de coupure") AND (électricité OR énergie OR courant)` |
 | P8 chine/espagnol | 0 | `("ley de corte") AND (energía OR electricidad)` |
 | P9 or+délestage | 6 | `(gold OR platinum OR copper OR mine) AND (loadshedding OR "load-shedding" OR "load shedding" OR "electricity crisis") AND (reserves OR "pay limit" OR "marginal ore" OR "low-grade ore" OR "grade")` |
+| R1 maintenance pendant coupures | 72 | `("opportunistic maintenance" OR "maintenance scheduling") AND ("load shedding" OR "power outage" OR "power outages" OR "power interruptions")` |
+| R2 idem mines | 20 | `(mine OR mines OR mining OR concentrator OR "mineral processing") AND maintenance AND ("load shedding" OR loadshedding OR "power outages") AND (schedule OR scheduling OR planning)` |
+| R3 prévoir coupures | 17 | `("load shedding" OR "power outages") AND (forecasting OR prediction) AND ("machine learning") AND ("South Africa" OR Eskom OR Africa)` |
+| R4 prévoir pour mines | 84 | `(mine OR mines OR mining OR concentrator OR "mineral processing") AND ("load shedding" OR "power outage" OR "power outages") AND (forecasting OR prediction OR predict)` |
+| R5 seuil + diesel | 7 | `("cut-off grade" OR "cutoff grade") AND (diesel OR generator OR generators OR solar OR photovoltaic OR microgrid)` |
+| R6 seuil + fiabilité | 32 | `("cut-off grade" OR "cutoff grade") AND (reliability OR availability) AND (plant OR mill OR concentrator OR power)` |

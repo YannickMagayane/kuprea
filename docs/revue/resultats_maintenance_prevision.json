@@ -1,0 +1,633 @@
+{
+ "R1 maintenance pendant coupures": {
+  "requete": "(\"opportunistic maintenance\" OR \"maintenance scheduling\") AND (\"load shedding\" OR \"power outage\" OR \"power outages\" OR \"power interruptions\")",
+  "total": 72,
+  "resultats": [
+   {
+    "t": "Monthly Power Outage Maintenance Scheduling for Power Grids Based on Interpretable Reinforcement Learning",
+    "y": 2025,
+    "doi": "https://doi.org/10.3390/en18205454"
+   },
+   {
+    "t": "Optimal decision-making method for power grid maintenance scheduling during multiple power outage events based on large language models",
+    "y": 2026,
+    "doi": "https://doi.org/10.3389/fenrg.2026.1889135"
+   },
+   {
+    "t": "FACTORS RESPONSIBLE FOR INCESSANT ELECTRICITY POWER OUTAGES IN AKURE, NIGERIA",
+    "y": 2024,
+    "doi": null
+   },
+   {
+    "t": "Spatial Predictive Modeling of Power Outages Resulting from Distribution Equipment Failure: A Case of Thailand",
+    "y": 2023,
+    "doi": "https://doi.org/10.13052/jmm1550-4646.1954"
+   },
+   {
+    "t": "Spatial Spillovers in Power Outage Duration , Weather Exposure and Transmission Network Effects in Swedish Municipalities",
+    "y": 2026,
+    "doi": null
+   },
+   {
+    "t": "A Two-Stage Decision Method for Power Outage Maintenance Risk Based on Knowledge Graph and Combinatorial Optimization",
+    "y": 2026,
+    "doi": "https://doi.org/10.1109/icetac70565.2026.11636199"
+   },
+   {
+    "t": "Combined optimization of a noval load shedding program and the maintenance scheduling problem of distribution network",
+    "y": 2012,
+    "doi": "https://doi.org/10.1109/powercon.2012.6401262"
+   },
+   {
+    "t": "A Study on Maintenance Scheduling of Thermal Units",
+    "y": 1998,
+    "doi": "https://doi.org/10.1541/ieejpes1990.118.12_1357"
+   },
+   {
+    "t": "Techniques for Optimal Maintenance Scheduling",
+    "y": 2013,
+    "doi": "https://doi.org/10.9790/1676-0741116"
+   },
+   {
+    "t": "A preventive opportunistic maintenance method for railway traction power supply system based on equipment reliability",
+    "y": 2020,
+    "doi": "https://doi.org/10.1007/s40534-020-00211-0"
+   },
+   {
+    "t": "Reliability-Centered Maintenance Scheduling of Photovoltaic Components According to Failure Effects",
+    "y": 2022,
+    "doi": "https://doi.org/10.3390/en15072529"
+   },
+   {
+    "t": "Research on Transmission Equipment Maintenance Scheduling DecisionMaking System",
+    "y": 2011,
+    "doi": null
+   },
+   {
+    "t": "Maintenance Scheduling Optimization Using MILP and Asset LCA",
+    "y": 2026,
+    "doi": "https://doi.org/10.32738/jeppm-2025-157"
+   },
+   {
+    "t": "Optimized maintenance scheduling considering customer sensitivity to service interruptions",
+    "y": 2016,
+    "doi": "https://doi.org/10.1109/tdcllm.2016.8013235"
+   },
+   {
+    "t": "Acquiring Constraints for a Non-linear Transmission Maintenance Scheduling Problem",
+    "y": 2024,
+    "doi": "https://doi.org/10.1007/978-3-031-60597-0_3"
+   },
+   {
+    "t": "Generation maintenance scheduling with renewable sources based on production and reliability costs",
+    "y": 2021,
+    "doi": "https://doi.org/10.1016/j.ijepes.2021.107370"
+   },
+   {
+    "t": "Application of Analytic Hierarchy Process (AHP) in load shedding scheme for electrical power system",
+    "y": 2010,
+    "doi": "https://doi.org/10.1109/eeeic.2010.5489942"
+   },
+   {
+    "t": "Maintenance Schedule of Transmission System Based on Equal Risk",
+    "y": 2012,
+    "doi": null
+   },
+   {
+    "t": "Risk-Based Coordination of Maintenance Scheduling and Unit Commitment in Power Systems",
+    "y": 2020,
+    "doi": "https://doi.org/10.1109/access.2020.2982183"
+   },
+   {
+    "t": "Multistage Condition-Based Resilient Maintenance Scheduling for Power Systems During Ice Storms",
+    "y": 2023,
+    "doi": "https://doi.org/10.1109/tia.2023.3336851"
+   },
+   {
+    "t": "An Optimization Security Correction Method for Maintenance Scheduling Considering Load Transfer",
+    "y": 2010,
+    "doi": null
+   },
+   {
+    "t": "Preventive Transmission Maintenance Scheduling against Extreme Weather Events",
+    "y": 2023,
+    "doi": "https://doi.org/10.1109/aeees56888.2023.10114373"
+   },
+   {
+    "t": "Pre-disaster transmission maintenance scheduling considering network topology optimization",
+    "y": 2023,
+    "doi": "https://doi.org/10.3389/fenrg.2022.1116564"
+   },
+   {
+    "t": "Transmission maintenance scheduling strategy considering potential fault risk balance",
+    "y": 2015,
+    "doi": "https://doi.org/10.1002/etep.2049"
+   },
+   {
+    "t": "A NEW MULTI-OBJECTIVE IMMUNE ALGORITHM FOR GENERATION AND TRANSMISSION EQUIPMENT MAINTENANCE SCHEDULING",
+    "y": 2017,
+    "doi": "https://doi.org/10.2316/journal.203.2017.3.203-6368"
+   }
+  ]
+ },
+ "R2 idem mines": {
+  "requete": "(mine OR mines OR mining OR concentrator OR \"mineral processing\") AND maintenance AND (\"load shedding\" OR loadshedding OR \"power outages\") AND (schedule OR scheduling OR planning)",
+  "total": 20,
+  "resultats": [
+   {
+    "t": "Data mining application for the collection of scheduled power outages made by electricity distributors in Peru",
+    "y": 2021,
+    "doi": "https://doi.org/10.1109/icapai49758.2021.9462059"
+   },
+   {
+    "t": "Association Rule Mining for Power Outages Caused by Animals and Vegetation in Electrical Distribution Systems",
+    "y": 2023,
+    "doi": "https://doi.org/10.1145/3628454.3631857"
+   },
+   {
+    "t": "A Two-Stage Decision Method for Power Outage Maintenance Risk Based on Knowledge Graph and Combinatorial Optimization",
+    "y": 2026,
+    "doi": "https://doi.org/10.1109/icetac70565.2026.11636199"
+   },
+   {
+    "t": "Application of artificial intelligence-based power outage demand rationality verification and window period recommendation technology in maintenance optimization",
+    "y": 2024,
+    "doi": "https://doi.org/10.1145/3677182.3677306"
+   },
+   {
+    "t": "Recent GDP growth outcomes exceed expectations despite record power outages",
+    "y": 2024,
+    "doi": null
+   },
+   {
+    "t": "Multidimensional Data Model and Analysis Method of Power Outage Factors in Distribution Network",
+    "y": 2018,
+    "doi": "https://doi.org/10.12783/dteees/appeec2018/23585"
+   },
+   {
+    "t": "Analysis of Visual Distribution Optimization of Power Grid Based on Data Mining",
+    "y": 2020,
+    "doi": "https://doi.org/10.1145/3421766.3421815"
+   },
+   {
+    "t": "Model Construction of Early Warning for Frequently Outage Complaint Based on Data Mining",
+    "y": 2018,
+    "doi": "https://doi.org/10.1051/matecconf/201817301002"
+   },
+   {
+    "t": "- Program Planning and Management",
+    "y": 2013,
+    "doi": "https://doi.org/10.1201/b15483-12"
+   },
+   {
+    "t": "Key Feature Mining Method for Power-Cut Window Based on Grey Relational Analysis",
+    "y": 2022,
+    "doi": "https://doi.org/10.1109/imcec55388.2022.10019909"
+   },
+   {
+    "t": "Assessing the Consequences of Inadequate Wastewater Treatment on River Ecosystems in Free State Province, South Africa",
+    "y": 2025,
+    "doi": "https://doi.org/10.1007/978-3-031-88850-2_11"
+   },
+   {
+    "t": "Two years of operation at Kansanshi's sulphuric acid plant",
+    "y": 2017,
+    "doi": "https://doi.org/10.17159/2411-9717/2017/v117n11a4"
+   },
+   {
+    "t": "Desenvolvimento de um Sistema de Apoio à Decisão para a Manutenção Preditiva dos ativos de uma Subestação Elétrica",
+    "y": 2015,
+    "doi": "https://doi.org/10.34626/zx1q-qd51"
+   },
+   {
+    "t": "A Capability Perspective on the Unintended Consequences of Public Sector Reform Processes",
+    "y": 2013,
+    "doi": "https://doi.org/10.5465/ambpp.2013.14028abstract"
+   },
+   {
+    "t": "Why the Lights Went Out: A Capability Perspective on the Unintended Consequences of Sector Reforms",
+    "y": 2013,
+    "doi": "https://doi.org/10.5465/aomafr.2012.0114"
+   },
+   {
+    "t": "Facing crisis: how Ecuador's energy shortages threaten public health",
+    "y": 2025,
+    "doi": "https://doi.org/10.3389/fhumd.2025.1607564"
+   },
+   {
+    "t": "\"GAS TURBINES: A PROBLEM CREATOR OR SOLVER IN OFFSHORE DRILLING\"",
+    "y": 1968,
+    "doi": "https://doi.org/10.2118/2178-ms"
+   },
+   {
+    "t": "Significance of Smart meters in Modern Energy Management Systems",
+    "y": 2020,
+    "doi": "https://doi.org/10.5281/zenodo.20773504"
+   },
+   {
+    "t": "Blood storage and transportation",
+    "y": 2020,
+    "doi": "https://doi.org/10.1111/voxs.12599"
+   },
+   {
+    "t": "Iraq Desperate To Rebuild Shattered Health System",
+    "y": 2004,
+    "doi": "https://doi.org/10.1176/pn.39.21.00390001a"
+   }
+  ]
+ },
+ "R3 prévoir coupures": {
+  "requete": "(\"load shedding\" OR \"power outages\") AND (forecasting OR prediction) AND (\"machine learning\") AND (\"South Africa\" OR Eskom OR Africa)",
+  "total": 17,
+  "resultats": [
+   {
+    "t": "Predictive Model of Energy Consumption Using Machine Learning: A Case Study of Residential Buildings in South Africa",
+    "y": 2024,
+    "doi": "https://doi.org/10.3390/su16114365"
+   },
+   {
+    "t": "Hybrid Forecasting for Energy Consumption in South Africa: LSTM and XGBoost Approach",
+    "y": 2025,
+    "doi": "https://doi.org/10.3390/en18164285"
+   },
+   {
+    "t": "Short-Term Forecasting of Unplanned Power Outages Using Machine Learning Algorithms: A Robust Feature Engineering Strategy Against Multicollinearity and Nonlinearity",
+    "y": 2025,
+    "doi": "https://doi.org/10.3390/en18184994"
+   },
+   {
+    "t": "Data mining and machine learning : a study of the CO2 emission trends in South Africa",
+    "y": 2024,
+    "doi": "https://doi.org/10.51415/10321/5580"
+   },
+   {
+    "t": "Enhancing South Africa’s power grid management with AI: deep learning models for short-term forecasting of Eskom’s renewable generation under weather uncertainty",
+    "y": 2026,
+    "doi": "https://doi.org/10.1007/s44379-026-00061-3"
+   },
+   {
+    "t": "An Application of Ensemble Stacking in Machine Learning to Predict Short-term Electricity Demand in South Africa",
+    "y": 2025,
+    "doi": "https://doi.org/10.19139/soic-2310-5070-2170"
+   },
+   {
+    "t": "A South African Power Supply Reliability Dataset, Structured for Count Time Series and Machine Learning Applications",
+    "y": 2026,
+    "doi": "https://doi.org/10.3390/data11060149"
+   },
+   {
+    "t": "Scenario-Based Stochastic Optimization for Renewable Integration Under Forecast Uncertainty: A South African Power System Case Study",
+    "y": 2025,
+    "doi": "https://doi.org/10.3390/pr13082560"
+   },
+   {
+    "t": "Wavelet-machine learning in wind prediction: A hybrid approach",
+    "y": 2026,
+    "doi": null
+   },
+   {
+    "t": "Does ESG Still Signal Value When the Lights Go Out? A Machine Learning Analysis of REIT Behaviour Under Load Shedding",
+    "y": 2025,
+    "doi": "https://doi.org/10.15396/afres2025-035"
+   },
+   {
+    "t": "Hybridization of statistical machine learning and numerical models for improving beam, diffuse and global solar radiation prediction",
+    "y": 2022,
+    "doi": "https://doi.org/10.1016/j.clet.2022.100529"
+   },
+   {
+    "t": "Experimental Implementation of a Machine Learning-Based Adaptive Load Prioritisation and Dynamic Load Shedding Scheme for Demand-Side Management in a Nigerian University Campus Microgrid: Planning Margins and Operational Cost Implications",
+    "y": 2026,
+    "doi": "https://doi.org/10.5281/zenodo.24439714"
+   },
+   {
+    "t": "Short-Term Load Forecasting for Residential-Level Smart Microgrids: A Comparative Evaluation of Machine Learning and Deep Learning Architectures",
+    "y": 2026,
+    "doi": "https://doi.org/10.1109/icecet65726.2026.11632720"
+   },
+   {
+    "t": "Machine Learning for Improved Boiler Control in the Power Generation Industry",
+    "y": 2020,
+    "doi": "https://doi.org/10.5281/zenodo.23639733"
+   },
+   {
+    "t": "AI-Optimised Public-Private Investment Alignment Models for Resilient South African Energy Infrastructure: A Policy-Driven Computational Framework for Just Transition and Infrastructure Resilience",
+    "y": 2024,
+    "doi": null
+   },
+   {
+    "t": "HK-DeepIV: heat-kernel geometric diagnostics and early-warning signals for curvature-induced interference in financial correlation networks",
+    "y": 2026,
+    "doi": "https://doi.org/10.3389/fdata.2026.1925931"
+   },
+   {
+    "t": "How to reload and upgrade digital health to serve the healthcare needs of Nigerians",
+    "y": 2024,
+    "doi": "https://doi.org/10.3389/fdgth.2023.1225092"
+   }
+  ]
+ },
+ "R4 prévoir pour mines": {
+  "requete": "(mine OR mines OR mining OR concentrator OR \"mineral processing\") AND (\"load shedding\" OR \"power outage\" OR \"power outages\") AND (forecasting OR prediction OR predict)",
+  "total": 84,
+  "resultats": [
+   {
+    "t": "Comparison and Validation of Statistical Methods for Predicting Power Outage Durations in the Event of Hurricanes",
+    "y": 2011,
+    "doi": "https://doi.org/10.1111/j.1539-6924.2011.01618.x"
+   },
+   {
+    "t": "Multi-Stage Prediction for Zero-Inflated Hurricane Induced Power Outages",
+    "y": 2018,
+    "doi": "https://doi.org/10.1109/access.2018.2877078"
+   },
+   {
+    "t": "Power Outage Detection and Prediction Model Using Data Mining Technique",
+    "y": 2024,
+    "doi": "https://doi.org/10.1109/iceib61477.2024.10602669"
+   },
+   {
+    "t": "Importance of soil and elevation characteristics for modeling hurricane-induced power outages",
+    "y": 2010,
+    "doi": "https://doi.org/10.1007/s11069-010-9672-9"
+   },
+   {
+    "t": "A multi-hazard approach to assess severe weather-induced major power outage risks in the U.S.",
+    "y": 2018,
+    "doi": "https://doi.org/10.1016/j.ress.2018.03.015"
+   },
+   {
+    "t": "Hurricane Isaac: A Longitudinal Analysis of Storm Characteristics and Power Outage Risk",
+    "y": 2016,
+    "doi": "https://doi.org/10.1111/risa.12552"
+   },
+   {
+    "t": "Design Mechanism of Power Outage Perception Prediction Model Based on Big Data Technology",
+    "y": 2023,
+    "doi": "https://doi.org/10.1109/ickii58656.2023.10332587"
+   },
+   {
+    "t": "Research on Power Outage Data Mining Pattern using Apriori-based Association Rule Algorithm",
+    "y": 2025,
+    "doi": "https://doi.org/10.1109/icdcece65353.2025.11035758"
+   },
+   {
+    "t": "Prediction of Power Outage Quantity of Distribution Network Users under Typhoon Disaster Based on Random Forest and Important Variables",
+    "y": 2021,
+    "doi": "https://doi.org/10.1155/2021/6682242"
+   },
+   {
+    "t": "Fault Diagnosis Algorithm Based on Power Outage Data in Power Grid",
+    "y": 2023,
+    "doi": "https://doi.org/10.4108/ew.4657"
+   },
+   {
+    "t": "Should maximum pressures in ore pipelines be computed out of system startups or power outages?",
+    "y": 2013,
+    "doi": "https://doi.org/10.1016/j.mineng.2013.09.006"
+   },
+   {
+    "t": "Loadstar: Load shedding in data stream mining",
+    "y": null,
+    "doi": null
+   },
+   {
+    "t": "Towards a Resilient Grid: A Risk-Based Decision Analysis Incorporating the Impacts of Severe Weather-Induced Power Outages",
+    "y": 2017,
+    "doi": null
+   },
+   {
+    "t": "Load shedding in network monitoring applications",
+    "y": 2008,
+    "doi": "https://doi.org/10.5821/dissertation-2117-94426"
+   },
+   {
+    "t": "Loadstar: A Load Shedding Scheme for Classifying Data Streams",
+    "y": 2005,
+    "doi": "https://doi.org/10.1137/1.9781611972757.31"
+   },
+   {
+    "t": "An adaptive load shedding technique for controlled islanding",
+    "y": 2011,
+    "doi": null
+   },
+   {
+    "t": "Load Shedding for Window Joins on Multiple Data Streams",
+    "y": 2007,
+    "doi": "https://doi.org/10.1109/icdew.2007.4401054"
+   },
+   {
+    "t": "Novel QoS Load Shedding Architecture Based on AR* -GRNN",
+    "y": 2011,
+    "doi": null
+   },
+   {
+    "t": "Load Shedding using Window Aggregation Queries on Data Streams",
+    "y": 2012,
+    "doi": "https://doi.org/10.5120/8598-2362"
+   },
+   {
+    "t": "LOCI: Load Shedding through Class-Preserving Data Acquisition",
+    "y": 2006,
+    "doi": "https://doi.org/10.1109/icdm.2006.100"
+   },
+   {
+    "t": "A Novel Load Shedding Framework LS-LG for Similarity Querying on Data Stream",
+    "y": 2009,
+    "doi": "https://doi.org/10.1109/wcse.2009.278"
+   },
+   {
+    "t": "A New Expert System for Load Shedding in Oil & Gas Plants – A Practical Case Study",
+    "y": 2012,
+    "doi": "https://doi.org/10.5772/21078"
+   },
+   {
+    "t": "Development of a Predictive Model for Forecasting Customer Satisfaction Levels in Enugu Electricity Distribution Company (EEDC) Using Data Mining Techniques.",
+    "y": 2026,
+    "doi": "https://doi.org/10.51583/ijltemas.2026.150600062"
+   },
+   {
+    "t": "Measuring, understanding, and improving the performance of fully grouted resin bolts in underground coal mines",
+    "y": 2015,
+    "doi": null
+   },
+   {
+    "t": "Helca Mining Company",
+    "y": 2017,
+    "doi": null
+   }
+  ]
+ },
+ "R5 seuil + diesel": {
+  "requete": "(\"cut-off grade\" OR \"cutoff grade\") AND (diesel OR generator OR generators OR solar OR photovoltaic OR microgrid)",
+  "total": 7,
+  "resultats": [
+   {
+    "t": "The effect of carbon pricing on cut-off grade and optimal pit limits in a high grade copper-cobalt deposit",
+    "y": 2022,
+    "doi": "https://doi.org/10.1016/j.jclepro.2022.131766"
+   },
+   {
+    "t": "Material flow analysis and material flow cost accounting of the resource-energy-water nexus: A case study of a sedimentary phosphate mine",
+    "y": 2026,
+    "doi": "https://doi.org/10.1016/j.resourpol.2026.106045"
+   },
+   {
+    "t": "Data for A Rapid Analytical Method for Evaluating the Economic Effects of Changes in the Overall Slope Angle of Open-Pit Mines",
+    "y": 2026,
+    "doi": "https://doi.org/10.17632/swcmgryjds"
+   },
+   {
+    "t": "The Engineering Requirements in Mining an Apparently Simple, Yet Very Complex, Mineral Resource",
+    "y": 1989,
+    "doi": null
+   },
+   {
+    "t": "Limestone quarry quality optimization for a cement factory in Turkey",
+    "y": 2008,
+    "doi": null
+   },
+   {
+    "t": "The Cleveland Stratabound Tin Deposits, Tasmania, Australia: A Review of Their Economic Geology, Exploration, Evaluation and Production",
+    "y": 1988,
+    "doi": "https://doi.org/10.1007/978-3-642-72765-8_7"
+   },
+   {
+    "t": "Beryllium resources in New Mexico and adjacent areas",
+    "y": 2010,
+    "doi": "https://doi.org/10.58799/ofr-533"
+   }
+  ]
+ },
+ "R6 seuil + fiabilité": {
+  "requete": "(\"cut-off grade\" OR \"cutoff grade\") AND (reliability OR availability) AND (plant OR mill OR concentrator OR power)",
+  "total": 32,
+  "resultats": [
+   {
+    "t": "Cut-off Grade-A Concept",
+    "y": 2025,
+    "doi": "https://doi.org/10.36948/ijfmr.2025.v07i05.56528"
+   },
+   {
+    "t": "A theory of compound decisions on mill-dump cutoff grades",
+    "y": 1981,
+    "doi": null
+   },
+   {
+    "t": "Optimal mill cut-off grade modeling in the mineral deposits via MIP: Haftcheshmeh copper deposit",
+    "y": 2016,
+    "doi": "https://doi.org/10.1134/s1062739116041142"
+   },
+   {
+    "t": "A mixed integer programming based cut-off grade model for open-pit mining of complex poly-metallic resources",
+    "y": 2021,
+    "doi": "https://doi.org/10.1016/j.resourpol.2021.102076"
+   },
+   {
+    "t": "DEVELOPMENT OF GENERALIZED CUTOFF GRADE OPTIMIZATION ALGORITHM FOR OPEN PIT MINING OPERATIONS",
+    "y": 1982,
+    "doi": null
+   },
+   {
+    "t": "Optimal extraction sequence modeling for open pit mining operation considering the dynamic cutoff grade",
+    "y": 2016,
+    "doi": "https://doi.org/10.1134/s1062739116041465"
+   },
+   {
+    "t": "Preparation and Certification of Nickel Ore and Nickel Concentrate Reference Materials",
+    "y": 2013,
+    "doi": null
+   },
+   {
+    "t": "Integrated Schedule Optimisation",
+    "y": 2012,
+    "doi": null
+   },
+   {
+    "t": "Easy profit maximization method for open-pit mining",
+    "y": 2013,
+    "doi": "https://doi.org/10.1016/j.jrmge.2013.07.001"
+   },
+   {
+    "t": "Techno-economic evaluation of bulk ore sorting for copper ore at the Panaust Phu Kham Operation",
+    "y": 2016,
+    "doi": null
+   },
+   {
+    "t": "Strategic Design of an Underground Mine under Conditions of Metal Price Uncertainty",
+    "y": 2008,
+    "doi": "https://doi.org/10.83197/4647"
+   },
+   {
+    "t": "Exploitation of uranium resources in Turkey - A short review in retrospect of the technical and economical aspects",
+    "y": 2000,
+    "doi": null
+   },
+   {
+    "t": "A nonlinear goal-programming-based DE and ANN approach to grade optimization in iron mining",
+    "y": 2015,
+    "doi": "https://doi.org/10.1007/s00521-015-2006-9"
+   },
+   {
+    "t": "Malanjkhand: Proterozoic Porphyry Copper Deposit, M.P. India",
+    "y": 1989,
+    "doi": "https://doi.org/10.17491/jgsi/1989/340505"
+   },
+   {
+    "t": "Uso da inovação tecnológica na mineração do ouro - um estudo dos aspectos técnicos e econômicos",
+    "y": 2020,
+    "doi": null
+   },
+   {
+    "t": "Location theory applied to optimize the position of road exit(s) in open pit mining (case study)",
+    "y": 2018,
+    "doi": "https://doi.org/10.1007/s12517-018-4165-3"
+   },
+   {
+    "t": "Recovery of Rare Earth Elements Minerals from Iron-Oxide-Silicate-Rich Tailings: Research Review",
+    "y": 2022,
+    "doi": "https://doi.org/10.3390/eng3020020"
+   },
+   {
+    "t": "What Does a Better Mine Plan Prove? A Critical Review of Whittle Enterprise Theory",
+    "y": 2026,
+    "doi": "https://doi.org/10.5281/zenodo.25215383"
+   },
+   {
+    "t": "A simultaneous mining and mineral processing optimization and sustainability evaluation prepared during a platinum project prefeasibility study",
+    "y": 2016,
+    "doi": "https://doi.org/10.17159/2411-9717/2016/v116n2a4"
+   },
+   {
+    "t": "Constrained Maximization of the Economic Production Model of Lithium Ore Exploration in Nasarawa",
+    "y": 2024,
+    "doi": "https://doi.org/10.52589/ajmss-o1ezndib"
+   },
+   {
+    "t": "Evaluation of energy-efficiency, emission pricing and pre-concentration for the optimised development of a Au-Cu deposit",
+    "y": 2014,
+    "doi": "https://doi.org/10.14264/uql.2017.739"
+   },
+   {
+    "t": "Geological and economic conditions of the Gar iron ore deposit development (Amur region, Russia)",
+    "y": 2005,
+    "doi": "https://doi.org/10.1007/3-540-27946-6_35"
+   },
+   {
+    "t": "ECONOMIC EVALUATION OF BULGHAH MINE PROJECT GOLD DEPOSIT IN SAUDI ARABIA",
+    "y": 2009,
+    "doi": null
+   },
+   {
+    "t": "Mineral Recovery Performance in Marine Mining",
+    "y": 1996,
+    "doi": "https://doi.org/10.4043/8009-ms"
+   },
+   {
+    "t": "The Application of Current Mineral Processing and Extractive Metallurgy Technologies to Potential Rare Earth Ores in the U.S. Coal Measures: Near-Term Opportunities to Fill Out the U.S. Value Chain",
+    "y": 2019,
+    "doi": "https://doi.org/10.2172/1595955"
+   }
+  ]
+ }
+}
