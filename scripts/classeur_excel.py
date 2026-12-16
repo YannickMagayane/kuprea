@@ -319,3 +319,68 @@ def feuille_simulateur(wb):
             ws.cell(i, j).border = TRAIT
     for col, largeur in zip("ABCD", (38, 15, 11, 58), strict=True):
         ws.column_dimensions[col].width = largeur
+
+
+def ecrire_apercu(sortie, con):
+    wb = Workbook()
+    wb.remove(wb.active)
+    accueil = feuille(
+        wb, "Accueil", "KUPREA", "Le minerai fantôme : ce que les coupures de courant coûtent", 4
+    )
+    bord = feuille(
+        wb, "Tableau de bord", "Tableau de bord", "Trois mines fictives, de 2008 à 2026", 14
+    )
+    s = synthese(con)
+    ws = feuille(
+        wb, "Synthèse", "Synthèse annuelle", "Totaux calculés sur toute la base, pas un extrait", 9
+    )
+    noms = ["Mine", "Année", "Jours", "Minerai traité (t)", "Cuivre produit (t)"]
+    noms += ["Heures sans réseau", "Réseau (MWh)", "Diesel (MWh)", "Solaire (MWh)"]
+    fin = tableau(ws, s, noms=noms)
+    for i in range(5, fin + 1):
+        ws.cell(i, 6).number_format = "#,##0.0"
+    feuille_simulateur(wb)
+    series, mines, fin_series = feuille_series(wb, s, fin)
+    feuille_tableau_de_bord(wb, bord, series, mines, fin_series, fin)
+
+    liens = [
+        ("Tableau de bord", "Indicateurs et graphiques", None),
+        ("Synthèse", "Une ligne par mine et par an", len(s)),
+        ("Simulateur", "Entrez vos coûts et vos coupures, lisez votre seuil", None),
+        ("Séries", "Chiffres des graphiques", None),
+    ]
+    for table, description in TABLES.items():
+        d = con.execute(
+            f"SELECT * FROM {table} USING SAMPLE reservoir({LIGNES_EXTRAIT} ROWS) REPEATABLE (1)"
+        ).df()
+        total = con.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
+        d = d.sort_values(list(d.columns[:2]), ignore_index=True)
+        mention = "Table complète" if len(d) == total else f"Extrait au hasard de {len(d)} lignes"
+        sous_titre = f"{description}. {mention} sur {total:,}".replace(",", " ")
+        x = feuille(
+            wb, table, table.replace("_", " ").capitalize(), sous_titre, len(d.columns), GRIS
+        )
+        tableau(x, d)
+        liens.append((table, description, total))
+
+    ecrire(accueil, "A4", "Données fictives.", 11, True, CUIVRE)
+    ecrire(
+        accueil,
+        "A5",
+        "Les mines, les prix et les coupures sont simulés. Ils ne décrivent aucune entreprise réelle.",
+    )
+    entetes(accueil, 7, ["Feuille", "Contenu", "Lignes dans la base"])
+    for i, (nom, description, total) in enumerate(liens, 8):
+        c = ecrire(accueil, f"A{i}", nom, 10, True, CUIVRE)
+        c.hyperlink = f"#'{nom}'!A1"
+        c.font = Font(name=POLICE, size=10, bold=True, color=CUIVRE, underline="single")
+        ecrire(accueil, f"B{i}", description)
+        ecrire(accueil, f"C{i}", total, fmt="#,##0")
+        for j in range(1, 4):
+            accueil.cell(i, j).border = TRAIT
+        accueil.row_dimensions[i].height = 19
+    bas = 9 + len(liens)
+    ecrire(accueil, f"A{bas}", "Kuprea 1.0.0, recherche de Yannick Magayane", 9, couleur=GRIS)
+    for col, largeur in zip("ABCD", (26, 58, 22, 10), strict=True):
+        accueil.column_dimensions[col].width = largeur
+    wb.save(sortie / "apercu_kuprea.xlsx")
