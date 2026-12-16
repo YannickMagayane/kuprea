@@ -1,0 +1,38 @@
+% Mise en page commune aux versions anglaise et française
+\ProvidesPackage{kuprea}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{textcomp}
+\RequirePackage[a4paper,top=22mm,bottom=20mm,left=17mm,right=17mm,columnsep=7mm]{geometry}
+\RequirePackage{tgtermes}
+\RequirePackage[scale=.92]{tgheros}
+\RequirePackage{microtype,amsmath,graphicx,booktabs,tabularx,array,xcolor,enumitem,fancyhdr,titlesec,caption,csquotes}
+\RequirePackage[backend=biber,style=numeric-comp,sorting=none,giveninits=true,maxbibnames=8,date=long,urldate=long]{biblatex}
+\RequirePackage[hidelinks]{hyperref}
+\addbibresource{references.bib}
+\definecolor{accent}{HTML}{1B5FAE}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent}
+\titleformat{\section}{\sffamily\bfseries\large}{\thesection}{.6em}{}
+\titleformat{\subsection}{\sffamily\bfseries\normalsize}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .6ex}{.7ex}
+\titlespacing*{\subsection}{0pt}{1.6ex plus .4ex}{.4ex}
+\captionsetup{font={small,sf},labelfont=bf,labelsep=quad,justification=justified,singlelinecheck=false}
+\setlist{nosep,leftmargin=1.3em}
+\renewcommand{\bibfont}{\footnotesize}
+\renewbibmacro{in:}{\ifentrytype{article}{}{\printtext{\bibstring{in}\intitlepunct}}}
+\urlstyle{same}
+\renewcommand{\topfraction}{.9}\renewcommand{\dbltopfraction}{.9}\renewcommand{\textfraction}{.08}
+\setcounter{dbltopnumber}{3}\raggedbottom
+\setcounter{biburllcpenalty}{7000}\setcounter{biburlucpenalty}{8000}\setcounter{biburlnumpenalty}{7000}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.4pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+% \entete{type}{titre}{informations}{auteur}{affiliation}{titre du résumé}{résumé}{mots-clés}
+\newcommand{\entete}[8]{\twocolumn[{%
+  {\sffamily\small\bfseries #1\par}\vspace{1.5mm}\hrule height 1pt\vspace{4mm}
+  {\sffamily\bfseries\fontsize{21}{25}\selectfont\raggedright #2\par}\vspace{6mm}
+  \begin{minipage}[t]{.25\textwidth}\sffamily\footnotesize\raggedright #3\end{minipage}\hfill
+  \begin{minipage}[t]{.70\textwidth}{\sffamily\bfseries #4}\\[.5mm]{\sffamily\footnotesize #5}\par\vspace{4mm}
+  {\sffamily\bfseries #6}\par\vspace{1mm}#7\par\vspace{2.5mm}{\sffamily\footnotesize #8}\end{minipage}
+  \vspace{5mm}\hrule height .4pt\vspace{6mm}}]\thispagestyle{fancy}}
