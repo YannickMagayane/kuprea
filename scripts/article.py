@@ -33,7 +33,7 @@ FR = {BOOSTING: "Boosting", KUPREA: "Adaptative (cette étude)", REGLE: "Même j
 TEXTES = {
     "en": {
         "coupure": "During the outage", "reprise": "During restart", "recup": "Lower recovery",
-        "perte": "Capacity lost (%)", "sans": "No backup", "diesel": "Diesel",
+        "rdc": "Published\nDRC losses", "perte": "Capacity lost (%)", "sans": "No backup", "diesel": "Diesel",
         "mixte": "Diesel + solar", "minutes": "Minutes after power returns",
         "debit": "Throughput (% of normal)", "teneur": "Copper grade (%)", "mt": "Million tonnes",
         "seuil": "cut-off", "fantome": "Ghost copper (% of profitable)",
@@ -41,7 +41,7 @@ TEXTES = {
     },
     "fr": {
         "coupure": "Pendant la coupure", "reprise": "Au redémarrage", "recup": "Récupération réduite",
-        "perte": "Capacité perdue (%)", "sans": "Aucun secours", "diesel": "Diesel",
+        "rdc": "Pertes publiées\nen RDC", "perte": "Capacité perdue (%)", "sans": "Aucun secours", "diesel": "Diesel",
         "mixte": "Diesel + solaire", "minutes": "Minutes après le retour du courant",
         "debit": "Débit (% du normal)", "teneur": "Teneur en cuivre (%)", "mt": "Millions de tonnes",
         "seuil": "seuil", "fantome": "Cuivre fantôme (% du rentable)",
@@ -134,17 +134,9 @@ def figure_gisement(r, langue):
             textcoords="offset points",
             va="center",
         )
-    for p in {
-        round(s["capacité perdue (%)"], 2): s["perte publiée"] for s in kd["scenario_rdc"]
-    }.items():
-        b.axvline(p[0], color=ENCRE, lw=0.8, ls=":")
-        b.text(
-            p[0] + 0.5,
-            37.5,
-            p[1].rsplit(" ", 1)[0].replace("-", "-\n").replace(" ", "\n"),
-            va="top",
-            fontsize=6.5,
-        )
+    publiees = [s["capacité perdue (%)"] for s in kd["scenario_rdc"]]
+    b.axvspan(min(publiees), max(publiees), color=ENCRE, alpha=0.1, lw=0)
+    b.text((min(publiees) + max(publiees)) / 2, 37.3, t["rdc"], va="top", ha="center", fontsize=6.5)
     b.set(title="b", xlabel=t["perte"], ylabel=t["fantome"], xlim=(4, 51), ylim=(-0.5, 38))
     b.set_xticks([10, 20, 30, 40])
     axe(a, langue)
@@ -178,7 +170,9 @@ def figure_prevision(r, langue):
         ):
             b.scatter(x[k], i, color=c, marker=marque, s=70 if k == KUPREA else 20, zorder=2 if k == KUPREA else 3,
                       label=noms.get(k, k) if i == 0 else None, lw=1.2 if marque == "|" else 0)  # fmt: skip
-    b.set_yticks(range(len(d)), [f"{x['distributeur']} ({x['calendriers']})" for x in d])
+    b.set_yticks(
+        range(len(d)), [f"{x['distributeur'].split(' (')[0]} ({x['calendriers']})" for x in d]
+    )
     b.set(title="b", xlabel=t["heures"], xlim=(0, 1.7))
     b.grid(axis="y", visible=False)
     b.legend(
@@ -207,15 +201,20 @@ def chiffres(s, r, langue):
     surcout = sum(x["surcoût d'énergie (M$)"] for x in energie)
     diesel = s["seuils_diesel"][-1]
     fantome = {x["coûts fixes"]: x for x in s["minerai_fantome"]}
-    sc = {(x["perte publiée"].split()[0], x["coûts fixes"]): x for x in kd["scenario_rdc"]}
+    sc = {(x["perte publiée"], x["coûts fixes"]): x for x in kd["scenario_rdc"]}
+    moyen = [x for x in kd["scenario_rdc"] if x["coûts fixes"] == "35%"]
+    basse, haute = (f(moyen, key=lambda x: x["capacité perdue (%)"]) for f in (min, max))
+    six = [x["seuil 0,6 %"] for x in kd["scenario_rdc"]]
     bascule = {x["gisement"]: x["35%"] for x in s["points_bascule"]}
     ctrl = {x["methode"]: x for x in p["controles"]}
     val = {x["methode"]: x for x in p["valeur"]}
     redem = {k: x["au redémarrage"] + x["cuivre mal récupéré"] for k, x in perte.items()}
     # Lien entre les deux parties : les heures gagnées réduisent la capacité perdue
     heures = val[KUPREA]["heures sauvées par an"] - val[REGLE]["heures sauvées par an"]
-    disponible = 1 - sc["Kamoa-Kakula", "35%"]["capacité perdue (%)"] / 100 + heures / 8760
-    autre, quatre = "janvier à septembre 2023, 2 h", "examen, 4 h"
+    hausse_apres = [
+        35 * (1 / (1 - x["capacité perdue (%)"] / 100 + heures / 8760) - 1) for x in (basse, haute)
+    ]
+    autre, quatre = "janvier à septembre 2023, 2 h", "test, 4 h"
     c = {
         "LignesTotal": n(sum(s["lignes"].values()) / 1e6, 1),
         "PerteA": n(perte["A"]["total"], 1), "PerteB": n(perte["B"]["total"], 1), "PerteC": n(perte["C"]["total"], 1),
@@ -228,13 +227,17 @@ def chiffres(s, r, langue):
         "BasculeDisperse": n(bascule["Très dispersé"], 0), "BasculeMoyen": n(bascule["Moyen"], 0),
         "BasculeHomogene": n(bascule["Homogène"], 0),
         "KdBlocs": n(kd["blocs"], 0), "KdCuivre": n(kd["blocs_cuivre"], 0), "KdTeneur": n(kd["teneur_moyenne"]),
-        "PerteKamoa": n(sc["Kamoa-Kakula", "35%"]["capacité perdue (%)"], 1),
-        "PerteKatanga": n(sc["Katanga", "35%"]["capacité perdue (%)"], 1),
-        "HausseKamoa": n(sc["Kamoa-Kakula", "35%"]["hausse du seuil (%)"], 1),
-        "HausseKatanga": n(sc["Katanga", "35%"]["hausse du seuil (%)"], 1),
-        "KamoaQuatre": n(sc["Kamoa-Kakula", "35%"]["seuil 0,4 %"], 1), "KamoaSix": n(sc["Kamoa-Kakula", "35%"]["seuil 0,6 %"], 1),
-        "KamoaSept": n(sc["Kamoa-Kakula", "35%"]["seuil 0,7 %"], 1), "KatangaSix": n(sc["Katanga", "35%"]["seuil 0,6 %"], 1),
-        "KatangaSept": n(sc["Katanga", "35%"]["seuil 0,7 %"], 1),
+        "PerteKamoa": n(sc["Kamoa-Kakula 2024", "35%"]["capacité perdue (%)"], 1),
+        "PerteKccDouze": n(sc["KCC 2012", "35%"]["capacité perdue (%)"], 1),
+        "PerteKccTreize": n(sc["KCC 2013", "35%"]["capacité perdue (%)"], 1),
+        "PerteKccQuatorze": n(sc["KCC 2014", "35%"]["capacité perdue (%)"], 1),
+        "PerteKinsevere": n(sc["Kinsevere 2025", "35%"]["capacité perdue (%)"], 1),
+        "PerteMin": n(basse["capacité perdue (%)"], 1), "PerteMax": n(haute["capacité perdue (%)"], 1),
+        "HausseMin": n(basse["hausse du seuil (%)"], 1), "HausseMax": n(haute["hausse du seuil (%)"], 1),
+        "QuatreMin": n(basse["seuil 0,4 %"], 1), "QuatreMax": n(haute["seuil 0,4 %"], 1),
+        "SixMin": n(basse["seuil 0,6 %"], 1), "SixMax": n(haute["seuil 0,6 %"], 1),
+        "SeptMin": n(basse["seuil 0,7 %"], 1), "SeptMax": n(haute["seuil 0,7 %"], 1),
+        "SixFixeMin": n(min(six), 1), "SixFixeMax": n(max(six), 1),
         "Zones": n(dl["zones"], 0), "Calendriers": n(dl["calendriers"], 0), "Distributeurs": n(dl["distributeurs"], 0),
         "Jours": n(dl["jours"], 0), "JoursExamen": n(dl["jours_examen"], 0), "HeuresJour": n(dl["heures_par_jour"], 1),
         "Kuprea": n(moy[KUPREA]), "KupreaBas": n(ic[KUPREA][0]), "KupreaHaut": n(ic[KUPREA][1]),
@@ -244,15 +247,17 @@ def chiffres(s, r, langue):
         "AutreKuprea": n(ctrl[KUPREA][autre]), "AutreRegle": n(ctrl[REGLE][autre]), "AutreMaxi": n(ctrl[MAXIMUM][autre]),
         "QuatreKuprea": n(ctrl[KUPREA][quatre]), "QuatreRegle": n(ctrl[REGLE][quatre]), "QuatreMaxi": n(ctrl[MAXIMUM][quatre]),
         "HeuresGagnees": n(heures, 0), "PointsGagnes": n(100 * heures / 8760, 1),
-        "HausseApres": n(35 * (1 / disponible - 1), 1), "TroisMois": n(p["historique"]["3"]),
+        "HausseApresMin": n(hausse_apres[0], 1), "HausseApresMax": n(hausse_apres[1], 1), "TroisMois": n(p["historique"]["3"]),
         "CuivreGagne": n(round(val[KUPREA]["cuivre contenu (t/an)"] - val[REGLE]["cuivre contenu (t/an)"], -2), 0),
     }  # fmt: skip
     lignes = [f"\\newcommand{{\\r{cle}}}{{{v}}}" for cle, v in c.items()]
     corps = []
-    for x in kd["scenario_rdc"]:
-        site = x["perte publiée"]
-        fixe = x["coûts fixes"].replace("%", "\\%" if langue == "en" else "\\,\\%")
-        cellules = [site, n(x["capacité perdue (%)"], 1), fixe, n(x["hausse du seuil (%)"], 1)]
+    for x in moyen:
+        cellules = [
+            x["perte publiée"],
+            n(x["capacité perdue (%)"], 1),
+            n(x["hausse du seuil (%)"], 1),
+        ]
         corps.append(
             " & ".join(cellules + [n(x[f"seuil {t} %"]) for t in ("0,4", "0,5", "0,6", "0,7")])
             + r" \\"
