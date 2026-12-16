@@ -1,0 +1,469 @@
+{
+ "P1 coupure+électricité large": {
+  "requete": "(\"cut-off grade\" OR \"cutoff grade\" OR \"cut-off grades\" OR \"cutoff grades\" OR \"break-even grade\") AND (electricity OR \"power supply\" OR \"power shortage\" OR \"power shortages\" OR \"energy supply\" OR \"energy cost\" OR \"energy costs\" OR \"energy price\" OR \"power cost\" OR \"power costs\")",
+  "total": 7,
+  "resultats": [
+   {
+    "t": "Optimizing cut-off grades under stochastic price: A model for open-pit lateritic nickel mining with multiple products",
+    "y": 2025,
+    "doi": "https://doi.org/10.1016/j.resourpol.2025.105630"
+   },
+   {
+    "t": "Intelligent Sensing and Control System for Real-Time Graded Load Shedding",
+    "y": 2023,
+    "doi": "https://doi.org/10.3390/asec2023-15978"
+   },
+   {
+    "t": "The rare earth element (REE) potential of the Philippines",
+    "y": 2022,
+    "doi": "https://doi.org/10.1016/j.gexplo.2022.107082"
+   },
+   {
+    "t": "Uso da inovação tecnológica na mineração do ouro - um estudo dos aspectos técnicos e econômicos",
+    "y": 2020,
+    "doi": null
+   },
+   {
+    "t": "Economic Viability of the Tista River Sand Deposits in Bangladesh An Overview",
+    "y": 2017,
+    "doi": "https://doi.org/10.3329/jsr.v9i2.30374"
+   },
+   {
+    "t": "Geo-metallurgical optimisation of block destinations integrating decision tree classification and game theory",
+    "y": 2025,
+    "doi": "https://doi.org/10.1080/17480930.2025.2475186"
+   },
+   {
+    "t": "A Methodology for the Design of Energy Efficient Comminution Circuits",
+    "y": 2010,
+    "doi": null
+   }
+  ]
+ },
+ "P2 coupure+capacité variable": {
+  "requete": "(\"cut-off grade\" OR \"cutoff grade\" OR \"cut-off grades\" OR \"cutoff grades\" OR \"break-even grade\") AND (\"variable capacity\" OR \"variable capacities\" OR \"capacity uncertainty\" OR \"processing capacity\" OR \"mill capacity\")",
+  "total": 19,
+  "resultats": [
+   {
+    "t": "Optimal cut-off grade determination based on variable capacities in open-pit mining",
+    "y": 2012,
+    "doi": null
+   },
+   {
+    "t": "Cut-Off Grade Optimisation at Xstrata, Mt Isa",
+    "y": 2004,
+    "doi": "https://doi.org/10.14264/329120"
+   },
+   {
+    "t": "Cut-off grade optimization of open pit mines with multiple processing streams",
+    "y": 2017,
+    "doi": "https://doi.org/10.14288/1.0354968"
+   },
+   {
+    "t": "The Endogenous Reserve Frontier: Cut-off Grade, Capacity, and Sequencing in Resource-to-Reserve Conversion",
+    "y": 2026,
+    "doi": "https://doi.org/10.21203/rs.3.rs-10794713/v1"
+   },
+   {
+    "t": "An applied economic assessment and value maximisation of a mining operation based on an iterative cut-off grade optimisation algorithm",
+    "y": 2021,
+    "doi": "https://doi.org/10.1504/ijmme.2021.121330"
+   },
+   {
+    "t": "Australian gold supply response An application of cutoff grade theory",
+    "y": 2000,
+    "doi": null
+   },
+   {
+    "t": "An Innovative Approach to Optimizing Factory Cutoff Grades: A Revision of Lane's Theory",
+    "y": 2023,
+    "doi": "https://doi.org/10.18280/mmep.100611"
+   },
+   {
+    "t": "Capacity Planning Optimization Integrating Cut-Off Grade and Block Sequencing Under Economies of Scale, Cost Structures, and Grade Distribution Considerations",
+    "y": 2025,
+    "doi": "https://doi.org/10.82308/4380"
+   },
+   {
+    "t": "Cutoff Grade Optimization on Operative Decision Variables with Geological Uncertainty in an Underground Gold Mine: A Real Case Study",
+    "y": 2024,
+    "doi": "https://doi.org/10.3390/math12223450"
+   },
+   {
+    "t": "Optimization of Mining–Mineral Processing Integration Using Unsupervised Machine Learning Algorithms",
+    "y": 2020,
+    "doi": "https://doi.org/10.1007/s11053-020-09628-0"
+   },
+   {
+    "t": "Integrated open pit pushback selection and production capacity optimization",
+    "y": 2011,
+    "doi": "https://doi.org/10.1134/s1062739147020055"
+   },
+   {
+    "t": "Stochastic strategic planning of open-pit mines with ore selectivity recourse",
+    "y": 2016,
+    "doi": "https://doi.org/10.1080/17480930.2016.1201380"
+   },
+   {
+    "t": "Mining rate optimization considering the stockpiling: A theoretical economics and real option model",
+    "y": 2016,
+    "doi": "https://doi.org/10.1016/j.resourpol.2016.01.005"
+   },
+   {
+    "t": "Optimisation with options",
+    "y": 2011,
+    "doi": "https://doi.org/10.1179/1743286311y.0000000013"
+   },
+   {
+    "t": "A simultaneous mining and mineral processing optimization and sustainability evaluation prepared during a platinum project prefeasibility study",
+    "y": 2016,
+    "doi": "https://doi.org/10.17159/2411-9717/2016/v116n2a4"
+   },
+   {
+    "t": "Resources Optimization in Underground Gold Mining Case Study the Kubang Cicau Gold Vein in Pongkor Area, West Java, Indonesia",
+    "y": 2022,
+    "doi": "https://doi.org/10.1088/1755-1315/1031/1/012015"
+   },
+   {
+    "t": "Constrained Maximization of the Economic Production Model of Lithium Ore Exploration in Nasarawa",
+    "y": 2024,
+    "doi": "https://doi.org/10.52589/ajmss-o1ezndib"
+   },
+   {
+    "t": "Mine Planning Optimization Under Circular Reference Loop Characteristics: A Workflow Combining Grid Search and Mixed Integer Programming",
+    "y": 2025,
+    "doi": "https://doi.org/10.1007/s42461-025-01346-6"
+   },
+   {
+    "t": "Enhancing efficient utilization of resource potential of ore deposits",
+    "y": 2019,
+    "doi": "https://doi.org/10.17580/gzh.2019.12.05"
+   }
+  ]
+ },
+ "P3 coupure+arrêts": {
+  "requete": "(\"cut-off grade\" OR \"cutoff grade\" OR \"cut-off grades\" OR \"cutoff grades\" OR \"break-even grade\") AND (interruption OR interruptions OR disruption OR disruptions OR stoppage OR stoppages OR downtime OR outage OR outages)",
+  "total": 6,
+  "resultats": [
+   {
+    "t": "Geology of North American Palladium Ltd.'s Roby Zone Deposit, Lac des Iles",
+    "y": 2001,
+    "doi": "https://doi.org/10.2113/10.1-2.1"
+   },
+   {
+    "t": "THE GEOLOGY OF THE CONDOR OIL SHALE DEPOSIT—ONSHORE HILLSBOROUGH BASIN",
+    "y": 1981,
+    "doi": "https://doi.org/10.1071/aj80003"
+   },
+   {
+    "t": "JUSTIFICATION OF MARGINAL CONTOURS OF OPEN DEVELOPMENT OF STEEPLY SLOPING VEINS AND VEIN ZONES",
+    "y": 2026,
+    "doi": "https://doi.org/10.53297/18293395-2025.2-87"
+   },
+   {
+    "t": "THE ILLINOIS BASIN CARBON ORE, RARE EARTH, AND CRITICAL MINERAL INITIATIVE (IB CORE-CM)",
+    "y": 2022,
+    "doi": "https://doi.org/10.1130/abs/2022nc-374681"
+   },
+   {
+    "t": "Generating a Resource Estimate by Magnetic Field Inversion – a Study of the Hawsons Magnetite Deposit, NSW",
+    "y": 2010,
+    "doi": "https://doi.org/10.1081/22020586.2010.12042049"
+   },
+   {
+    "t": "The Effect Of Blasting On The Stability Of Tar Sand Slopes",
+    "y": 1977,
+    "doi": "https://doi.org/10.2118/77-08"
+   }
+  ]
+ },
+ "P4 minerai devient stérile": {
+  "requete": "(ore OR orebody) AND (\"becomes waste\" OR \"reclassified as waste\" OR \"ore sterilization\" OR \"ore sterilisation\" OR \"resource sterilization\" OR \"resource sterilisation\") AND (economic OR energy OR cost)",
+  "total": 5,
+  "resultats": [
+   {
+    "t": "Ground support scheme selection and its role in mine cost and risk",
+    "y": 2026,
+    "doi": "https://doi.org/10.36487/acg_repo/2625_0.03"
+   },
+   {
+    "t": "Integrated Co-Valorization of Phosphate and Oil Shale Resources: A Circular Economy Strategy for the Al Abiad Region, Central Jordan",
+    "y": 2026,
+    "doi": "https://doi.org/10.4236/eng.2026.182006"
+   },
+   {
+    "t": "Ion exchange and adsorption in nuclear chemical engineering",
+    "y": 1984,
+    "doi": null
+   },
+   {
+    "t": "Geomechanics Challenges and its Future Direction – Food for Thought",
+    "y": 2013,
+    "doi": null
+   },
+   {
+    "t": "Cobalt mineralogy at the Iron Creek deposit, Idaho cobalt belt, USA: Implications for domestic critical mineral production",
+    "y": 2023,
+    "doi": "https://doi.org/10.1130/g51160.1"
+   }
+  ]
+ },
+ "P5 planification+courant": {
+  "requete": "(\"mine planning\" OR \"mine scheduling\" OR \"production scheduling\" OR \"open pit\") AND (\"load shedding\" OR \"power outage\" OR \"power outages\" OR \"power availability\" OR \"energy availability\" OR \"intermittent power\" OR \"renewable energy\") AND (mine OR mining)",
+  "total": 118,
+  "resultats": [
+   {
+    "t": "Overview on an open pit mine planning of the pickstone peerless in a volatile environment",
+    "y": 2022,
+    "doi": "https://doi.org/10.30556/imj.vol25.no1.2022.1288"
+   },
+   {
+    "t": "FUNDAMENTALS OF INTEGRATED DEVELOPMENT OF SUBSOIL PLOTS USING OPEN-PIT MINING AND THE FORMATION OF RENEWABLE ENERGY SOURCES",
+    "y": 2024,
+    "doi": "https://doi.org/10.37539/231024.2023.91.32.021"
+   },
+   {
+    "t": "Electrical energy consumption characterization of open-pit mining and mineral processing operations towards the use of renewable energy sources",
+    "y": 2019,
+    "doi": "https://doi.org/10.1109/ias.2019.8911978"
+   },
+   {
+    "t": "Analysis of the Potential for Use of Floating Photovoltaic Systems on Mine Pit Lakes: Case Study at the Ssangyong Open-Pit Limestone Mine in Korea",
+    "y": 2016,
+    "doi": "https://doi.org/10.3390/en9020102"
+   },
+   {
+    "t": "MINE OVERBURDEN AND MINE WASTE AS A RENEWABLE ENERGY STORAGE PLAY",
+    "y": 2016,
+    "doi": "https://doi.org/10.1130/abs/2016rm-276133"
+   },
+   {
+    "t": "Integrated Green Mining Technology Package for Emission Reduction: A Design Science Approach in an Indonesian Open-Pit Mine",
+    "y": 2026,
+    "doi": "https://doi.org/10.55537/j-ibm.v5i3.1621"
+   },
+   {
+    "t": "Converting an idle coal mine into a renewable energy complex",
+    "y": 2022,
+    "doi": "https://doi.org/10.36487/acg_repo/2215_91"
+   },
+   {
+    "t": "Stability analysis of pumped storage hydropower plant in abandoned open-pit mine affected by dynamic surface subsidence of combined mining",
+    "y": 2024,
+    "doi": "https://doi.org/10.1007/s11356-024-32352-8"
+   },
+   {
+    "t": "Simulation Study on Flexibilities in the Material and Energy Flows of an Open-pit Mine",
+    "y": 2017,
+    "doi": "https://doi.org/10.11128/sne.27.tn.10374"
+   },
+   {
+    "t": "Hybrid Renewable Hydrogen Energy Solution for Remote Cold-Climate Open-Pit Mines",
+    "y": 2022,
+    "doi": "https://doi.org/10.3390/hydrogen3030019"
+   },
+   {
+    "t": "Remote sensing of chemical anomalies in the atmosphere in influence zone of Korkino open pit coal mine",
+    "y": 2021,
+    "doi": "https://doi.org/10.17580/em.2021.01.16"
+   },
+   {
+    "t": "Mine Planning and Equipment Selection Supply Chain of Rare Earth Elements (REEs)",
+    "y": 2013,
+    "doi": "https://doi.org/10.1007/978-3-319-02678-7_136"
+   },
+   {
+    "t": "Gravitational Energy Storage By Repurposing The Infrastructure Of Decommissioned Underground And Open‑Pit Mines",
+    "y": 2025,
+    "doi": null
+   },
+   {
+    "t": "Exergy-Based Sustainability Assessment of Gold Mining in Colombia: A Comparative Analysis of Open-Pit and Alluvial Mining",
+    "y": 2025,
+    "doi": "https://doi.org/10.3390/en18133247"
+   },
+   {
+    "t": "Carbon footprint quantification and carbon neutrality pathways of coal mining: based on the comparative analysis of underground mining and open-pit mining",
+    "y": 2026,
+    "doi": "https://doi.org/10.12438/cst.2025-0887"
+   },
+   {
+    "t": "Not in the same boat! Is the compensation for negative externalities associated with an open-pit lithium mine equitable?",
+    "y": 2025,
+    "doi": "https://doi.org/10.2139/ssrn.5653513"
+   },
+   {
+    "t": "Hydrogeochemical impact assessment of pumped hydro power storage in open-pit lignite mines",
+    "y": 2022,
+    "doi": "https://doi.org/10.5194/egusphere-egu22-259"
+   },
+   {
+    "t": "Hydrogeochemical processes in former open-pit lignite mines induced by pumped hydropower storages",
+    "y": 2026,
+    "doi": "https://doi.org/10.25932/publishup-70593"
+   },
+   {
+    "t": "Metaheuristic-Optimized Microgrids and Demand Flexibility: A Case Study of an Open Pit Gravel Mine",
+    "y": 2025,
+    "doi": "https://doi.org/10.1109/iyce66046.2025.11155011"
+   },
+   {
+    "t": "Evaluating Sewage Sludge Compost: Biofuels Production on Disused Open Pit Mines in Northern Spain",
+    "y": 2018,
+    "doi": null
+   },
+   {
+    "t": "The Safety Management and Maintenance of the Transportation System of Open-pit Coal Mine’s Stripping Equipment",
+    "y": 2011,
+    "doi": null
+   },
+   {
+    "t": "Surface Coal Mine Production Scheduling under Time-of-Use Power Rates",
+    "y": 2023,
+    "doi": "https://doi.org/10.1007/s40518-023-00220-7"
+   },
+   {
+    "t": "“Micro-Computers: A New Simulation Program for Truck Travel Time in Open Pit Mines”",
+    "y": 1983,
+    "doi": "https://doi.org/10.1007/978-3-662-02335-8_12"
+   },
+   {
+    "t": "External Costs to Agriculture Associated with Further Open Pit Lignite Mining from the Bełchatów Deposit",
+    "y": 2023,
+    "doi": "https://doi.org/10.3390/en16124602"
+   },
+   {
+    "t": "Pumped storage hydropower in an abandoned open-pit coal mine: Slope stability analysis under different water levels",
+    "y": 2022,
+    "doi": "https://doi.org/10.3389/feart.2022.941119"
+   }
+  ]
+ },
+ "P6 réserves+énergie": {
+  "requete": "(\"ore reserves\" OR \"mineral reserves\" OR \"copper reserves\") AND (\"energy price\" OR \"energy cost\" OR \"energy costs\" OR \"electricity price\" OR \"electricity cost\")",
+  "total": 15,
+  "resultats": [
+   {
+    "t": "Prey–Predator Long-Term Modeling of Copper Reserves, Production, Recycling, Price, and Cost of Production",
+    "y": 2019,
+    "doi": "https://doi.org/10.1021/acs.est.9b03883"
+   },
+   {
+    "t": "Lithium use in batteries",
+    "y": 2012,
+    "doi": "https://doi.org/10.3133/cir1371"
+   },
+   {
+    "t": "The potential for copper slag waste as a resource for a circular economy: A review – Part I",
+    "y": 2022,
+    "doi": "https://doi.org/10.1016/j.mineng.2022.107474"
+   },
+   {
+    "t": "Development of advanced sensor-based technique for iron-ore beneficiation.",
+    "y": 2012,
+    "doi": null
+   },
+   {
+    "t": "China's industrial minerals and markets: change is afoot",
+    "y": 2013,
+    "doi": null
+   },
+   {
+    "t": "Improving energy efficiency of the ore preparation process based on analyzing energy consumption of semi-autogenous grinding mills",
+    "y": 2026,
+    "doi": "https://doi.org/10.30686/1609-9192-2026-5-142-146"
+   },
+   {
+    "t": "COPPER: DEMAND, SUPPLY, AND STRATEGIC IMPORTANCE IN THE FUTURE ECONOMY",
+    "y": 2026,
+    "doi": "https://doi.org/10.5281/zenodo.21397807"
+   },
+   {
+    "t": "Feasibility of Solar Photovoltaic Energy as an Energy Source for the Electrowinning of Zinc in South Africa",
+    "y": 2023,
+    "doi": "https://doi.org/10.52202/069564-0161"
+   },
+   {
+    "t": "On the problems of separate collection and disposal of MSW",
+    "y": 2018,
+    "doi": "https://doi.org/10.15862/08nzor418"
+   },
+   {
+    "t": "Analysis and forecasting Iran's copper market to move towards low-carbon in the face of climate change",
+    "y": 2025,
+    "doi": "https://doi.org/10.1007/s13563-025-00534-6"
+   },
+   {
+    "t": "A numerical study of the effects of microwave pre-treatment on value liberation from a zinc ore",
+    "y": 2018,
+    "doi": null
+   },
+   {
+    "t": "Formation of cuprous acetate in the leaching of chalcopyrite concentrate with acetic acid",
+    "y": 2026,
+    "doi": "https://doi.org/10.1515/ijcre-2026-0076"
+   },
+   {
+    "t": "Brief Report on Climate change & Energy Transition",
+    "y": 2025,
+    "doi": "https://doi.org/10.5281/zenodo.17895401"
+   },
+   {
+    "t": "A Methodology for the Design of Energy Efficient Comminution Circuits",
+    "y": 2010,
+    "doi": null
+   },
+   {
+    "t": "Economic Growth and the Environment:Alternatives to the Limits Paradigm",
+    "y": 2000,
+    "doi": "https://doi.org/10.1641/0006-3568(2000)050[0433:egatea]2.0.co;2"
+   }
+  ]
+ },
+ "P7 français": {
+  "requete": "(\"teneur de coupure\") AND (électricité OR énergie OR courant)",
+  "total": 0,
+  "resultats": []
+ },
+ "P8 chine/espagnol": {
+  "requete": "(\"ley de corte\") AND (energía OR electricidad)",
+  "total": 0,
+  "resultats": []
+ },
+ "P9 or+délestage": {
+  "requete": "(gold OR platinum OR copper OR mine) AND (loadshedding OR \"load-shedding\" OR \"load shedding\" OR \"electricity crisis\") AND (reserves OR \"pay limit\" OR \"marginal ore\" OR \"low-grade ore\" OR \"grade\")",
+  "total": 6,
+  "resultats": [
+   {
+    "t": "Sustainable energy supply and business collaborations for sustainability, resilience and competitiveness in the Zambian copper industry after Covid-19",
+    "y": 2021,
+    "doi": "https://doi.org/10.17159/2413-3051/2021/v32i1a8083"
+   },
+   {
+    "t": "The Energy Twin",
+    "y": 2026,
+    "doi": "https://doi.org/10.5281/zenodo.22161467"
+   },
+   {
+    "t": "Southern Africa mining faces infrastructure hurdles",
+    "y": 2022,
+    "doi": "https://doi.org/10.1108/oxan-db271288"
+   },
+   {
+    "t": "Managing selected production level complexities and outcomes in block caving",
+    "y": 2026,
+    "doi": "https://doi.org/10.36487/acg_repo/2645_0.03"
+   },
+   {
+    "t": "Analysis of Cost, Energy and Emission of Solar Home Systems in Bangladesh",
+    "y": 2013,
+    "doi": null
+   },
+   {
+    "t": "Evaluation Of Support And Ground Response As Longwall Face Advances Into And Widens Pre-Driven Recovery Room",
+    "y": 2007,
+    "doi": null
+   }
+  ]
+ }
+}

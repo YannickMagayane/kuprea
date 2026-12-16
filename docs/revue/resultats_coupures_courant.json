@@ -1,0 +1,575 @@
+{
+ "TEMOIN coupure": {
+  "requete": "\"cut-off grade\" AND (mine OR mining)",
+  "total": 514,
+  "resultats": [
+   {
+    "t": "The Determination of a Dynamic Cut-Off Grade for the Mining Industry",
+    "y": 2011,
+    "doi": "https://doi.org/10.1007/978-94-007-1192-1_32"
+   },
+   {
+    "t": "Optimization of the cut-off grade for underground polymetallic mines",
+    "y": 2019,
+    "doi": "https://doi.org/10.24425/gsm.2019.128198"
+   },
+   {
+    "t": "The Cut-off Grade and the Rationality of \"The Rule of Thumb of Mines\".",
+    "y": 1998,
+    "doi": "https://doi.org/10.2457/srs.28.2_55"
+   },
+   {
+    "t": "CUT-OFF GRADE OPTIMIZATION FOR LARGE SCALE MULTI-MINE, MULTI-PROCESS MINING OPERATIONS",
+    "y": 2007,
+    "doi": null
+   },
+   {
+    "t": "An environmental oriented model for optimum cut-off grades in open pit mining projects to minimize acid mine drainage",
+    "y": 2008,
+    "doi": "https://doi.org/10.1007/bf03326012"
+   },
+   {
+    "t": "Strategic planning of an underground mine with variable cut-off grades",
+    "y": 2019,
+    "doi": "https://doi.org/10.1007/s11081-019-09479-6"
+   },
+   {
+    "t": "A review of cut-off grade policy models for open pit mining operations",
+    "y": 2016,
+    "doi": "https://doi.org/10.1016/j.resourpol.2016.05.005"
+   },
+   {
+    "t": "Cut-off Grades and Optimising the Strategic Mine Plan",
+    "y": 2019,
+    "doi": null
+   },
+   {
+    "t": "The Effect of Cut-off Grade and Mine Value Optimization on Mining Projects in South African Mines: A Mini-review",
+    "y": 2022,
+    "doi": "https://doi.org/10.17758/iicbe3.c0322209"
+   },
+   {
+    "t": "Cut-off Grade Based Sublevel Stope Mine Optimisation",
+    "y": 2018,
+    "doi": "https://doi.org/10.1007/978-3-319-69320-0_31"
+   },
+   {
+    "t": "Cut-off grade and scheduling optimization for underground mines",
+    "y": 2020,
+    "doi": "https://doi.org/10.47749/t/unicamp.2020.1128805"
+   },
+   {
+    "t": "Optimization Model of Cut-off Grade in Open-pit Mine",
+    "y": 2003,
+    "doi": null
+   },
+   {
+    "t": "The Determination of a Dynamic Cut-Off Grade for the Mining Industry",
+    "y": 2011,
+    "doi": null
+   },
+   {
+    "t": "The Cut-Off Grade and the Theory of Extraction",
+    "y": 1988,
+    "doi": "https://doi.org/10.2307/135216"
+   },
+   {
+    "t": "Stochastic Dynamic Optimization of Cut-off Grade in Open Pit Mines",
+    "y": 2012,
+    "doi": "https://doi.org/10.83197/9136"
+   },
+   {
+    "t": "Cut-Off Grade Optimisation at Ad‘Duwayhi Mine in Saudi Arabia",
+    "y": 2025,
+    "doi": null
+   },
+   {
+    "t": "Strategic Planning of an Underground Mine with Variable Cut-off Grades",
+    "y": 2013,
+    "doi": null
+   },
+   {
+    "t": "Cut-off grade: A real options analysis",
+    "y": 2014,
+    "doi": "https://doi.org/10.1016/j.resourpol.2014.10.003"
+   },
+   {
+    "t": "Computer-Aided Cut-off Grade Optimisation for Open Pit Mines",
+    "y": 2018,
+    "doi": null
+   },
+   {
+    "t": "АДАПТИВНЕ УПРАВЛІННЯ ПАРАМЕТРАМИ КОМПЛЕКСНОЇ МЕХАНІЗАЦІЇ ВІДКРИТИХ ГІРНИЧИХ РОБІТ ЗА ЗМІНИ БОРТОВОГО ВМІСТУ КОРИСНОГО КОМПОНЕНТА",
+    "y": 2025,
+    "doi": "https://doi.org/10.32782/3041-2080/2025-4-40"
+   },
+   {
+    "t": "Optimization of Cut-off Grades for Molybdenum and Tungsten Open-pit Mines",
+    "y": 2017,
+    "doi": "https://doi.org/10.15273/gree.2017.02.004"
+   },
+   {
+    "t": "Cut-off Grade-A Concept",
+    "y": 2025,
+    "doi": "https://doi.org/10.36948/ijfmr.2025.v07i05.56528"
+   },
+   {
+    "t": "A novel cut-off grade method for increasing the sustainability of underground metalliferous mining operations",
+    "y": 2021,
+    "doi": "https://doi.org/10.1016/j.mineng.2021.107168"
+   },
+   {
+    "t": "Cut-off grades and optimising the strategic mine plan [Book Review]",
+    "y": 2015,
+    "doi": null
+   },
+   {
+    "t": "Optimal cut-off grade determination based on variable capacities in open-pit mining",
+    "y": 2012,
+    "doi": null
+   }
+  ]
+ },
+ "N1 coupure+courant": {
+  "requete": "(\"cut-off grade\" OR \"cutoff grade\") AND (\"power outage\" OR \"power outages\" OR \"load shedding\" OR \"electricity supply\" OR \"power supply reliability\" OR \"unreliable electricity\" OR \"power interruptions\" OR \"electricity reliability\")",
+  "total": 1,
+  "resultats": [
+   {
+    "t": "Intelligent Sensing and Control System for Real-Time Graded Load Shedding",
+    "y": 2023,
+    "doi": "https://doi.org/10.3390/asec2023-15978"
+   }
+  ]
+ },
+ "N2 réserves+courant": {
+  "requete": "(\"ore reserve\" OR \"ore reserves\" OR \"mineral reserves\" OR \"mineral resources\") AND (\"power outage\" OR \"power outages\" OR \"load shedding\" OR \"electricity supply\" OR \"power supply reliability\" OR \"unreliable electricity\" OR \"power interruptions\" OR \"electricity reliability\") AND (mine OR mining)",
+  "total": 7,
+  "resultats": [
+   {
+    "t": "Measuring, understanding, and improving the performance of fully grouted resin bolts in underground coal mines",
+    "y": 2015,
+    "doi": null
+   },
+   {
+    "t": "Research data and methods) Powering the Critical-Minerals Boom: An Energy Strategy for Least-Cost Captive Supply, Grid Integration and Decarbonisation of Mining in Kenya and Malawi",
+    "y": 2026,
+    "doi": "https://doi.org/10.17632/kjrssg37sz"
+   },
+   {
+    "t": "Метод синтеза топологии систем электроснабжения предприятий минерально-сырьевого комплекса на основе логико-вероятностных оценок",
+    "y": 2016,
+    "doi": null
+   },
+   {
+    "t": "Powering the future: China's role in Zambia's drive for energy security",
+    "y": 2025,
+    "doi": null
+   },
+   {
+    "t": "What part did decentralisation play in the economic policy of the Country Party-Liberal Party Coalition Government in Queensland from 1957 until 1968 and how successful was it?",
+    "y": 1989,
+    "doi": "https://doi.org/10.14264/222341"
+   },
+   {
+    "t": "Revamping doctoral training for a decarbonised future",
+    "y": 2019,
+    "doi": "https://doi.org/10.1144/geosci2019-044"
+   },
+   {
+    "t": "China’s Stadium Diplomacy",
+    "y": 2012,
+    "doi": "https://doi.org/10.1177/0740277512451487"
+   }
+  ]
+ },
+ "N3 énergie+teneur de coupure": {
+  "requete": "(\"cut-off grade\" OR \"cutoff grade\") AND (energy OR electricity) AND (optimization OR optimisation OR uncertainty)",
+  "total": 13,
+  "resultats": [
+   {
+    "t": "Optimizing cut-off grades under stochastic price: A model for open-pit lateritic nickel mining with multiple products",
+    "y": 2025,
+    "doi": "https://doi.org/10.1016/j.resourpol.2025.105630"
+   },
+   {
+    "t": "Geo-metallurgical optimisation of block destinations integrating decision tree classification and game theory",
+    "y": 2025,
+    "doi": "https://doi.org/10.1080/17480930.2025.2475186"
+   },
+   {
+    "t": "Evaluation of energy-efficiency, emission pricing and pre-concentration for the optimised development of a Au-Cu deposit",
+    "y": 2014,
+    "doi": "https://doi.org/10.14264/uql.2017.739"
+   },
+   {
+    "t": "A Critical Evaluation of Optimizing the Potential for Ore Recovery from Mine Waste Using Multi-Elemental, Geochemical and Petrographic Analysis (MEGPA)",
+    "y": 2021,
+    "doi": "https://doi.org/10.4236/jmmce.2021.93021"
+   },
+   {
+    "t": "Technological assessments on recent developments in fine and coarse particle flotation systems",
+    "y": 2022,
+    "doi": "https://doi.org/10.1016/j.mineng.2022.107509"
+   },
+   {
+    "t": "Constrained Maximization of the Economic Production Model of Lithium Ore Exploration in Nasarawa",
+    "y": 2024,
+    "doi": "https://doi.org/10.52589/ajmss-o1ezndib"
+   },
+   {
+    "t": "Occurrence modes and comprehensive utilization of critical metal resources associated with coal: A review",
+    "y": 2025,
+    "doi": "https://doi.org/10.1016/j.ijmst.2025.11.013"
+   },
+   {
+    "t": "Bulk ore sorter: um estudo de caso na mina de Phu Kham.",
+    "y": 2017,
+    "doi": "https://doi.org/10.11606/d.3.2017.tde-05122017-144111"
+   },
+   {
+    "t": "THERMODYNAMIC ESG: A PROPOSED DECISION-SUPPORT ARCHITECTURE FOR MINING SUSTAINABILITY",
+    "y": 2026,
+    "doi": "https://doi.org/10.13140/rg.2.2.30341.92644"
+   },
+   {
+    "t": "Controls on the Stratiform Copper Mineralization in the Western Syncline, Upper Peninsula, Michigan",
+    "y": 2023,
+    "doi": "https://doi.org/10.3390/min13070927"
+   },
+   {
+    "t": "Tungsten resources of the northern Rocky Mountains, Montana and Idaho— A synthesis and quantitative assessment of skarn-hosted resources",
+    "y": 2023,
+    "doi": "https://doi.org/10.3133/sir20235012"
+   },
+   {
+    "t": "Study of iron ore pricing prediction using dynamic neural network method and the trend of factors' effectiveness and impact.",
+    "y": 2026,
+    "doi": "https://doi.org/10.22034/jnamm.2026.547880.1155"
+   },
+   {
+    "t": "TITLE: Thermodynamic Foundations of Dynamic Mineral Resource Assessment: Bridging the Gap Between Static ESG Metrics and Physical Reality",
+    "y": 2026,
+    "doi": "https://doi.org/10.13140/rg.2.2.31749.31206"
+   }
+  ]
+ },
+ "N4 usine+coupures": {
+  "requete": "(flotation OR concentrator OR \"mineral processing\" OR leaching) AND (\"power outage\" OR \"power outages\" OR \"load shedding\" OR \"power interruptions\" OR \"power failure\")",
+  "total": 180,
+  "resultats": [
+   {
+    "t": "Questionnaire survey on the continuity of home oxygen therapy after a disaster with power outages",
+    "y": 2012,
+    "doi": "https://doi.org/10.1016/j.resinv.2012.10.005"
+   },
+   {
+    "t": "The Effect of an 18-Hour Electrical Power Outage on an Urban Emergency Medical Services System",
+    "y": 2005,
+    "doi": "https://doi.org/10.1080/10903120500255909"
+   },
+   {
+    "t": "Assessment of a storage system to deliver uninterrupted therapeutic oxygen during power outages in resource-limited settings",
+    "y": 2019,
+    "doi": "https://doi.org/10.1371/journal.pone.0211027"
+   },
+   {
+    "t": "Should maximum pressures in ore pipelines be computed out of system startups or power outages?",
+    "y": 2013,
+    "doi": "https://doi.org/10.1016/j.mineng.2013.09.006"
+   },
+   {
+    "t": "Optimal scheduling of smart home appliances with a stochastic power outage: A two-stage stochastic programming approach",
+    "y": 2024,
+    "doi": "https://doi.org/10.1016/j.segan.2024.101564"
+   },
+   {
+    "t": "Power outages and at-home cancer care continuity in the US: A county-level analysis of exposure risk.",
+    "y": 2026,
+    "doi": "https://doi.org/10.1200/op.2026.22.10_suppl.191"
+   },
+   {
+    "t": "Efficient Power Outage Solution in Nigeria University Laboratories Using Micro-Controller Based Portable Solar Generator",
+    "y": 2024,
+    "doi": "https://doi.org/10.47001/irjiet/2024.810014"
+   },
+   {
+    "t": "Analysis of Underfrequency Load Shedding Using a Frequency Gradient",
+    "y": 2010,
+    "doi": "https://doi.org/10.1109/tpwrd.2009.2036356"
+   },
+   {
+    "t": "A New Linear Programming Based Load-Shedding Strategy",
+    "y": 2012,
+    "doi": "https://doi.org/10.1109/dcabes.2012.31"
+   },
+   {
+    "t": "Centralized coordination of load shedding and protection system of transmission lines",
+    "y": 2018,
+    "doi": "https://doi.org/10.1002/etep.2674"
+   },
+   {
+    "t": "LOCI: Load Shedding through Class-Preserving Data Acquisition",
+    "y": 2006,
+    "doi": "https://doi.org/10.1109/icdm.2006.100"
+   },
+   {
+    "t": "Building Resilient FMCG Supply Chains in South Africa Amid Prevailing Load-Shedding Challenges",
+    "y": 2024,
+    "doi": "https://doi.org/10.51415/ajims.v6i1.1315"
+   },
+   {
+    "t": "The Effect of Load Shedding on Productivity in South African Manufacturing: Organisational Responses and Structural Constraints",
+    "y": 2026,
+    "doi": "https://doi.org/10.2139/ssrn.7391589"
+   },
+   {
+    "t": "A Novel Approach of Electrification of the High Rise Buildings at Dhaka City During Load Shedding Hours",
+    "y": 2012,
+    "doi": null
+   },
+   {
+    "t": "Risk Management in Construction Projects in the South African Mineral Processing Industry",
+    "y": 2022,
+    "doi": "https://doi.org/10.23919/picmet53225.2022.9882765"
+   },
+   {
+    "t": "A Post-Disaster Power Triage Kit for a Small Clinic: Load Definition, Photovoltaic and Battery Sizing, and Load-Shedding Rules",
+    "y": 2026,
+    "doi": "https://doi.org/10.5281/zenodo.24108737"
+   },
+   {
+    "t": "Controlling disturbances of islanding in a gas power plant via fuzzy-based neural network approach with a focus on load-shedding system",
+    "y": 2018,
+    "doi": "https://doi.org/10.1007/s40747-018-0077-9"
+   },
+   {
+    "t": "Cluster Head Selection in Leach with Minimum Risk of Failure",
+    "y": 2020,
+    "doi": "https://doi.org/10.1109/icces48766.2020.9137980"
+   },
+   {
+    "t": "Evaluation of a portable oxygen concentrator to provide fresh gas flow to dogs undergoing anesthesia.",
+    "y": 2016,
+    "doi": null
+   },
+   {
+    "t": "The design and application of flotation feed system with emergency switching-off device in Cheji Coal Preparation Plant",
+    "y": 2009,
+    "doi": null
+   },
+   {
+    "t": "Solid waste leach characteristics and contaminant-sediment interactions Volume 2: Contaminant transport under unsaturated moisture contents",
+    "y": 1995,
+    "doi": "https://doi.org/10.2172/120863"
+   },
+   {
+    "t": "Distributionally Robust Coordinated Expansion Planning for Generation, Transmission, and Demand Side Resources Considering the Benefits of Concentrating Solar Power Plants",
+    "y": 2022,
+    "doi": "https://doi.org/10.1109/tpwrs.2022.3171515"
+   },
+   {
+    "t": "Robust Economic Dispatching of High Renewable Energy Penetrated System with Concentrating Solar Power Providing Reserve Capacity",
+    "y": 2020,
+    "doi": "https://doi.org/10.1109/ei250167.2020.9346971"
+   },
+   {
+    "t": "Multi-objective unit commitment of jointly concentrating solar power plant and wind farm for providing peak-shaving considering operational risk",
+    "y": 2021,
+    "doi": "https://doi.org/10.1016/j.ijepes.2021.107754"
+   },
+   {
+    "t": "A two-stage operation optimization model for isolated integrated energy systems with concentrating solar power plant considering multi-energy and multi-type demand response",
+    "y": 2022,
+    "doi": "https://doi.org/10.1016/j.egyr.2022.10.015"
+   }
+  ]
+ },
+ "N5 mines+coupures": {
+  "requete": "(mining OR mines OR copper) AND (\"power outages\" OR \"load shedding\") AND (Congo OR Zambia OR \"South Africa\" OR Africa) AND (cost OR production OR productivity)",
+  "total": 31,
+  "resultats": [
+   {
+    "t": "A mining perspective on the potential of renewable electricity sources for operations in South Africa",
+    "y": 2016,
+    "doi": null
+   },
+   {
+    "t": "Does Loadshedding Impact the Mining Sector in South Africa? A Time-Frequency Inquiry",
+    "y": 2024,
+    "doi": null
+   },
+   {
+    "t": "Data mining and machine learning : a study of the CO2 emission trends in South Africa",
+    "y": 2024,
+    "doi": "https://doi.org/10.51415/10321/5580"
+   },
+   {
+    "t": "Coal, weather shocks, and electricity reliability: Evidence from South Africa",
+    "y": 2026,
+    "doi": "https://doi.org/10.35188/unu-wider/2026/744-2"
+   },
+   {
+    "t": "Risk Management in Construction Projects in the South African Mineral Processing Industry",
+    "y": 2022,
+    "doi": "https://doi.org/10.23919/picmet53225.2022.9882765"
+   },
+   {
+    "t": "South Africa Air Compressor Market Analysis & Growth Outlook 2024‑2030",
+    "y": 2026,
+    "doi": "https://doi.org/10.5281/zenodo.19081109"
+   },
+   {
+    "t": "Taxation of the extractive industry in the context of contemporary international fiscal regimes : lessons for South Africa",
+    "y": 2019,
+    "doi": null
+   },
+   {
+    "t": "Zambia",
+    "y": 2008,
+    "doi": "https://doi.org/10.1787/aeo-2008-37-en"
+   },
+   {
+    "t": "Sustainable energy supply and business collaborations for sustainability, resilience and competitiveness in the Zambian copper industry after Covid-19",
+    "y": 2021,
+    "doi": "https://doi.org/10.17159/2413-3051/2021/v32i1a8083"
+   },
+   {
+    "t": "Analysis of an energy constrained power system and incorporation of demand response into the load shedding framework",
+    "y": 2016,
+    "doi": "https://doi.org/10.1109/powerafrica.2016.7556569"
+   },
+   {
+    "t": "Zambia's infrastructure: A continental perspective",
+    "y": 2011,
+    "doi": "https://doi.org/10.1596/1813-9450-5599"
+   },
+   {
+    "t": "A cost-benefit analysis of implementing a solar plant in a platinum mining company",
+    "y": 2020,
+    "doi": null
+   },
+   {
+    "t": "Evaluation of key factors influencing a South African based electrical utility to utilise smart grid technologies for power quality management",
+    "y": 2019,
+    "doi": null
+   },
+   {
+    "t": "An estimate of the cost of electricity outages in Zimbabwe",
+    "y": 2012,
+    "doi": null
+   },
+   {
+    "t": "Powering the future: China's role in Zambia's drive for energy security",
+    "y": 2025,
+    "doi": null
+   },
+   {
+    "t": "An automated solution to facilitate sustainable DSM in the mining environment",
+    "y": 2008,
+    "doi": null
+   },
+   {
+    "t": "Factors affecting the implementation of strategic asset management in the state-owned electricity utility company in Zambia",
+    "y": 2017,
+    "doi": null
+   },
+   {
+    "t": "The political economy of energy mix in hydropower dependent developing nations – a case study of Zambia",
+    "y": 2021,
+    "doi": null
+   },
+   {
+    "t": "Optimization of Solar PV Renewable Energy System Integration for Mining Dewatering Operations",
+    "y": 2026,
+    "doi": "https://doi.org/10.53982/ajerd.2026.0901.04-j"
+   },
+   {
+    "t": "The influence of human resource and electricity tariffs on operation and maintenance and its effect on the quality of electricity supply in Zambia",
+    "y": 2015,
+    "doi": null
+   },
+   {
+    "t": "Energy saving mechanisms in the mining industry : a case study of switching off non-essential power",
+    "y": 2008,
+    "doi": null
+   },
+   {
+    "t": "Modelling time series structure, identifying outliers and forecasting ESKOM electricity production data using singular spectrum analysis",
+    "y": 2025,
+    "doi": "https://doi.org/10.1080/03796205.2025.2458853"
+   },
+   {
+    "t": "Techno-Economic Application Frameworks for Battery Energy Storage Systems (BESS) in East Africa's Industrial Energy Sectors",
+    "y": 2026,
+    "doi": "https://doi.org/10.33803/wtmkbh"
+   },
+   {
+    "t": "Investigating the effects of different DSM strategies on a compressed air ring",
+    "y": 2007,
+    "doi": null
+   },
+   {
+    "t": "Two years of operation at Kansanshi's sulphuric acid plant",
+    "y": 2017,
+    "doi": "https://doi.org/10.17159/2411-9717/2017/v117n11a4"
+   }
+  ]
+ },
+ "N6 arrêts+teneur de coupure": {
+  "requete": "(\"cut-off grade\" OR \"cutoff grade\") AND (downtime OR \"equipment failure\" OR availability OR throughput) AND stochastic",
+  "total": 6,
+  "resultats": [
+   {
+    "t": "A stochastic cut-off grade optimization model to incorporate uncertainty for improved project value",
+    "y": 2019,
+    "doi": "https://doi.org/10.17159/2411-9717/2019/v119n3a1"
+   },
+   {
+    "t": "A heuristic approach to stochastic cutoff grade optimization for open pit mining complexes with multiple processing streams",
+    "y": 2013,
+    "doi": "https://doi.org/10.1016/j.resourpol.2013.09.008"
+   },
+   {
+    "t": "Optimal production scale of open pit mining operations with uncertain metal supply and long-term stockpiles",
+    "y": 2011,
+    "doi": "https://doi.org/10.1016/j.resourpol.2011.12.002"
+   },
+   {
+    "t": "Scenario Reduction Applied to Geostatistical Simulations",
+    "y": 2012,
+    "doi": "https://doi.org/10.1007/s11004-012-9420-7"
+   },
+   {
+    "t": "Strategic Design of an Underground Mine under Conditions of Metal Price Uncertainty",
+    "y": 2008,
+    "doi": "https://doi.org/10.83197/4647"
+   },
+   {
+    "t": "Application of Markov decision processes to mine optimisation : a real option approach",
+    "y": 2006,
+    "doi": "https://doi.org/10.82308/19472"
+   }
+  ]
+ },
+ "N7 biais décisions": {
+  "requete": "(\"mineral exploration\" OR \"exploration geologists\") AND (\"cognitive bias\" OR \"inverse reinforcement learning\" OR \"revealed preference\" OR \"sunk cost\")",
+  "total": 3,
+  "resultats": [
+   {
+    "t": "The future of AI in critical mineral exploration",
+    "y": 2025,
+    "doi": "https://doi.org/10.46690/serc.2025.02.05"
+   },
+   {
+    "t": "Improving the Understanding of AI-driven Geochemical Exploration: Combining Correlation-Augmentation Graph Reinforcement Learning and Inverse Reinforcement Learning",
+    "y": 2026,
+    "doi": "https://doi.org/10.1007/s11004-026-10332-7"
+   },
+   {
+    "t": "Beyond expert weighting: A data-knowledge driven COBRAC-Fuzzy RAWEC framework for mineral prospectivity mapping",
+    "y": 2026,
+    "doi": "https://doi.org/10.1016/j.apgeochem.2026.107144"
+   }
+  ]
+ }
+}
