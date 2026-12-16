@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from minerai_fantome import seuil_pct
+from minerai_fantome import metal_au_dessus, part_fantome, seuil_pct
 
 
 def test_seuil_sans_coupure_est_le_seuil_classique():
@@ -25,3 +25,18 @@ def test_disponibilite_invalide(dispo):
 def test_part_fixe_invalide():
     with pytest.raises(ValueError):
         seuil_pct(50, 10_000, 0.8, 0.9, 1.5)
+
+
+def test_formule_du_metal_egale_la_simulation():
+    rng = np.random.default_rng(0)
+    g = 2.0 * rng.lognormal(-(0.6**2) / 2, 0.6, 1_000_000)
+    assert metal_au_dessus(1.0, 2.0, 0.6) == pytest.approx(g[g >= 1].sum() / g.sum(), abs=0.003)
+
+
+def test_part_fantome_nulle_si_le_seuil_ne_bouge_pas():
+    assert part_fantome(0.7, 0.7, 2.0, 0.5) == pytest.approx(0)
+    assert 0 < part_fantome(0.7, 0.9, 2.0, 0.5) < 1
+
+
+def test_le_diesel_augmente_le_seuil():
+    assert seuil_pct(50, 10_000, 0.8, surcout=10) == pytest.approx(0.75)
