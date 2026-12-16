@@ -183,3 +183,58 @@ def feuille_series(wb, s, fin):
         ws.column_dimensions[lettre(j)].width = 16
     ws.freeze_panes = "B5"
     return ws, mines, 4 + len(annees)
+
+
+def feuille_tableau_de_bord(wb, ws, series, mines, fin_series, fin):
+    annees = Reference(series, min_col=1, min_row=5, max_row=fin_series)
+    cartes = [
+        ("A", "CUIVRE PRODUIT (t)", f"=SUM(Synthèse!E5:E{fin})", "#,##0"),
+        ("D", "MINERAI TRAITÉ (Mt)", f"=SUM(Synthèse!D5:D{fin})/1000000", "#,##0.0"),
+        (
+            "G",
+            "SANS RÉSEAU (h/jour)",
+            f"=SUM(Synthèse!F5:F{fin})/SUM(Synthèse!C5:C{fin})",
+            "0.00",
+        ),
+        ("J", "ÉNERGIE DIESEL (GWh)", f"=SUM(Synthèse!H5:H{fin})/1000", "#,##0"),
+        ("M", "ÉNERGIE SOLAIRE (GWh)", f"=SUM(Synthèse!I5:I{fin})/1000", "#,##0"),
+    ]
+    centre = Alignment(horizontal="center", vertical="center")
+    for col, nom, formule, fmt in cartes:
+        debut = ord(col) - 64
+        for ligne in (4, 5):
+            for j in range(debut, debut + 2):
+                ws.cell(ligne, j).fill = fond(SABLE)
+                ws.cell(ligne, j).border = Border(
+                    top=Side(style="thick", color=CUIVRE) if ligne == 4 else None
+                )
+            ws.merge_cells(start_row=ligne, end_row=ligne, start_column=debut, end_column=debut + 1)
+        ecrire(ws, f"{col}4", nom, 9, True, GRIS, aligne=centre)
+        ecrire(ws, f"{col}5", formule, 20, True, CUIVRE, fmt, centre)
+    for j in range(1, 15):
+        ws.column_dimensions[lettre(j)].width = 3 if j % 3 == 0 else 14.5
+    ws.row_dimensions[4].height, ws.row_dimensions[5].height = 24, 36
+
+    n = len(mines)
+    heures = LineChart()
+    heures.add_data(
+        Reference(series, min_col=2 + n, max_col=1 + 2 * n, min_row=4, max_row=fin_series),
+        titles_from_data=True,
+    )
+    cuivre = LineChart()
+    cuivre.add_data(
+        Reference(series, min_col=2, max_col=1 + n, min_row=4, max_row=fin_series),
+        titles_from_data=True,
+    )
+    secours = BarChart()
+    secours.grouping, secours.overlap, secours.gapWidth = "stacked", 100, 60
+    secours.add_data(
+        Reference(series, min_col=9, max_col=10, min_row=4, max_row=fin_series),
+        titles_from_data=True,
+    )
+    for g in (heures, cuivre, secours):
+        g.set_categories(annees)
+    style_graphique(cuivre, "Cuivre produit par an", "tonnes", "A7", ws)
+    style_graphique(heures, "Heures sans réseau par jour", "heures", "H7", ws)
+    style_graphique(secours, "Énergie de secours et solaire", "GWh", "A25", ws, 29.6)
+    ecrire(ws, "A43", "2026 s'arrête au 15 décembre. Données fictives.", 9, couleur=GRIS)
