@@ -1,0 +1,60 @@
+# BMad (outil de travail local, hors GitHub)
+_bmad/
+_bmad-output/
+.bmad-help-setup-modules.toml
+
+# Secrets et configuration locale
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+secrets/
+*.p12
+*.pfx
+.netrc
+.pypirc
+.claude/
+
+# Données d'entreprise importées : toujours confidentielles
+donnees/entreprise/
+
+# Données générées : volumineuses, reproductibles avec scripts/generer_donnees.py
+donnees/brutes/
+donnees/verite/
+donnees/*.duckdb
+donnees/*.duckdb.wal
+
+# Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+.ruff_cache/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Modèles entraînés
+modeles/
+*.joblib
+*.pt
+
+# Système et éditeurs
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+.idea/
+.vscode/
+~$*.xlsx
