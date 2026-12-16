@@ -408,3 +408,18 @@ def minutes_depuis_retour(coupe):
     derniere = np.maximum.accumulate(np.where(coupe.ravel(), i, -1))
     ecoule = np.where(derniere >= 0, (i - derniere) * 1440 / PAR_JOUR, np.inf)
     return ecoule.reshape(coupe.shape)
+
+
+def part_secours(mine, an, coupe):
+    """Part de l'usine alimentée par le solaire et par le diesel, minute par minute.
+
+    Le solaire produit aussi quand le réseau fonctionne. Le diesel ne sert que pendant une
+    coupure, après son délai de démarrage, et complète le solaire.
+    """
+    installe = {t: p for m, t, debut, p in SECOURS if m == mine and an >= debut}
+    heure = np.arange(PAR_JOUR) * 24 / PAR_JOUR
+    soleil = np.clip(np.sin(np.pi * (heure - 6) / 12), 0, None)
+    solaire = np.broadcast_to(installe.get("solaire", 0.0) * soleil, coupe.shape)
+    pret = minutes_depuis_retour(~coupe) > DEMARRAGE_DIESEL_MIN
+    diesel = np.where(coupe & pret, installe.get("diesel", 0.0), 0.0)
+    return solaire, np.minimum(diesel, 1 - solaire)
