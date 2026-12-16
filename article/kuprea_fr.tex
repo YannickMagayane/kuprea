@@ -14,7 +14,7 @@
 {\textbf{Statut}\\Prépublication, non évaluée par des pairs\\[2mm]\textbf{Version}\\1.0, 16 décembre 2026\\[2mm]\textbf{Logiciel}\\Kuprea 1.0.0, Apache 2.0\\[2mm]\textbf{Données}\\Données publiques et simulées ; aucune donnée d'une mine congolaise}
 {Yannick Magayane}{Recherche indépendante}
 {Résumé}
-{Les mines de cuivre de la République démocratique du Congo (RDC) perdent de la production à cause d'un réseau électrique instable. À Kamoa-Kakula, l'exploitant estime à 36\,000 tonnes le cuivre perdu pendant les neuf premiers mois de 2024, soit \rPerteKamoa\,\% de la production possible. Cette étude examine si les coupures changent aussi la roche qui mérite d'être traitée, et si une maintenance mieux placée peut limiter ces deux effets. Nous relions la capacité perdue et l'énergie de secours à la teneur de coupure, puis nous appliquons la méthode à des mines simulées et à un gisement de cuivre réel. En traitant la perte publiée à Kamoa-Kakula comme une perte de capacité, avec 35\,\% de coûts fixes, entre \rKamoaQuatre\,\% et \rKamoaSept\,\% du cuivre rentable de ce gisement passe sous la nouvelle teneur de coupure, selon la teneur de départ. L'effet est négligeable pour un minerai riche et homogène. Nous proposons aussi une méthode adaptative qui apprend le rythme des coupures à partir d'environ trois mois d'historique local. Sur \rCalendriers{} calendriers de délestage sud-africains, sa fenêtre quotidienne de maintenance de deux heures couvre \rKuprea{} heure de coupure, contre \rRegle{} pour la meilleure règle simple et \rMaxi{} pour une prévision parfaite. Ces résultats soutiennent un outil de décision en quatre étapes, qui reste à tester avec les données d'une mine réelle.}
+{Les mines de cuivre de la République démocratique du Congo (RDC) perdent de la production à cause d'un réseau électrique instable. Les chiffres publiés par trois exploitations, Kamoa-Kakula, Kamoto Copper Company (KCC) et Kinsevere, correspondent à une perte de \rPerteMin\,\% à \rPerteMax\,\% de la capacité, selon la mine et l'année. Cette étude examine si les coupures changent aussi la roche qui mérite d'être traitée, et si une maintenance mieux placée peut limiter ces deux effets. Nous relions la capacité perdue et l'énergie de secours à la teneur de coupure, puis nous appliquons la méthode à des mines simulées et à un gisement de cuivre réel. Avec ces pertes et 35\,\% de coûts fixes, entre \rSixMin\,\% et \rSixMax\,\% du cuivre rentable de ce gisement passe sous la nouvelle teneur de coupure quand la teneur de départ est de 0,6\,\%. L'effet est négligeable pour un minerai riche et homogène. Nous proposons aussi une méthode adaptative qui apprend le rythme des coupures à partir d'environ trois mois d'historique local. Sur \rCalendriers{} calendriers de délestage sud-africains, sa fenêtre quotidienne de maintenance de deux heures couvre \rKuprea{} heure de coupure, contre \rRegle{} pour la meilleure règle simple et \rMaxi{} pour une prévision parfaite. Ces résultats soutiennent un outil de décision en quatre étapes, qui reste à tester avec les données d'une mine réelle.}
 {\textbf{Mots-clés :} mines de cuivre ; coupures de courant ; teneur de coupure ; planification de la maintenance ; apprentissage en ligne ; République démocratique du Congo}
 
 \section{Introduction}
@@ -24,12 +24,16 @@ La production de cuivre et de cobalt en RDC a demandé environ 1\,699~MW d'élec
 Les sociétés minières et le gouvernement décrivent le même problème :
 \begin{itemize}
 \item En janvier 2014, le gouvernement a demandé aux mines de reporter leurs projets d'extension gourmands en énergie et a rationné la puissance disponible \cite{bloomberg2014}.
-\item En 2012, la production de Katanga Mining a été fortement perturbée par les coupures, qui ont causé 67 jours de production perdus \cite{glencore2013}.
-\item À Kamoa-Kakula, environ 36\,000 tonnes de cuivre ont été perdues à cause du courant intermittent pendant les neuf premiers mois de 2024, alors que 303\,328 tonnes ont été produites \cite{ivanhoe2024q3}.
+\item \textbf{Kamoto Copper Company (KCC)} a perdu 1\,609 heures de production à cause du courant en 2012 \cite{katanga2013}, 1\,926 heures en 2013 et 928 heures en 2014 \cite{katanga2015}. Ces chiffres ont été publiés par Katanga Mining, qui détenait alors 75\,\% de KCC, en partenariat avec Gécamines. Glencore citait encore des perturbations électriques à KCC en 2025 \cite{glencore2025}.
+\item À \textbf{Kamoa-Kakula}, environ 36\,000 tonnes de cuivre ont été perdues à cause du courant intermittent pendant les neuf premiers mois de 2024, alors que 303\,328 tonnes ont été produites \cite{ivanhoe2024q3}.
+\item \textbf{Kinsevere} a traité moins de minerai en 2023, en partie à cause d'un réseau instable \cite{mmg2024}. En 2025, son objectif de cuivre a été réduit d'environ 14\,000 tonnes à cause du courant \cite{mmg2025}, et 52\,791 tonnes ont été produites \cite{mmg2026}.
+\item \textbf{Ruashi} a suspendu son circuit de cathodes de janvier à mi-mai 2025 à cause de l'instabilité du réseau. La mine a produit plus de concentré à la place, et sa production totale de cuivre n'a baissé que de 6\,\% \cite{jinchuan2026}.
+\item À \textbf{Tenke Fungurume}, un responsable de la production a déclaré qu'après une minute de coupure, il faut entre 1~h~30 et 2~heures pour redémarrer l'usine \cite{tfm2021}.
+\item \textbf{Kipushi}, une mine de zinc, subit aussi l'instabilité du réseau et portait son secours électrique à 20~MW en 2025 \cite{ivanhoe2025q3}.
 \item Fin 2024, Kamoa-Kakula avait installé plus de 190~MW de secours diesel \cite{ivanhoe2025}. Selon une publication spécialisée, l'électricité des générateurs coûtait plus de 0,80~dollar par kWh en RDC en 2026 \cite{eta2026}.
 \end{itemize}
 
-Ces sources mesurent des tonnes perdues. Elles ne disent pas si les coupures changent aussi \emph{quelle} roche mérite d'être traitée.
+Ces sources décrivent des tonnes ou des heures perdues. Elles ne disent pas si les coupures changent aussi \emph{quelle} roche mérite d'être traitée.
 
 \begin{table*}[t]
 \caption{Données utilisées, avec ce que chaque source peut montrer et ses limites.}\label{tab:data}
@@ -37,8 +41,8 @@ Ces sources mesurent des tonnes perdues. Elles ne disent pas si les coupures cha
 Source & Nature & Contenu & Limite\\\midrule
 Mines simulées & Simulées & Trois mines fictives, de 2006 à 2026, \rLignesTotal{} millions de lignes au total, dont l'usine minute par minute & Vérifie seulement la méthode de mesure\\
 Gisement KD \cite{espinoza2013} & Réelles & Arizona, États-Unis : \rKdBlocs{} blocs, dont \rKdCuivre{} avec du cuivre ; teneur moyenne de \rKdTeneur\,\% & Les teneurs sous 0,3\,\% semblent avoir été retirées\\
-Délestages \cite{kane2026} & Réelles & Afrique du Sud : \rZones{} zones, \rCalendriers{} calendriers différents, \rDistributeurs{} distributeurs, \rJours{} jours & Coupures programmées, et non observées\\
-Rapports d'entreprises \cite{ivanhoe2024q3,glencore2013} & Réelles & Production perdue à cause du courant en RDC & Estimations des entreprises\\\bottomrule
+Délestages \cite{kane2026} & Réelles & Afrique du Sud : \rZones{} zones, \rCalendriers{} calendriers différents, \rDistributeurs{} distributeurs d'électricité, \rJours{} jours & Coupures programmées, et non observées\\
+Rapports d'entreprises \cite{ivanhoe2024q3,katanga2013,katanga2015,mmg2025,mmg2026} & Réelles & Kamoa-Kakula, KCC et Kinsevere (RDC) : cuivre, heures ou objectif perdus à cause du courant & Estimations des entreprises, avec des définitions différentes\\\bottomrule
 \end{tabularx}\end{table*}
 
 \subsection{Travaux existants et lacune}
@@ -87,15 +91,21 @@ Nous appelons \emph{minerai fantôme} la roche dont la teneur se trouve entre $g
 \subsection{Capacité perdue}
 Dans les mines simulées, le débit de référence est mesuré plus de six heures après toute coupure, dans la même mine et la même année. La perte est divisée en trois : pendant la coupure, au redémarrage et par baisse de récupération. Seuls les jours où du minerai attend devant l'usine sont retenus.
 
-Pour la RDC, la perte est calculée à partir de chiffres publiés. Ceux-ci donnent du cuivre ou des jours perdus, et non une capacité. Les utiliser comme une perte de capacité suppose une teneur et une récupération constantes ; ils incluent déjà l'effet du secours existant. Pour Kamoa-Kakula, elle vaut $36\,000/(303\,328+36\,000)=\rPerteKamoa\,\%$. Pour Katanga Mining, elle vaut $67/366=\rPerteKatanga\,\%$.
+Pour la RDC, la perte est calculée à partir de chiffres publiés. Ceux-ci donnent du cuivre perdu, des heures perdues ou un objectif manqué, et non une capacité. Les utiliser comme une perte de capacité suppose une teneur et une récupération constantes ; ils incluent déjà l'effet du secours existant. Les trois exploitations ne publient pas la même mesure :
+\begin{itemize}
+\item Kamoa-Kakula, janvier à septembre 2024, cuivre perdu estimé : $36\,000/(303\,328+36\,000)=\rPerteKamoa\,\%$.
+\item KCC, heures de production perdues divisées par les heures de l'année : \rPerteKccDouze\,\% en 2012, \rPerteKccTreize\,\% en 2013 et \rPerteKccQuatorze\,\% en 2014. Ces heures comprennent le retour à la capacité normale.
+\item Kinsevere, 2025, écart avec l'objectif initial : $14\,000/(52\,791+14\,000)=\rPerteKinsevere\,\%$. Cette mesure est moins directe, car un objectif n'est pas une capacité mesurée.
+\end{itemize}
+Ruashi, Tenke Fungurume et Kipushi n'ont publié aucune perte totale utilisable ; nous ne leur attribuons donc aucun pourcentage.
 
 \begin{figure*}[t]\centering\includegraphics[width=.94\textwidth]{figures/gisement_fr}
-\caption{Gisement réel KD. \textbf{a}, Tonnage par teneur en cuivre. \textbf{b}, Cuivre fantôme selon la capacité perdue, pour quatre teneurs de coupure de départ et 35\,\% de coûts fixes. Les pointillés marquent les pertes calculées d'après les rapports d'entreprises en RDC.}\label{fig:kd}\end{figure*}
+\caption{Gisement réel KD. \textbf{a}, Tonnage par teneur en cuivre. \textbf{b}, Cuivre fantôme selon la capacité perdue, pour quatre teneurs de coupure de départ et 35\,\% de coûts fixes. La bande grise couvre les pertes calculées d'après les rapports d'entreprises en RDC.}\label{fig:kd}\end{figure*}
 
 \begin{table*}[t]
-\caption{Scénario : pertes publiées en RDC appliquées au gisement KD. Les quatre dernières colonnes donnent le cuivre fantôme en pourcentage du cuivre rentable, pour quatre teneurs de coupure de départ. Ces valeurs ne sont pas des estimations pour les deux mines congolaises, dont le minerai est différent.}\label{tab:scenario}
-\small\centering\begin{tabular}{@{}lrrrrrrr@{}}\toprule
-Perte publiée & Capacité perdue (\%) & Coûts fixes & Hausse (\%) & 0,4\,\% & 0,5\,\% & 0,6\,\% & 0,7\,\%\\\midrule
+\caption{Scénario : pertes publiées en RDC appliquées au gisement KD. Les quatre dernières colonnes donnent le cuivre fantôme en pourcentage du cuivre rentable, pour quatre teneurs de coupure de départ et 35\,\% de coûts fixes. Ces valeurs ne sont pas des estimations pour les mines congolaises, dont le minerai est différent.}\label{tab:scenario}
+\small\centering\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Perte publiée & Capacité perdue (\%) & Hausse (\%) & 0,4\,\% & 0,5\,\% & 0,6\,\% & 0,7\,\%\\\midrule
 \rTableScenario\bottomrule\end{tabular}\end{table*}
 
 \subsection{Prévision adaptative des coupures}
@@ -104,16 +114,16 @@ Chaque jour à 18~heures, la mine choisit une fenêtre de maintenance de deux he
 Les distributeurs répètent leurs calendriers de différentes façons. Notre méthode suit donc 31 règles en même temps : l'une répète le même jour des mois précédents, les autres répètent des cycles de 2 à 31 jours. Pour chaque zone, elle applique la règle qui a le meilleur score total sur les 60 derniers jours connus. Elle appartient à la famille des méthodes d'apprentissage en ligne qui suivent le meilleur expert \cite{herbster1998}. Elle ne demande ni données d'autres distributeurs ni calendrier officiel, mais elle a besoin de l'historique des coupures de la zone.
 
 \subsection{Évaluation}
-La période d'examen va du 1\ier{} octobre 2023 au 25 mars 2024 (\rJoursExamen{} jours). Les méthodes sont comparées à une fenêtre au hasard, à la veille, au même jour de la semaine, au même jour du mois et à une prévision parfaite. Nous entraînons aussi un modèle de \emph{gradient boosting} \cite{friedman2001,pedregosa2011} ; il est toujours jugé sur un distributeur exclu de son apprentissage.
+La période de test va du 1\ier{} octobre 2023 au 25 mars 2024 (\rJoursExamen{} jours). Les méthodes sont comparées à une fenêtre au hasard, à la veille, au même jour de la semaine, au même jour du mois et à une prévision parfaite. Nous entraînons aussi un modèle de \emph{gradient boosting} \cite{friedman2001,pedregosa2011} ; il est toujours jugé sur un distributeur exclu de son apprentissage.
 
 Les intervalles de confiance à 95\,\% rééchantillonnent des semaines entières, car les jours voisins se ressemblent \cite{kunsch1989}. Des tests automatiques vérifient qu'aucune information future n'est utilisée.
 
 \section{Résultats}
 \begin{figure*}[t]\centering\includegraphics[width=.96\textwidth]{figures/prevision_fr}
-\caption{Heures de coupure couvertes par une maintenance quotidienne de deux heures en Afrique du Sud. \textbf{a}, Tous les calendriers, avec intervalles de confiance à 95\,\%. \textbf{b}, Par distributeur, avec le nombre de calendriers entre parenthèses.}\label{fig:pred}\end{figure*}
+\caption{Heures de coupure couvertes par une maintenance quotidienne de deux heures en Afrique du Sud. \textbf{a}, Tous les calendriers, avec intervalles de confiance à 95\,\%. \textbf{b}, Par distributeur d'électricité, avec le nombre de calendriers entre parenthèses.}\label{fig:pred}\end{figure*}
 
 \subsection{Capacité perdue dans les mines simulées}
-Les trois mines perdent \rPerteA\,\%, \rPerteB\,\% et \rPerteC\,\% de leur capacité (figure~\ref{fig:sim}a). Le redémarrage et la baisse de récupération ajoutent \rRedemMin{} à \rRedemMax{} points à la perte subie pendant les coupures. La méthode retrouve donc le temps de redémarrage placé dans le simulateur (figure~\ref{fig:sim}b). Cela valide la mesure, sans rien prouver sur des mines réelles.
+Les trois mines perdent \rPerteA\,\%, \rPerteB\,\% et \rPerteC\,\% de leur capacité (figure~\ref{fig:sim}a). Le redémarrage et la baisse de récupération ajoutent \rRedemMin{} à \rRedemMax{} points à la perte subie pendant les coupures. La méthode retrouve donc le temps de redémarrage placé dans le simulateur (figure~\ref{fig:sim}b). Cela valide la mesure, sans rien prouver sur des mines réelles. Le seul chiffre trouvé pour une usine congolaise, à Tenke Fungurume, est plus long que les 60 minutes du simulateur : entre 1~h~30 et 2~heures \cite{tfm2021}.
 
 
 \subsection{Valeur et coût du secours électrique}
@@ -124,7 +134,7 @@ Dans les mines simulées, le minerai fantôme est négligeable : environ \rFanto
 
 Dans un gisement théorique aux teneurs lognormales et de même moyenne, le minerai fantôme dépasse 1\,\% dès \rBasculeDisperse\,\% de capacité perdue si les teneurs sont très dispersées, \rBasculeMoyen\,\% si elles le sont moyennement et \rBasculeHomogene\,\% si elles sont homogènes.
 
-Le gisement réel KD confirme le rôle de la teneur de coupure (figure~\ref{fig:kd}, tableau~\ref{tab:scenario}). Avec la perte de Kamoa-Kakula et 35\,\% de coûts fixes, la teneur de coupure augmente de \rHausseKamoa\,\%. Le minerai fantôme représente alors \rKamoaQuatre\,\% du cuivre rentable pour une teneur de départ de 0,4\,\%, mais \rKamoaSix\,\% à 0,6\,\% et \rKamoaSept\,\% à 0,7\,\%.
+Le gisement réel KD confirme le rôle de la teneur de coupure (figure~\ref{fig:kd}, tableau~\ref{tab:scenario}). Avec les pertes publiées en RDC et 35\,\% de coûts fixes, la teneur de coupure augmente de \rHausseMin\,\% à \rHausseMax\,\%. Le minerai fantôme représente alors \rQuatreMin\,\% à \rQuatreMax\,\% du cuivre rentable pour une teneur de départ de 0,4\,\%, mais entre \rSixMin\,\% et \rSixMax\,\% pour 0,6\,\%, et entre \rSeptMin\,\% et \rSeptMax\,\% pour 0,7\,\%. Si les coûts fixes varient de 20\,\% à 50\,\%, la fourchette pour 0,6\,\% s'élargit : de \rSixFixeMin\,\% à \rSixFixeMax\,\%.
 
 
 
@@ -137,7 +147,7 @@ La méthode adaptative couvre \rKuprea{} heure de coupure par jour (intervalle �
 
 Le \emph{gradient boosting} n'atteint que \rBoosting{} heure chez des distributeurs inconnus, moins que la simple règle mensuelle : il apprend le rythme des distributeurs d'entraînement. La méthode adaptative égale ou approche la meilleure règle simple chez chaque distributeur, et la dépasse nettement à Nelson Mandela Bay, dont le cycle n'est ni hebdomadaire ni mensuel (figure~\ref{fig:pred}b).
 
-Le résultat tient aussi de janvier à septembre 2023 (\rAutreKuprea{} heure, contre \rAutreRegle{} pour la règle mensuelle et \rAutreMaxi{} au mieux) et pour une fenêtre de quatre heures (\rQuatreKuprea, \rQuatreRegle{} et \rQuatreMaxi{} heure). Des mémoires de 30, 60 et 90 jours donnent le même score à deux décimales. Si l'enregistrement des coupures ne commence que trois mois avant l'examen, la méthode couvre encore \rTroisMois{} heure.
+Le résultat tient aussi de janvier à septembre 2023 (\rAutreKuprea{} heure, contre \rAutreRegle{} pour la règle mensuelle et \rAutreMaxi{} au mieux) et pour une fenêtre de quatre heures (\rQuatreKuprea, \rQuatreRegle{} et \rQuatreMaxi{} heure). Des mémoires de 30, 60 et 90 jours donnent le même score à deux décimales. Si l'enregistrement des coupures ne commence que trois mois avant le test, la méthode couvre encore \rTroisMois{} heure.
 
 \subsection{Verdict sur les hypothèses}
 Le tableau~\ref{tab:verdict} résume les preuves.
@@ -145,7 +155,7 @@ Le tableau~\ref{tab:verdict} résume les preuves.
 \caption{Verdict sur chaque hypothèse.}\label{tab:verdict}
 \small\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}p{21mm}L@{}}\toprule
  & Verdict & Preuve\\\midrule
-H1 & Pas encore testée sur le réel & Retrouvée dans la simulation, où elle avait été placée\\
+H1 & Plausible, non mesurée & Retrouvée dans la simulation, où elle avait été placée ; cohérente avec un témoignage de Tenke Fungurume\\
 H2 & Soutenue en partie & Fausse pour un minerai riche et homogène ; vraie dans KD dès une teneur de coupure de 0,6\,\%\\
 H3 & Soutenue en Afrique du Sud & Meilleure en moyenne que les règles simples, avec le seul historique local ; non testée en RDC\\\bottomrule
 \end{tabularx}\end{table}
@@ -164,7 +174,7 @@ Les deux premières étapes sont automatisées dans un programme qui lit le fich
 
 Pour une usine de 10~millions de tonnes par an sans secours, avec une maintenance de deux heures chaque jour, la méthode adaptative ferait gagner environ \rHeuresGagnees{} heures de marche par an de plus que la règle mensuelle. À la teneur moyenne de KD, cela représente environ \rCuivreGagne{} tonnes de cuivre contenu. C'est un ordre de grandeur, et non une prévision.
 
-Ces heures agissent aussi sur la teneur de coupure. Elles représentent \rPointsGagnes{} point de capacité. En partant de la perte de Kamoa-Kakula et de 35\,\% de coûts fixes, la hausse de la teneur de coupure passerait de \rHausseKamoa\,\% à \rHausseApres\,\% (équation~\ref{eq:rise}). Ce calcul combine des données de lieux différents et illustre seulement le mécanisme.
+Ces heures agissent aussi sur la teneur de coupure. Elles représentent \rPointsGagnes{} point de capacité. Avec 35\,\% de coûts fixes, la hausse de la teneur de coupure passerait de \rHausseMin\,\% à \rHausseApresMin\,\% pour la plus petite perte publiée, et de \rHausseMax\,\% à \rHausseApresMax\,\% pour la plus grande (équation~\ref{eq:rise}). Ce calcul combine des données de lieux différents et illustre seulement le mécanisme.
 
 \section{Discussion}
 Les coupures ont deux effets qu'il ne faut pas confondre. La production perdue est importante et visible, mais le cuivre reste dans le sol. Le minerai fantôme est plus petit, mais la roche peut partir définitivement au stérile. Son ampleur dépend de la quantité de roche proche de la teneur de coupure, et pas seulement des coupures. Une mine riche devrait donc d'abord réduire ses arrêts, alors qu'une mine qui travaille près de sa teneur de coupure devrait aussi vérifier le tri de son minerai.
@@ -175,16 +185,16 @@ Les résultats de prévision suggèrent une leçon pratique : reconnaître le ry
 \begin{itemize}
 \item \textbf{Aucune donnée de mine.} Aucune mine congolaise n'a fourni de données d'exploitation. Les chiffres de la RDC viennent de rapports d'entreprises et ne peuvent pas être vérifiés de façon indépendante.
 \item \textbf{Lieux différents.} Le gisement se trouve en Arizona et les coupures sont sud-africaines. Rien ne montre encore que les coupures en RDC suivent un rythme régulier.
-\item \textbf{Pertes publiées.} Les chiffres de la RDC mesurent une production perdue, que nous traitons comme une perte de capacité.
+\item \textbf{Pertes publiées.} Les chiffres de la RDC mesurent du cuivre perdu, des heures perdues ou un objectif manqué, que nous traitons comme une perte de capacité. Ils ne permettent pas de classer les mines. Le chiffre de Tenke Fungurume est une déclaration à la presse, et non une mesure.
 \item \textbf{Coupures programmées.} Les données décrivent le calendrier, et non ce qui s'est réellement passé. Les pannes soudaines seront plus difficiles à prévoir.
-\item \textbf{Conception après examen.} La méthode adaptative a été conçue après avoir vu les erreurs du modèle de \emph{boosting} sur la période d'examen. Le contrôle sur 2023 réduit ce risque sans le supprimer.
+\item \textbf{Conception après examen.} La méthode adaptative a été conçue après avoir vu les erreurs du modèle de \emph{boosting} sur la période de test. Le contrôle sur 2023 réduit ce risque sans le supprimer.
 \item \textbf{Économie simplifiée.} Le modèle ignore le cobalt, la valeur de l'argent dans le temps, le stockage du minerai pauvre et l'achat des équipements. La part de 35\,\% de coûts fixes est une hypothèse.
 \item \textbf{Goulot d'étranglement.} L'équation~\ref{eq:cutoff} ne vaut que si l'usine limite la production, ce qu'il faut vérifier dans chaque mine.
 \item \textbf{Prix du diesel.} La valeur de 0,80~dollar par kWh vient d'une seule source secondaire.
 \end{itemize}
 
 \section{Conclusion}
-Les coupures de courant coûtent aux mines de cuivre plus que des heures perdues : elles peuvent aussi changer la roche qui mérite d'être traitée. Dans le gisement réel étudié, la perte publiée à Kamoa-Kakula transformerait \rKamoaQuatre\,\% à \rKamoaSept\,\% du cuivre rentable en minerai fantôme, selon la teneur de coupure. Une méthode adaptative qui apprend le rythme des coupures a atteint \rPartMax\,\% du meilleur placement possible de la maintenance sur des calendriers sud-africains. La prochaine étape est de tester la méthode en quatre étapes avec plusieurs mois de données d'une mine de RDC.
+Les coupures de courant coûtent aux mines de cuivre plus que des heures perdues : elles peuvent aussi changer la roche qui mérite d'être traitée. Dans le gisement réel étudié, les pertes publiées par trois exploitations congolaises transformeraient \rSixMin\,\% à \rSixMax\,\% du cuivre rentable en minerai fantôme pour une teneur de coupure de 0,6\,\%, et beaucoup moins pour 0,4\,\%. Une méthode adaptative qui apprend le rythme des coupures a atteint \rPartMax\,\% du meilleur placement possible de la maintenance sur des calendriers sud-africains. La prochaine étape est de tester la méthode en quatre étapes avec plusieurs mois de données d'une mine de RDC.
 
 \section*{Disponibilité des données et du code}
 Le code, les notebooks et les résultats agrégés se trouvent dans le dépôt Kuprea (\url{https://github.com/YannickMagayane/kurpea}), privé au moment de la rédaction. Le fichier KD et les données de délestage ne sont pas redistribués ; un script les télécharge depuis leurs sources d'origine. Les données de délestage sont réservées à un usage non commercial.
