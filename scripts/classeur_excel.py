@@ -238,3 +238,84 @@ def feuille_tableau_de_bord(wb, ws, series, mines, fin_series, fin):
     style_graphique(heures, "Heures sans réseau par jour", "heures", "H7", ws)
     style_graphique(secours, "Énergie de secours et solaire", "GWh", "A25", ws, 29.6)
     ecrire(ws, "A43", "2026 s'arrête au 15 décembre. Données fictives.", 9, couleur=GRIS)
+
+
+def feuille_simulateur(wb):
+    ws = feuille(
+        wb,
+        "Simulateur",
+        "Simulateur de seuil de rentabilité",
+        "Modifiez les cellules jaunes : les résultats se recalculent. Valeurs d'exemple, à remplacer.",
+        8,
+    )
+    entrees = [
+        ("Prix du cuivre", 9300, "$/t", "#,##0", "Valeur simulée fin 2026"),
+        ("Coût total du minerai", 58, "$/t", "#,##0.0", "Valeur simulée fin 2026"),
+        ("Récupération du cuivre", 0.84, "", "0.0%", "Valeur simulée fin 2026"),
+        ("Part de coûts fixes", 0.35, "", "0%", "Hypothèse : à prendre dans la comptabilité"),
+        ("Temps sans réseau", 0.15, "", "0%", "Hypothèse"),
+        ("Usine alimentée par le secours", 0.4, "", "0%", "Hypothèse : part qui tourne encore"),
+        ("Énergie par tonne traitée", 36, "kWh/t", "#,##0", "Valeur du simulateur"),
+        ("Prix du réseau", 0.1, "$/kWh", "0.00", "Hypothèse"),
+        (
+            "Prix du secours",
+            0.8,
+            "$/kWh",
+            "0.00",
+            "Diesel en RDC, 2026 : energytransitionafrica.com",
+        ),
+    ]
+    ecrire(ws, "A4", "VOS DONNÉES", 11, True, CUIVRE)
+    entetes(ws, 5, ["Paramètre", "Valeur", "Unité", "Source ou hypothèse"])
+    for i, (nom, v, unite, fmt, source) in enumerate(entrees, 6):
+        ecrire(ws, f"A{i}", nom)
+        ecrire(ws, f"B{i}", v, 11, True, "0000FF", fmt).fill = fond("FFF6C2")
+        ecrire(ws, f"C{i}", unite, couleur=GRIS, aligne=Alignment(indent=1))
+        ecrire(ws, f"D{i}", source, couleur=GRIS)
+        for j in range(1, 5):
+            ws.cell(i, j).border = TRAIT
+    pour_cent = DataValidation(
+        type="decimal", operator="between", formula1="0", formula2="0.99", showErrorMessage=True
+    )
+    pour_cent.error = "Entrez un pourcentage entre 0 et 99 %."
+    positif = DataValidation(
+        type="decimal", operator="greaterThan", formula1="0", showErrorMessage=True
+    )
+    positif.error = "Entrez un nombre supérieur à 0."
+    for dv, plages in ((pour_cent, ("B8:B11",)), (positif, ("B6:B7", "B12:B14"))):
+        ws.add_data_validation(dv)
+        for plage in plages:
+            dv.add(plage)
+
+    ecrire(ws, "A17", "RÉSULTATS", 11, True, CUIVRE)
+    entetes(ws, 18, ["Résultat", "Valeur", "Unité", "Lecture"])
+    sorties = [
+        ("Capacité disponible", "=1-B10*(1-B11)", "", "0.0%", "Hors pertes au redémarrage"),
+        ("Part du minerai traitée en secours", "=B10*B11/B19", "", "0.0%", "Énergie plus chère"),
+        ("Surcoût moyen d'énergie", "=B20*B12*(B14-B13)", "$/t", "0.00", "Réparti sur le minerai"),
+        ("Seuil avec un courant stable", "=B7/(B6*B8)", "% Cu", "0.000%", "Référence"),
+        (
+            "Seuil avec les coupures",
+            "=(B7*(1-B9+B9/B19)+B21)/(B6*B8)",
+            "% Cu",
+            "0.000%",
+            "Valable si l'usine limite la production",
+        ),
+        ("Hausse du seuil", "=B23/B22-1", "", "0.0%", "Plus elle est forte, plus on jette"),
+        (
+            "Seuil pendant les heures de secours",
+            "=(B7*(1-B9)+B12*(B14-B13))/(B6*B8)",
+            "% Cu",
+            "0.000%",
+            "Coûts variables seuls : sous ce seuil, attendre le réseau",
+        ),
+    ]
+    for i, (nom, f, unite, fmt, note) in enumerate(sorties, 19):
+        ecrire(ws, f"A{i}", nom, gras=i in (23, 24))
+        ecrire(ws, f"B{i}", f, 11, True, CUIVRE if i in (23, 24) else NUIT, fmt)
+        ecrire(ws, f"C{i}", unite, couleur=GRIS, aligne=Alignment(indent=1))
+        ecrire(ws, f"D{i}", note, couleur=GRIS)
+        for j in range(1, 5):
+            ws.cell(i, j).border = TRAIT
+    for col, largeur in zip("ABCD", (38, 15, 11, 58), strict=True):
+        ws.column_dimensions[col].width = largeur
