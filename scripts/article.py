@@ -20,19 +20,33 @@ BLEU, ORANGE, VERT, GRIS, ENCRE = "#257de0", "#f47230", "#00b894", "#aab2b9", "#
 KUPREA, REGLE = "Kuprea (adaptative)", "Même jour du mois (12 mois)"
 BOOSTING, MAXIMUM = "Boosting (autres distributeurs)", "Maximum possible"
 SEMAINE = "Même jour de la semaine"
+HORAIRE, FIXE = "Fréquence par heure (60 jours)", "Meilleur cycle fixé avant le test"
+LOCAL = "Boosting (historique local)"
 EN = {
     "Au hasard": "Random window",
     "Comme hier": "Same as yesterday",
     SEMAINE: "Same weekday",
     REGLE: "Same day of month",
-    BOOSTING: "Gradient boosting",
+    BOOSTING: "Boosting, other utilities",
+    LOCAL: "Boosting, local history",
+    HORAIRE: "Hourly frequency, 60 days",
+    FIXE: "Best cycle, fixed before test",
     KUPREA: "Adaptive (this study)",
     MAXIMUM: "Best possible",
 }
-FR = {BOOSTING: "Boosting", KUPREA: "Adaptative (cette étude)", REGLE: "Même jour du mois"}
+FR = {
+    BOOSTING: "Boosting, autres distributeurs",
+    LOCAL: "Boosting, historique local",
+    HORAIRE: "Fréquence par heure, 60 jours",
+    FIXE: "Meilleur cycle, figé avant",
+    KUPREA: "Adaptative (cette étude)",
+    REGLE: "Même jour du mois",
+}
 TEXTES = {
     "en": {
         "coupure": "During the outage", "reprise": "During restart", "recup": "Lower recovery",
+        "sens": {"perte": "Capacity lost, 10.6–22.0%", "fixe": "Fixed costs, 20–50%", "prix": "Copper price, ±20%",
+                 "cout": "Cost per tonne, ±20%", "recuperation": "Recovery, ±5 points", "surcout": "Ore on diesel, 0–10%"},
         "rdc": "Published\nDRC losses", "perte": "Capacity lost (%)", "sans": "No backup", "diesel": "Diesel",
         "mixte": "Diesel + solar", "minutes": "Minutes after power returns",
         "debit": "Throughput (% of normal)", "teneur": "Copper grade (%)", "mt": "Million tonnes",
@@ -41,6 +55,8 @@ TEXTES = {
     },
     "fr": {
         "coupure": "Pendant la coupure", "reprise": "Au redémarrage", "recup": "Récupération réduite",
+        "sens": {"perte": "Capacité perdue, 10,6–22,0 %", "fixe": "Coûts fixes, 20–50 %", "prix": "Prix du cuivre, ±20 %",
+                 "cout": "Coût par tonne, ±20 %", "recuperation": "Récupération, ±5 points", "surcout": "Minerai au diesel, 0–10 %"},
         "rdc": "Pertes publiées\nen RDC", "perte": "Capacité perdue (%)", "sans": "Aucun secours", "diesel": "Diesel",
         "mixte": "Diesel + solaire", "minutes": "Minutes après le retour du courant",
         "debit": "Débit (% du normal)", "teneur": "Teneur en cuivre (%)", "mt": "Millions de tonnes",
@@ -143,10 +159,43 @@ def figure_gisement(r, langue):
     fin(fig, "gisement", langue)
 
 
+def figure_sensibilite(r, langue):
+    t, s = TEXTES[langue], r["kd"]["sensibilite"]
+    fig, ax = plt.subplots(figsize=(3.4, 1.9))
+    y = [t["sens"][x["cle"]] for x in s["lignes"]]
+    ax.barh(
+        y,
+        [x["ecart"] for x in s["lignes"]],
+        left=[x["bas"] for x in s["lignes"]],
+        height=0.55,
+        color=BLEU,
+    )
+    for i, x in enumerate(s["lignes"]):
+        ax.text(
+            x["haut"] + 0.4,
+            i,
+            nombre(x["haut"], 1, "en").replace(".", "," if langue == "fr" else "."),
+            va="center",
+            fontsize=6.5,
+        )
+        ax.text(
+            x["bas"] - 0.4,
+            i,
+            nombre(x["bas"], 1, "en").replace(".", "," if langue == "fr" else "."),
+            va="center",
+            ha="right",
+            fontsize=6.5,
+        )
+    ax.axvline(s["central"], color=ENCRE, lw=0.9)
+    ax.set(xlabel=t["fantome"], xlim=(-1.5, 30))
+    ax.grid(axis="y", visible=False)
+    fin(fig, "sensibilite", langue)
+
+
 def figure_prevision(r, langue):
     t, p = TEXTES[langue], r["prevision"]
     noms = EN if langue == "en" else FR
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.0, 2.7), gridspec_kw={"wspace": 0.62})
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.0, 2.9), gridspec_kw={"wspace": 0.62})
     m = sorted(p["moyennes"].items(), key=lambda x: x[1])
     ic = np.array([p["intervalles"][k] for k, _ in m])
     v = np.array([x for _, x in m])
@@ -214,6 +263,9 @@ def chiffres(s, r, langue):
     hausse_apres = [
         35 * (1 / (1 - x["capacité perdue (%)"] / 100 + heures / 8760) - 1) for x in (basse, haute)
     ]
+    lane = {(x["équilibre (%)"], x["actualisation"]): x for x in kd["lane"]}
+    ecarts = {x["comparaison"]: x for x in p["ecarts"]}
+    apres, sens = p["apres_2024"], kd["sensibilite"]
     autre, quatre = "janvier à septembre 2023, 2 h", "test, 4 h"
     c = {
         "LignesTotal": n(sum(s["lignes"].values()) / 1e6, 1),
@@ -243,6 +295,14 @@ def chiffres(s, r, langue):
         "Kuprea": n(moy[KUPREA]), "KupreaBas": n(ic[KUPREA][0]), "KupreaHaut": n(ic[KUPREA][1]),
         "Regle": n(moy[REGLE]), "Boosting": n(moy[BOOSTING]), "Maxi": n(moy[MAXIMUM]), "Hasard": n(moy["Au hasard"]),
         "PartMax": n(100 * moy[KUPREA] / moy[MAXIMUM], 0),
+        "Horaire": n(moy[HORAIRE]), "Fixe": n(moy[FIXE]), "Local": n(moy[LOCAL]), "AutreFixe": n(ctrl[FIXE][autre]),
+        "GainLocal": n(ecarts[LOCAL]["gain"]), "GainLocalBas": n(ecarts[LOCAL]["bas"]), "GainLocalHaut": n(ecarts[LOCAL]["haut"]),
+        "GainFixe": n(ecarts[FIXE]["gain"]),
+        "ApresJours": n(apres["jours"], 0), "ApresKuprea": n(apres["moyennes"][KUPREA]),
+        "ApresRegle": n(apres["moyennes"][REGLE]), "ApresMaxi": n(apres["moyennes"][MAXIMUM]),
+        "LaneMin": n(lane[0.6, "8%"]["fantôme, perte min"], 1), "LaneMax": n(lane[0.6, "8%"]["fantôme, perte max"], 1),
+        "SensCentral": n(sens["central"], 1), "SensMin": n(min(x["bas"] for x in sens["lignes"]), 1),
+        "SensMax": n(max(x["haut"] for x in sens["lignes"]), 1),
         "Gain": n(p["gain"]), "GainBas": n(p["gain_ic"][0]), "GainHaut": n(p["gain_ic"][1]),
         "AutreKuprea": n(ctrl[KUPREA][autre]), "AutreRegle": n(ctrl[REGLE][autre]), "AutreMaxi": n(ctrl[MAXIMUM][autre]),
         "QuatreKuprea": n(ctrl[KUPREA][quatre]), "QuatreRegle": n(ctrl[REGLE][quatre]), "QuatreMaxi": n(ctrl[MAXIMUM][quatre]),
@@ -277,6 +337,7 @@ def main():
         figure_simulation(s, langue)
         figure_gisement(r, langue)
         figure_prevision(r, langue)
+        figure_sensibilite(r, langue)
         chiffres(s, r, langue)
         if o.pdf:
             commande = ["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", "-quiet"]
