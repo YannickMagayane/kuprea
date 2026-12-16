@@ -47,10 +47,17 @@ The starting hypothesis, that ghost ore would be large, was **not** confirmed fo
 grade is 0.3% or 0.4%. It reaches 4.8% of the profitable copper with a 0.6% cut-off and 20% of
 capacity lost, assuming 35% fixed costs.
 
-**Losses published in the DRC.** Ivanhoe Mines estimated that Kamoa-Kakula lost about 36,000 tonnes of
-copper to intermittent power in the first nine months of 2024, or 10.6% of potential output. Applied to
-the KD deposit, this loss turns 0.1% to 4.8% of the profitable copper into ghost ore, depending on the
-initial cut-off grade (0.4% to 0.7%).
+**Losses published in the DRC.** Three operations published usable figures. Each one measures its loss
+in its own way, so they cannot be ranked.
+
+| Operation | Published figure | Share of capacity |
+|---|---|---|
+| Kamoa-Kakula, Jan.–Sept. 2024 | about 36,000 t of copper lost | 10.6% |
+| Kamoto Copper Company (KCC), 2012 / 2013 / 2014 | 1,609 / 1,926 / 928 hours lost | 18.3% / 22.0% / 10.6% |
+| Kinsevere, 2025 | target cut by about 14,000 t | 21.0% |
+
+Applied to the KD deposit, these losses turn 2.1% to 5.8% of the profitable copper into ghost ore with a
+0.6% cut-off. Sources are in the article.
 
 **Predicting outages** (South Africa, October 2023 to March 2024). Every day at 6 p.m., the method picks
 tomorrow's best 2-hour maintenance window, so that the stop falls during an outage.
