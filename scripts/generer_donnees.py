@@ -79,3 +79,52 @@ CATEGORIES = {
     "pannes": ["mine", "equipement"],
     "secours_electrique": ["mine", "type_secours"],
 }
+
+
+def part_annee(an):
+    """Nombre de jours simulés dans l'année (2026 est incomplète)."""
+    return (min(pd.Timestamp(f"{an}-12-31"), FIN) - pd.Timestamp(f"{an}-01-01")).days + 1
+
+
+def dates_hasard(rng, an, n):
+    return pd.Timestamp(f"{an}-01-01") + pd.to_timedelta(
+        rng.integers(0, part_annee(an), n), unit="D"
+    )
+
+
+def champ(rng, lissage):
+    """Champ spatial lisse, centré et réduit."""
+    c = gaussian_filter(rng.normal(size=(N, N)), lissage)
+    return ((c - c.mean()) / c.std()).ravel()
+
+
+def distance_lignes(rng, x, y, n):
+    """Distance minimale à n droites aléatoires (failles ou routes)."""
+    d = np.full(x.shape, np.inf)
+    for _ in range(n):
+        px, py = rng.uniform(0, COTE, 2)
+        a = rng.uniform(0, np.pi)
+        d = np.minimum(d, np.abs((x - px) * np.sin(a) - (y - py) * np.cos(a)))
+    return d
+
+
+def creer_territoire(rng):
+    g = (np.arange(N) + 0.5) * PAS
+    x, y = (m.ravel() for m in np.meshgrid(g, g, indexing="ij"))
+    f = champ(rng, 14)
+    rang = np.digitize(f, np.quantile(f, [0.22, 0.45, 0.68, 0.86]))
+    return pd.DataFrame(
+        {
+            "zone_id": np.arange(N * N, dtype="int32"),
+            "x_m": x,
+            "y_m": y,
+            "code_roche": np.array([0, 1, 2, 4, 3])[rang],
+            "distance_faille_m": distance_lignes(rng, x, y, 14),
+            "distance_route_m": distance_lignes(rng, x, y, 7),
+            "couverture_m": np.clip(22 + 18 * champ(rng, 10), 0, 90),
+            "altitude_m": 1250 + 90 * champ(rng, 18),
+            "gravimetrie_mgal": champ(rng, 12),
+            "magnetisme_nt": 60 * champ(rng, 6),
+            "insecurite": ((champ(rng, 22) + 2.5) / 5).clip(0, 1),
+        }
+    )
