@@ -577,3 +577,63 @@ def ecrire_exploitation(rng, dossier, marche, trajets_jour):
     finally:
         for e in ecrivains.values():
             e.close()
+
+
+def creer_base(sortie):
+    """Base DuckDB compacte : types réduits, catégories, tri physique et résumés."""
+    base = sortie / "kuprea.duckdb"
+    base.unlink(missing_ok=True)
+    with duckdb.connect(str(base)) as con:
+        con.execute("SET memory_limit='3GB'")
+        for nom, tri in TRI.items():
+            chemin = str(sortie / "brutes" / f"{nom}.parquet").replace("'", "''")
+            source = f"read_parquet('{chemin}')"
+            remplace = []
+            for col in CATEGORIES.get(nom, []):
+                con.execute(
+                    f"CREATE TYPE {nom}_{col} AS ENUM (SELECT DISTINCT {col} FROM {source} "
+                    f"ORDER BY {col})"
+                )
+                remplace.append(f"{col}::{nom}_{col} AS {col}")
+            colonnes = f"* REPLACE ({', '.join(remplace)})" if remplace else "*"
+            con.execute(f"CREATE TABLE {nom} AS SELECT {colonnes} FROM {source} ORDER BY {tri}")
+        con.execute(f"""
+            CREATE TABLE production_jour AS
+            WITH c AS (
+                SELECT mine::VARCHAR AS mine, horodatage::DATE AS jour, count(*) AS trajets,
+                       sum(tonnes) AS tonnes_transportees,
+                       sum(tonnes) FILTER (destination = 'usine') AS tonnes_usine,
+                       sum(carburant_l) AS carburant_l
+                FROM camions GROUP BY ALL),
+            u AS (
+                SELECT mine::VARCHAR AS mine, horodatage::DATE AS jour,
+                       sum(alimentation_t) AS alimentation_t,
+                       sum(cuivre_produit_t) AS cuivre_produit_t,
+                       sum(energie_kwh) AS energie_kwh,
+                       sum(energie_diesel_kwh) AS energie_diesel_kwh,
+                       sum(energie_solaire_kwh) AS energie_solaire_kwh,
+                       count(*) FILTER (coupure_courant) * 24.0 / {PAR_JOUR} AS heures_sans_courant
+                FROM usine_minute GROUP BY ALL)
+            SELECT * FROM c JOIN u USING (mine, jour) ORDER BY mine, jour""")
+        con.execute("""
+            CREATE TABLE resume_zone AS
+            WITH s AS (
+                SELECT zone_id, count(*) AS n_sols, median(cuivre_ppm) AS cu_ppm_median,
+                       max(cuivre_ppm) AS cu_ppm_max, median(cobalt_ppm) AS co_ppm_median
+                FROM echantillons_sol GROUP BY zone_id),
+            f AS (
+                SELECT zone_id, count(*) AS n_forages, max(profondeur_m) AS profondeur_max_m,
+                       max(meilleur_composite_cu_pct) AS meilleur_composite_cu_pct,
+                       sum(cout_usd) AS cout_forages_usd
+                FROM forages GROUP BY zone_id)
+            SELECT z.*, coalesce(n_sols, 0) AS n_sols, cu_ppm_median, cu_ppm_max, co_ppm_median,
+                   coalesce(n_forages, 0) AS n_forages, profondeur_max_m,
+                   meilleur_composite_cu_pct, coalesce(cout_forages_usd, 0) AS cout_forages_usd,
+                   d.decision, d.annee AS annee_decision
+            FROM zones z LEFT JOIN s USING (zone_id) LEFT JOIN f USING (zone_id)
+                 LEFT JOIN decisions d USING (zone_id)
+            ORDER BY z.zone_id""")
+        con.execute("ANALYZE")
+        noms = [*TRI, "production_jour", "resume_zone"]
+        comptes = {n: con.execute(f"SELECT count(*) FROM {n}").fetchone()[0] for n in noms}
+    return comptes
