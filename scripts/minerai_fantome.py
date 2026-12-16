@@ -36,3 +36,30 @@ def part_fantome(seuil_stable, seuil_reel, moyenne, dispersion):
     """Part du métal rentable avec un courant stable, mais perdue au seuil réel."""
     stable = metal_au_dessus(seuil_stable, moyenne, dispersion)
     return 1 - metal_au_dessus(seuil_reel, moyenne, dispersion) / stable
+
+
+def politique_lane(teneurs, tonnes, seuil, capacite, part_fixe, taux, disponibilite=1.0, pas=2000):
+    """Politique de Lane quand l'usine limite la production : le coût d'opportunité est compté.
+
+    Traiter une tonne pauvre retarde le minerai riche suivant. La teneur de coupure optimale vaut
+    donc [coût variable + (coûts fixes annuels + taux x valeur restante) / débit] / (prix x récup.).
+    Sans actualisation (`taux` = 0), on retrouve `seuil_pct`.
+
+    `teneurs` en % et `tonnes` décrivent les blocs, supposés répartis de la même façon dans tout le
+    gisement. `seuil` est la teneur d'équilibre avec un courant stable, en %. `capacite` est en
+    tonnes par an. Les montants sont exprimés en unités de teneur : le prix se simplifie.
+    """
+    teneurs, tonnes = np.asarray(teneurs, float), np.asarray(tonnes, float)
+    grille = np.arange(seuil, teneurs.max(), 0.001)
+    t = np.array([tonnes[teneurs >= g - 1e-9].sum() for g in grille])
+    metal = np.array([(tonnes * teneurs)[teneurs >= g - 1e-9].sum() for g in grille])
+    fixe = part_fixe * seuil * capacite
+    debit = capacite * disponibilite
+    valeur, traite, choix = 0.0, 0.0, []
+    for _ in range(pas):  # de la fin de la mine vers son début
+        gain = metal - t * (seuil * (1 - part_fixe) + (fixe + taux * valeur) / debit)
+        k = gain.argmax()
+        valeur += gain[k] / pas
+        traite += metal[k] / pas
+        choix.append(grille[k])
+    return {"cuivre": traite / 100, "seuil_debut": choix[-1], "seuil_fin": choix[0]}
