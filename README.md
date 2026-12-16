@@ -10,8 +10,9 @@ output, its costs, and the rock it can afford to process.
 
 The name comes from the Latin *cupreus*, "made of copper".
 
-> **Synthetic data.** The mines, prices, outages and equipment are simulated. They do not describe
-> any real place or company. The results test a method; they are not evidence about a real mine.
+> **What is real and what is not.** The main dataset is synthetic: its mines, prices, outages and
+> equipment are simulated. A second notebook tests the ideas on a real copper deposit and on real
+> load-shedding schedules. No real mine has been analysed yet.
 
 ## The problem in plain words
 
@@ -33,12 +34,46 @@ Kuprea calls that last part **ghost ore**: copper lost because of electricity, n
 | How much capacity is lost? | 4.0%, 8.2% and 18.0% for the three mines |
 | Is the loss over when power returns? | No. Restarting adds 0.6 to 2.6 points of lost capacity |
 | Is diesel backup worth running? | Yes: about $1,070M of margin kept for $262M of extra energy cost, excluding equipment |
-| Should all rock be processed on diesel? | No. At $0.80/kWh, the cut-off grade rises from 0.44% to 0.73% copper |
+| Is diesel worth it for poor rock? | No. At $0.80/kWh, the cut-off grade rises from 0.44% to 0.73% copper |
 | Is ghost ore large? | No, not here: about 0.01% of the profitable copper |
 | When could it matter? | With very variable grades, above 1% once 14% of capacity is lost |
 
 The last four rows depend on assumed costs, including a 35% fixed-cost share.
 The starting hypothesis, that ghost ore would be large, was **not** confirmed for rich, uniform ore.
+
+## Tests on real data
+
+**A real copper deposit** (KD, Arizona, 14,153 blocks). Ghost ore is negligible when the cut-off
+grade is 0.3% or 0.4%. It reaches 4.8% of the profitable copper with a 0.6% cut-off and 20% of
+capacity lost, assuming 35% fixed costs.
+
+**Predicting outages with machine learning** (South Africa, 2022 to 2024). Every day at 6 p.m., the
+model picks tomorrow's best 2-hour maintenance window, so that the stop falls during an outage.
+It is judged on later months.
+
+| Method | Outage hours covered, new areas | Outage hours covered, new utilities |
+|---|---|---|
+| Same time as yesterday | 0.23 | 0.18 |
+| Same day last month | 0.37 | 0.33 |
+| **Kuprea model** | **0.76** | **0.38** |
+| Best possible | 1.11 | 1.08 |
+
+The model doubles the best simple rule when it already knows the type of schedule. It **barely helps
+with a utility it has never seen**, so it must be retrained on the local grid.
+
+## Analyse your own mine
+
+1. Fill in `donnees/modele_import/modele_kuprea.xlsx`: one row per mine and per day, plus your costs.
+2. Save it in `donnees/entreprise/`. Git ignores this folder, and nothing is sent online.
+3. Run:
+
+```bash
+uv run scripts/analyser_mine.py donnees/entreprise/my_mine.xlsx
+```
+
+The program lists the rows to fix, then writes an Excel report with lost tonnes, lost capacity, extra
+energy cost and the corrected cut-off grade. It needs at least 60 days, including 15 with an outage,
+and refuses to conclude otherwise.
 
 ## Quick start
 
@@ -50,7 +85,8 @@ cd kurpea
 uv sync                                # install dependencies
 uv run scripts/generer_donnees.py      # build the dataset
 uv run pytest                          # run the tests
-uv run --with jupyterlab jupyter lab notebooks/01_minerai_fantome.ipynb
+uv run scripts/telecharger_reel.py     # download the real data (notebook 2 only)
+uv run --with jupyterlab jupyter lab notebooks/
 ```
 
 Building the dataset creates 33.7 million rows. It takes 1.5 to 3 minutes and about 2.1 GB of
@@ -58,7 +94,7 @@ memory. For a small version, add `--echelle 0.05 --sortie /tmp/kuprea`. Use `--g
 the random seed (default: 42).
 
 To read the results without installing anything, download
-`notebooks/01_minerai_fantome.html` and open it in a browser.
+the `.html` files in `notebooks/` and open them in a browser.
 
 The code, notebook and workbook are written in French.
 
@@ -67,6 +103,10 @@ The code, notebook and workbook are written in French.
 | Path | Content |
 |---|---|
 | `notebooks/01_minerai_fantome.ipynb` | Full analysis, with method, originality and limitations |
+| `notebooks/02_donnees_reelles.ipynb` | Tests on a real deposit and real outage schedules |
+| `scripts/analyser_mine.py` | Analyses a mining company's file |
+| `scripts/prevision_coupures.py` | Outage prediction model |
+| `scripts/telecharger_reel.py` | Downloads the real data |
 | `scripts/generer_donnees.py` | Simulates the mines and builds the DuckDB database |
 | `scripts/minerai_fantome.py` | Cut-off grade and ghost ore formulas |
 | `scripts/classeur_excel.py` | Builds the Excel workbooks |
@@ -122,10 +162,16 @@ known (Lane's theory). Related work is listed in the notebook.
 - The diesel price comes from a single 2026 source; grid and solar prices are assumptions.
 - The fixed-cost term only applies when the plant limits production.
 - Equipment purchase, cobalt revenue and the time value of money are not included.
-- Reading a company's completed template automatically is not implemented yet.
+- The South African outages are scheduled, not observed. A mine with a published schedule should use
+  that schedule rather than a prediction.
+- In the KD file, grades below 0.3% appear to have been removed.
 
-**Next step:** test the method on real data.
+**Next step:** analyse data from a real mine.
 
 ## Licence
 
-[Apache 2.0](LICENSE). Free to use, including commercially.
+[Apache 2.0](LICENSE). The code is free to use, including commercially.
+
+The real data is not included and keeps its own terms: KD from [MineLib](https://minelib.org) is for
+academic use, and the [load-shedding data](https://huggingface.co/datasets/beyarkay/south-africa-loadshedding)
+is CC BY-NC-SA 4.0, so **non-commercial**. A commercial use must rely on the client's own data.

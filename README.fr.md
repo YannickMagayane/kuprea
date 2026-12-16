@@ -10,10 +10,11 @@ Projet de recherche indépendant de Yannick Magayane.
 Le nom vient du latin *cupreus*, « fait de cuivre ». Il se prononce « cou-pré-a ».
 
 > **Données fictives.** Le territoire, les mines, les prix et les résultats sont simulés.
-> Ils ne décrivent aucun lieu, aucune entreprise ni aucun cours réel.
+> Ils ne décrivent aucun lieu, aucune entreprise ni aucun cours réel. Le second notebook utilise, lui,
+> un vrai gisement de cuivre et de vrais calendriers de délestage.
 
-État : données et premier notebook terminés. Restent le test sur des données réelles et l'import
-Excel/CSV.
+État : simulation, tests sur données réelles publiques et analyse du fichier d'une mine terminés.
+Reste à analyser les données d'une vraie mine.
 
 ## Installation et génération
 
@@ -31,9 +32,23 @@ Options : `--graine 42` (résultat reproductible), `--echelle 0.05` (version ré
 `notebooks/01_minerai_fantome.ipynb` : coupures, redémarrage, diesel et solaire, seuil corrigé,
 originalité et limites. Version à lire dans un navigateur : `01_minerai_fantome.html`.
 
+`notebooks/02_donnees_reelles.ipynb` : vrai gisement (KD, Arizona) et prévision de vrais délestages
+(Afrique du Sud). L'IA double la meilleure règle simple sur des zones nouvelles, mais n'apporte presque
+rien sur un distributeur jamais vu. Télécharger d'abord : `uv run scripts/telecharger_reel.py`.
+
 ```bash
-uv run --with jupyterlab jupyter lab notebooks/01_minerai_fantome.ipynb
+uv run --with jupyterlab jupyter lab notebooks/
 ```
+
+## Analyser sa propre mine
+
+Remplir `donnees/modele_import/modele_kuprea.xlsx`, l'enregistrer dans `donnees/entreprise/`, puis :
+
+```bash
+uv run scripts/analyser_mine.py donnees/entreprise/ma_mine.xlsx
+```
+
+Le programme signale les lignes à corriger et écrit un rapport Excel. Rien n'est envoyé sur Internet.
 
 Il faut générer les données avant de l'exécuter.
 
@@ -78,3 +93,7 @@ Les données d'entreprise se placent dans `donnees/entreprise/`, exclu de Git.
 ## Licence
 
 Apache 2.0, voir `LICENSE`. Utilisation gratuite, y compris par une entreprise.
+
+Les données réelles ne sont pas incluses et gardent leurs conditions : KD est réservé à l'usage
+académique, et les délestages sont en CC BY-NC-SA 4.0 (**non commercial**). Un usage commercial doit
+s'appuyer sur les données du client.
