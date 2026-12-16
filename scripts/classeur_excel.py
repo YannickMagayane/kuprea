@@ -384,3 +384,82 @@ def ecrire_apercu(sortie, con):
     for col, largeur in zip("ABCD", (26, 58, 22, 10), strict=True):
         accueil.column_dimensions[col].width = largeur
     wb.save(sortie / "apercu_kuprea.xlsx")
+
+
+def ecrire_modele(sortie):
+    """Fichier à remplir par une entreprise : une ligne par mine et par jour."""
+    exemple = pd.DataFrame(
+        {
+            "date": pd.to_datetime(["2026-01-01", "2026-01-02", "2026-01-03"]),
+            "mine": ["EXEMPLE", "EXEMPLE", "EXEMPLE"],
+            "minerai_traite_t": [22100, 18400, 20950],
+            "teneur_entree_cu_pct": [2.1, 2.0, 2.2],
+            "cuivre_produit_t": [385.0, 301.0, 382.0],
+            "heures_sans_reseau": [0.0, 5.5, 1.5],
+            "energie_reseau_kwh": [795000, 560000, 725000],
+            "energie_diesel_kwh": [0, 70000, 18000],
+            "energie_solaire_kwh": [0, 32000, 11000],
+        }
+    )
+    aide = [
+        ("date", "oui", "Jour de production, au format JJ/MM/AAAA"),
+        ("mine", "oui", "Nom ou code de la mine"),
+        ("minerai_traite_t", "oui", "Tonnes passées à l'usine"),
+        ("teneur_entree_cu_pct", "oui", "Teneur en cuivre à l'entrée de l'usine, en %"),
+        ("cuivre_produit_t", "oui", "Tonnes de cuivre contenues dans le produit"),
+        ("heures_sans_reseau", "oui", "Heures sans courant du réseau, de 0 à 24"),
+        ("energie_reseau_kwh", "non", "Énergie achetée au réseau"),
+        ("energie_diesel_kwh", "non", "Énergie des générateurs ; 0 s'il n'y en a pas"),
+        ("energie_solaire_kwh", "non", "Énergie des panneaux solaires ; 0 s'il n'y en a pas"),
+    ]
+    dossier = sortie / "modele_import"
+    dossier.mkdir(parents=True, exist_ok=True)
+    wb = Workbook()
+    wb.remove(wb.active)
+    ws = feuille(wb, "Mode d'emploi", "Importer vos données", "Une ligne par mine et par jour", 3)
+    for i, texte in enumerate(
+        (
+            "1. Ouvrez la feuille « donnees » et effacez les trois lignes d'exemple.",
+            "2. Collez vos valeurs sans changer les titres de la première ligne.",
+            "3. Enregistrez dans donnees/entreprise/ : ce dossier n'est jamais publié.",
+        ),
+        4,
+    ):
+        ecrire(ws, f"A{i}", texte)
+    entetes(ws, 8, ["Colonne", "Obligatoire", "Explication"])
+    for i, ligne in enumerate(aide, 9):
+        for col, v in zip("ABC", ligne, strict=True):
+            ecrire(ws, f"{col}{i}", v, gras=col == "A").border = TRAIT
+    for col, largeur in zip("ABC", (28, 14, 62), strict=True):
+        ws.column_dimensions[col].width = largeur
+
+    d = wb.create_sheet("donnees")
+    d.sheet_properties.tabColor = CUIVRE
+    tableau(d, exemple, ligne=1, noms=list(exemple.columns))
+    for ligne in d.iter_rows(min_row=2, max_row=4):
+        for c in ligne:
+            c.font, c.fill = Font(name=POLICE, size=10, color="0000FF"), fond("FFF6C2")
+    for j, nom in enumerate(exemple.columns, 1):
+        d.column_dimensions[lettre(j)].width = len(nom) + 6
+    regles = [("F2:F20000", 0, 24, "De 0 à 24 heures."), ("D2:D20000", 0, 100, "De 0 à 100 %.")]
+    for plage, mini, maxi, message in regles:
+        dv = DataValidation(
+            type="decimal", formula1=str(mini), formula2=str(maxi), showErrorMessage=True
+        )
+        dv.error = message
+        dv.add(plage)
+        d.add_data_validation(dv)
+    wb.save(dossier / "modele_kuprea.xlsx")
+    exemple.to_csv(dossier / "modele_kuprea.csv", index=False)
+
+
+def ecrire_classeurs(sortie):
+    with duckdb.connect(str(sortie / "kuprea.duckdb"), read_only=True) as con:
+        ecrire_apercu(sortie, con)
+    ecrire_modele(sortie)
+
+
+if __name__ == "__main__":
+    a = argparse.ArgumentParser(description=__doc__)
+    a.add_argument("--donnees", type=Path, default=Path(__file__).parents[1] / "donnees")
+    ecrire_classeurs(a.parse_args().donnees)
