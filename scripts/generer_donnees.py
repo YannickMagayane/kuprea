@@ -164,3 +164,29 @@ def minerai_au_point(x, y, gis):
         cu[m], co[m], toit[m] = g.cu_pct * declin[m], g.co_pct * declin[m], g.toit_m
         ep[m] = g.epaisseur_m * np.sqrt(1 - 0.8 * r2[m])
     return cu, co, toit, ep
+
+
+def creer_marche(rng):
+    """Prix mensuels simulés : ce ne sont PAS des cours historiques."""
+    mois = pd.date_range(DEBUT, FIN, freq="MS")
+    k = len(mois)
+    bruit = np.zeros(k)
+    for i in range(1, k):
+        bruit[i] = 0.93 * bruit[i - 1] + rng.normal(0, 0.05)
+    cu = np.exp(np.linspace(np.log(5600), np.log(9300), k) + bruit)
+    cout = COUT_TONNE * 1.012 ** (np.arange(k) / 12) * np.exp(rng.normal(0, 0.015, k))
+    recup = np.linspace(0.80, 0.84, k)
+    return pd.DataFrame(
+        {
+            "mois": mois,
+            "prix_cuivre_usd_t": cu.round(0),
+            "prix_cobalt_usd_t": (cu * np.exp(rng.normal(1.4, 0.12, k))).round(0),
+            "cout_minerai_usd_t": cout.round(2),
+            "recuperation_prevue": recup.round(4),
+            "teneur_coupure_cu_pct": (100 * cout / (cu * recup)).round(3),
+        }
+    )
+
+
+def coupure_annuelle(marche):
+    return marche.groupby(marche.mois.dt.year).teneur_coupure_cu_pct.mean()
