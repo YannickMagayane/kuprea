@@ -61,3 +61,15 @@ Thumbs.db
 .idea/
 .vscode/
 ~$*.xlsx
+
+# Fichiers temporaires de LaTeX
+article/*.aux
+article/*.bbl
+article/*.bcf
+article/*.blg
+article/*.fdb_latexmk
+article/*.fls
+article/*.log
+article/*.out
+article/*.run.xml
+article/*.synctex.gz
