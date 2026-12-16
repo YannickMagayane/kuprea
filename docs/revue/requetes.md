@@ -49,3 +49,26 @@ d'entreprise et littérature non anglophone peu couverts.
 | R4 prévoir pour mines | 84 | `(mine OR mines OR mining OR concentrator OR "mineral processing") AND ("load shedding" OR "power outage" OR "power outages") AND (forecasting OR prediction OR predict)` |
 | R5 seuil + diesel | 7 | `("cut-off grade" OR "cutoff grade") AND (diesel OR generator OR generators OR solar OR photovoltaic OR microgrid)` |
 | R6 seuil + fiabilité | 32 | `("cut-off grade" OR "cutoff grade") AND (reliability OR availability) AND (plant OR mill OR concentrator OR power)` |
+
+### Recherche complémentaire, après relecture critique
+
+OpenAlex, titre et résumé. Aucun résultat ne relie les coupures à la teneur de coupure. Ce n'est pas une
+revue systématique : Scopus et Web of Science n'ont pas été consultés.
+
+| Requête | Résultats |
+|---|---|
+| `"cut-off grade" "load shedding"` | 1 |
+| `"cut-off grade" "power outage"` | 0 |
+| `"cutoff grade" electricity supply interruption` | 0 |
+| `"cut-off grade" "power supply" capacity mine` | 0 |
+| `"cut-off grade" "energy availability"` | 0 |
+| `"cut-off grade" downtime plant availability` | 0 |
+| `"load curtailment" mine maintenance scheduling` | 0 |
+| `"load shedding" forecast maintenance window` | 1 |
+| `"load shedding" schedule prediction machine learning area` | 1 |
+| `"power outage" forecast mining plant` | 2 |
+| `copper mine "power outages" production Congo Zambia` | 0 |
+| `"load shedding" copper mine Zambia production` | 1 |
+| `"load shedding" concentrator milling mineral processing` | 0 |
+| `"stockpile" "cut-off grade" Lane opportunity cost review` | 0 |
+| `ore reserves electricity reliability mine` | 2 |
