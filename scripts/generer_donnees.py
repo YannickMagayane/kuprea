@@ -423,3 +423,19 @@ def part_secours(mine, an, coupe):
     pret = minutes_depuis_retour(~coupe) > DEMARRAGE_DIESEL_MIN
     diesel = np.where(coupe & pret, installe.get("diesel", 0.0), 0.0)
     return solaire, np.minimum(diesel, 1 - solaire)
+
+
+def regime_usine(coupe, secours):
+    """Part de l'usine en marche et part des lignes perturbées par un redémarrage.
+
+    Pendant une coupure, seules les lignes secourues tournent. Au retour du courant, les autres
+    remontent en régime.
+    """
+    ecoule = minutes_depuis_retour(coupe)
+    i = np.arange(coupe.size)
+    derniere = np.maximum.accumulate(np.where(coupe.ravel(), i, -1))
+    avant = np.where(derniere >= 0, secours.ravel()[derniere], 1.0).reshape(coupe.shape)
+    remontee = avant + (1 - avant) * np.minimum(ecoule / REPRISE_MIN, 1)
+    marche = np.where(coupe, secours, remontee)
+    perturbe = np.where(coupe, 0.0, (1 - avant) * np.exp(-ecoule / TAU_REPRISE_MIN))
+    return marche, perturbe
