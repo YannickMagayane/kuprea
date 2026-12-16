@@ -34,3 +34,45 @@ uv run --with jupyterlab jupyter lab notebooks/01_minerai_fantome.ipynb
 ```
 
 Il faut générer les données avant de l'exécuter.
+
+## Hypothèses sur les coupures
+
+L'usine limite la production. Les constantes sont en tête de `scripts/generer_donnees.py` :
+capacité de 22 400 t/jour, pile d'attente de 3 jours, redémarrage en 60 minutes, 4,5 points de
+récupération perdus au redémarrage, réseaux plus ou moins fiables selon la mine. Les générateurs et
+les panneaux solaires (`SECOURS`) alimentent de 30 à 50 % de l'usine pendant une coupure.
+
+## Fichiers produits dans `donnees/`
+
+| Fichier | Rôle |
+|---|---|
+| `kuprea.duckdb` | Base optimisée pour l'analyse |
+| `brutes/*.parquet` | Tables sources compressées |
+| `apercu_kuprea.xlsx` | Tableau de bord, synthèse, simulateur de seuil et extraits de 1 000 lignes |
+| `modele_import/` | Modèle Excel/CSV à remplir par une entreprise |
+| `verite/*.parquet` | Réponses cachées, **réservées à l'évaluation**, jamais à l'entraînement |
+
+## Tables
+
+Période : du 1er janvier 2006 au 15 décembre 2026.
+
+| Table | Contenu |
+|---|---|
+| `zones` | 62 500 zones de 200 m : roche, failles, routes, couverture, géophysique |
+| `echantillons_sol` | Analyses de sol (cuivre, cobalt) |
+| `forages`, `carottes` | Trous de forage et analyses tous les 1,5 m |
+| `decisions` | Découverte ou abandon d'une zone |
+| `marche_mensuel` | Prix, coûts et teneur de coupure simulés |
+| `camions` | Un trajet par ligne |
+| `usine_minute` | Usine minute par minute, coupures de courant comprises |
+| `pannes` | Arrêts d'équipements |
+| `secours_electrique` | Générateurs et panneaux solaires installés |
+| `production_jour`, `resume_zone` | Résumés précalculés |
+
+Pour refaire seulement les fichiers Excel : `uv run scripts/classeur_excel.py`.
+
+Les données d'entreprise se placent dans `donnees/entreprise/`, exclu de Git.
+
+## Licence
+
+Apache 2.0, voir `LICENSE`. Utilisation gratuite, y compris par une entreprise.
