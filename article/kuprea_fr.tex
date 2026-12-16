@@ -14,7 +14,7 @@
 {\textbf{Statut}\\Prépublication, non évaluée par des pairs\\[2mm]\textbf{Version}\\1.0, 16 décembre 2026\\[2mm]\textbf{Logiciel}\\Kuprea 1.0.0, Apache 2.0\\[2mm]\textbf{Données}\\Données publiques et simulées ; aucune donnée d'une mine congolaise}
 {Yannick Magayane}{Recherche indépendante}
 {Résumé}
-{Les mines de cuivre de la République démocratique du Congo (RDC) perdent de la production à cause d'un réseau électrique instable. Les chiffres publiés par trois exploitations, Kamoa-Kakula, Kamoto Copper Company (KCC) et Kinsevere, correspondent à une perte de \rPerteMin\,\% à \rPerteMax\,\% de la capacité, selon la mine et l'année. Cette étude examine si les coupures changent aussi la roche qui mérite d'être traitée, et si une maintenance mieux placée peut limiter ces deux effets. Nous relions la capacité perdue et l'énergie de secours à la teneur de coupure, puis nous appliquons la méthode à des mines simulées et à un gisement de cuivre réel. Avec ces pertes et 35\,\% de coûts fixes, entre \rSixMin\,\% et \rSixMax\,\% du cuivre rentable de ce gisement passe sous la nouvelle teneur de coupure quand la teneur de départ est de 0,6\,\%. L'effet est négligeable pour un minerai riche et homogène. Nous proposons aussi une méthode adaptative qui apprend le rythme des coupures à partir d'environ trois mois d'historique local. Sur \rCalendriers{} calendriers de délestage sud-africains, sa fenêtre quotidienne de maintenance de deux heures couvre \rKuprea{} heure de coupure, contre \rRegle{} pour la meilleure règle simple et \rMaxi{} pour une prévision parfaite. Ces résultats soutiennent un outil de décision en quatre étapes, qui reste à tester avec les données d'une mine réelle.}
+{Les mines de cuivre de la République démocratique du Congo (RDC) perdent de la production à cause d'un réseau électrique instable. Les chiffres publiés par trois exploitations, Kamoa-Kakula, Kamoto Copper Company (KCC) et Kinsevere, correspondent à une perte de \rPerteMin\,\% à \rPerteMax\,\% de la capacité, selon la mine et l'année. Cette étude examine si les coupures changent aussi la roche qui mérite d'être traitée, et si une maintenance mieux placée peut limiter ces deux effets. Nous relions la capacité perdue et l'énergie de secours à la teneur de coupure, puis nous appliquons la méthode à des mines simulées et à un gisement de cuivre réel. Avec ces pertes et 35\,\% de coûts fixes, entre \rSixMin\,\% et \rSixMax\,\% du cuivre rentable de ce gisement passe sous la nouvelle teneur de coupure quand la teneur de départ est de 0,6\,\%. Ce résultat est très sensible au prix du cuivre et au coût par tonne. L'effet est négligeable pour un minerai riche et homogène. Nous testons aussi une méthode qui reconnaît le rythme des coupures à partir d'environ trois mois d'historique local. Sur \rCalendriers{} calendriers de délestage sud-africains, sa fenêtre quotidienne de maintenance de deux heures couvre \rKuprea{} heure de coupure, contre \rRegle{} pour une règle mensuelle, \rLocal{} pour un \emph{gradient boosting} avec historique local et \rMaxi{} pour une prévision parfaite. Choisir le meilleur cycle de chaque zone une seule fois, avant le test, fonctionne aussi bien. Nous décrivons une méthode de décision en quatre étapes, qui reste une preuve de concept tant qu'elle n'est pas testée avec les données d'une mine réelle.}
 {\textbf{Mots-clés :} mines de cuivre ; coupures de courant ; teneur de coupure ; planification de la maintenance ; apprentissage en ligne ; République démocratique du Congo}
 
 \section{Introduction}
@@ -46,13 +46,13 @@ Rapports d'entreprises \cite{ivanhoe2024q3,katanga2013,katanga2015,mmg2025,mmg20
 \end{tabularx}\end{table*}
 
 \subsection{Travaux existants et lacune}
-Les pénuries d'électricité réduisent en moyenne de 5 à 10\,\% les revenus des industries indiennes \cite{allcott2016}, et une alimentation peu fiable est associée à des ventes plus faibles dans 14 pays africains \cite{cole2018}. En Afrique de l'Est, les générateurs compensent les pertes pendant les coupures, mais ils ne sont rentables que si celles-ci sont assez graves \cite{kupzig2023}. Ces études ne traitent pas du choix du minerai.
+Les pénuries d'électricité réduisent en moyenne de 5 à 10\,\% les revenus des industries indiennes \cite{allcott2016}, et une alimentation peu fiable est associée à des ventes plus faibles dans 14 pays africains \cite{cole2018}. En Afrique de l'Est, les générateurs compensent les pertes pendant les coupures, mais ils ne sont rentables que si celles-ci sont assez graves \cite{kupzig2023}. En Afrique du Sud, une banque a estimé que le délestage avait réduit la production minière d'environ 3\,\% en 2019 et de plus de 6\,\% en 2022 \cite{nedbank}. Ces études ne traitent pas du choix du minerai.
 
 La teneur de coupure est la teneur en cuivre sous laquelle une roche ne mérite pas d'être traitée. Lane a montré qu'elle dépend de la capacité qui limite la production \cite{lane1964} ; des travaux ultérieurs ont précisé et passé en revue cette théorie \cite{goycoolea2021,asad2016}. D'autres études ont examiné la capacité variable de l'usine \cite{abdollahisharif2012}, le prix du carbone \cite{rijsdijk2022}, l'énergie de broyage \cite{hekmat2025} et le lien entre capacité et réserves \cite{guzman2026}.
 
-Du côté de l'exploitation, une mine zimbabwéenne a aligné ses équipes sur le calendrier de son fournisseur d'électricité \cite{ngoroyemoto2022}, et des coupures non planifiées ont été prévues en Afrique du Sud par apprentissage automatique \cite{sivhugwana2025}.
+Du côté de l'exploitation, une mine zimbabwéenne a aligné ses équipes sur le calendrier de son fournisseur d'électricité \cite{ngoroyemoto2022}, et des coupures non planifiées ont été prévues en Afrique du Sud par apprentissage automatique \cite{sivhugwana2025}. L'effet des réductions de puissance sur le refroidissement des mines profondes a aussi été simulé \cite{sithole2023}.
 
-Nous avons lancé 23 requêtes sur OpenAlex, complétées par des recherches sur le web. À notre connaissance, aucun travail publié ne relie directement les coupures de courant, l'énergie de secours et la teneur de coupure d'une mine, ni n'évalue une prévision de coupures par le temps de maintenance qu'elle fait gagner. Ce n'est pas une preuve d'originalité : nous avons surtout lu des résumés, et les brevets et rapports internes n'ont pas été examinés.
+Nous avons lancé 38 requêtes sur OpenAlex, complétées par des recherches sur le web. Nous n'avons trouvé aucun travail publié qui relie directement les coupures de courant, l'énergie de secours et la teneur de coupure d'une mine, ni qui évalue une prévision de coupures par le temps de maintenance qu'elle fait gagner. Cette lacune n'est pas une preuve d'originalité : ce n'est pas une revue systématique, nous avons surtout lu des résumés, et les brevets et rapports internes n'ont pas été examinés.
 
 \subsection{Questions de recherche et hypothèses}
 La question principale est la suivante : \emph{comment les coupures de courant changent-elles la valeur du minerai, et quelles décisions peuvent réduire leur coût ?} Les deux parties de l'étude sont liées : la capacité perdue augmente la teneur de coupure, et une maintenance mieux placée récupère une partie de cette capacité. Nous testons trois hypothèses, qui n'ont pas été préenregistrées :
@@ -72,7 +72,7 @@ Les données de délestage vont du 8 juillet 2022 au 25 mars 2024. Les zones au 
 
 \section{Méthodes}
 \begin{figure*}[t]\centering\includegraphics[width=.94\textwidth]{figures/simulation_fr}
-\caption{Mines simulées. \textbf{a}, Capacité perdue par cause. \textbf{b}, Débit de l'usine après le retour du courant ; les bandes montrent les intervalles de confiance à 95\,\%.}\label{fig:sim}\end{figure*}
+\caption{Mines simulées. \textbf{a}, Capacité perdue par cause. \textbf{b}, Débit de l'usine après le retour du courant ; les bandes de confiance à 95\,\% sont tracées, mais la plupart sont plus fines que les lignes.}\label{fig:sim}\end{figure*}
 
 \subsection{Teneur de coupure avec des coupures de courant}
 Les coûts fixes, comme les salaires, sont payés même quand l'usine est arrêtée. Quand l'usine limite la production, ces coûts reposent sur moins de tonnes. En suivant le raisonnement de Lane pour une mine limitée par son usine \cite{lane1964}, nous écrivons la teneur de coupure d'équilibre :
@@ -83,7 +83,13 @@ où $c$ est le coût par tonne de minerai avec un courant stable, $\varphi$ la p
 \begin{equation}
 \frac{g}{g_0}-1=\varphi\left(\frac{1}{A}-1\right),\label{eq:rise}
 \end{equation}
-où $g_0$ est la teneur de coupure avec un courant stable ($A=1$, $e=0$). Si l'usine ne limite pas la production, le terme de coûts fixes ne s'applique pas et $\varphi$ doit valoir 0.
+où $g_0$ est la teneur de coupure avec un courant stable ($A=1$, $e=0$). Si l'usine ne limite pas la production, ou si les coûts fixes sont payés quelle que soit la durée de la mine, le terme de coûts fixes ne s'applique pas et $\varphi$ doit valoir 0.
+
+L'équation~\ref{eq:cutoff} donne une teneur d'équilibre. La politique optimale de Lane ajoute un coût d'opportunité, car traiter une tonne pauvre retarde une tonne riche. Avec un taux d'actualisation annuel $\delta$ et une valeur restante $V$, la teneur de coupure optimale d'une mine limitée par son usine est
+\begin{equation}
+g^*=\frac{c_v+\left(F+\delta V\right)/(A\,M)}{P\,r},\label{eq:lane}
+\end{equation}
+où $c_v=(1-\varphi)c$ est le coût variable par tonne, $F$ le coût fixe annuel et $M$ la capacité annuelle de l'usine avec un courant stable. Quand $\delta=0$, l'équation~\ref{eq:lane} redonne l'équation~\ref{eq:cutoff} sans coût de secours. Nous la résolvons de la fin de la mine vers son début, pour une usine de 10 millions de tonnes par an, en supposant que toutes les parties du gisement ont la même distribution de teneurs.
 
 \subsection{Minerai fantôme}
 Nous appelons \emph{minerai fantôme} la roche dont la teneur se trouve entre $g_0$ et $g$ : rentable avec un courant stable, mais pas avec les coupures. Son cuivre est exprimé en part de tout le cuivre situé au-dessus de $g_0$.
@@ -114,16 +120,24 @@ Chaque jour à 18~heures, la mine choisit une fenêtre de maintenance de deux he
 Les distributeurs répètent leurs calendriers de différentes façons. Notre méthode suit donc 31 règles en même temps : l'une répète le même jour des mois précédents, les autres répètent des cycles de 2 à 31 jours. Pour chaque zone, elle applique la règle qui a le meilleur score total sur les 60 derniers jours connus. Elle appartient à la famille des méthodes d'apprentissage en ligne qui suivent le meilleur expert \cite{herbster1998}. Elle ne demande ni données d'autres distributeurs ni calendrier officiel, mais elle a besoin de l'historique des coupures de la zone.
 
 \subsection{Évaluation}
-La période de test va du 1\ier{} octobre 2023 au 25 mars 2024 (\rJoursExamen{} jours). Les méthodes sont comparées à une fenêtre au hasard, à la veille, au même jour de la semaine, au même jour du mois et à une prévision parfaite. Nous entraînons aussi un modèle de \emph{gradient boosting} \cite{friedman2001,pedregosa2011} ; il est toujours jugé sur un distributeur exclu de son apprentissage.
+La période de test va du 1\ier{} octobre 2023 au 25 mars 2024 (\rJoursExamen{} jours). La méthode adaptative est comparée à une fenêtre au hasard, à une prévision parfaite et à six autres méthodes :
+\begin{itemize}
+\item la veille ;
+\item le même jour de la semaine, c'est-à-dire la fréquence des coupures par heure et par jour de la semaine, sur huit semaines ;
+\item le même jour du mois, sur 12 mois ;
+\item la fréquence des coupures par heure dans la zone, sur les 60 derniers jours ;
+\item un modèle de \emph{gradient boosting} \cite{friedman2001,pedregosa2011}, entraîné soit sans le distributeur jugé, soit avec son historique d'avant le test ;
+\item la meilleure des 31 règles pour chaque zone, choisie une seule fois avant le test. Ce \enquote{cycle figé} isole l'apport de l'adaptation continue.
+\end{itemize}
 
-Les intervalles de confiance à 95\,\% rééchantillonnent des semaines entières, car les jours voisins se ressemblent \cite{kunsch1989}. Des tests automatiques vérifient qu'aucune information future n'est utilisée.
+Les intervalles de confiance à 95\,\% rééchantillonnent des semaines entières et des distributeurs entiers, car les jours voisins \cite{kunsch1989} et les zones d'un même distributeur se ressemblent. Des tests automatiques vérifient qu'aucune information future n'est utilisée.
 
 \section{Résultats}
 \begin{figure*}[t]\centering\includegraphics[width=.96\textwidth]{figures/prevision_fr}
 \caption{Heures de coupure couvertes par une maintenance quotidienne de deux heures en Afrique du Sud. \textbf{a}, Tous les calendriers, avec intervalles de confiance à 95\,\%. \textbf{b}, Par distributeur d'électricité, avec le nombre de calendriers entre parenthèses.}\label{fig:pred}\end{figure*}
 
 \subsection{Capacité perdue dans les mines simulées}
-Les trois mines perdent \rPerteA\,\%, \rPerteB\,\% et \rPerteC\,\% de leur capacité (figure~\ref{fig:sim}a). Le redémarrage et la baisse de récupération ajoutent \rRedemMin{} à \rRedemMax{} points à la perte subie pendant les coupures. La méthode retrouve donc le temps de redémarrage placé dans le simulateur (figure~\ref{fig:sim}b). Cela valide la mesure, sans rien prouver sur des mines réelles. Le seul chiffre trouvé pour une usine congolaise, à Tenke Fungurume, est plus long que les 60 minutes du simulateur : entre 1~h~30 et 2~heures \cite{tfm2021}.
+Les trois mines perdent \rPerteA\,\%, \rPerteB\,\% et \rPerteC\,\% de leur capacité (figure~\ref{fig:sim}a). Le redémarrage et la baisse de récupération ajoutent \rRedemMin{} à \rRedemMax{} points à la perte subie pendant les coupures. La méthode retrouve donc le temps de redémarrage placé dans le simulateur (figure~\ref{fig:sim}b). Cela vérifie l'estimateur, mais ne teste pas H1 sur des mines réelles. Le seul chiffre trouvé pour une usine congolaise, à Tenke Fungurume, est plus long que les 60 minutes du simulateur : entre 1~h~30 et 2~heures \cite{tfm2021}.
 
 
 \subsection{Valeur et coût du secours électrique}
@@ -141,13 +155,24 @@ Le gisement réel KD confirme le rôle de la teneur de coupure (figure~\ref{fig:
 \begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/dashboard_fr}
 \caption{Capture d'écran du tableau de bord interactif. L'utilisateur modifie la perte de capacité, les coûts et les prix, et voit la nouvelle teneur de coupure sur le gisement réel KD.}\label{fig:dash}\end{figure}
 
+L'équation~\ref{eq:cutoff} donne l'estimation la plus basse si le minerai pauvre n'est pas stocké. Avec le coût d'opportunité de Lane et un taux d'actualisation de 8\,\%, le minerai fantôme, pour une teneur d'équilibre de 0,6\,\%, passe de \rSixMin--\rSixMax\,\% à \rLaneMin--\rLaneMax\,\%. Le stockage agit en sens inverse. Si le minerai pauvre est stocké puis traité en fin de mine, le coût d'opportunité disparaît et seul l'effet de l'équation~\ref{eq:cutoff} demeure ; si le réseau a été réparé entre-temps, rien n'est perdu, sauf le coût de reprise du stock.
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/sensibilite_fr}
+\caption{Sensibilité du cuivre fantôme du gisement KD quand une seule hypothèse change. La ligne verticale est le cas central (\rSensCentral\,\%) : 18,3\,\% de capacité perdue, 35\,\% de coûts fixes, sans diesel. Le diesel coûte 0,80~dollar par kWh.}\label{fig:sens}\end{figure}
+
+Le résultat est fragile (figure~\ref{fig:sens}). Changer une seule hypothèse le fait passer de \rSensMin\,\% à \rSensMax\,\% du cuivre rentable. Le prix du cuivre et le coût par tonne comptent plus que la perte de capacité elle-même, car ils fixent la position de la teneur de coupure dans la distribution des teneurs. Une mine doit donc utiliser ses propres coûts.
+
 \subsection{Prévision des coupures}
-La méthode adaptative couvre \rKuprea{} heure de coupure par jour (intervalle à 95\,\% : \rKupreaBas{} à \rKupreaHaut), soit \rPartMax\,\% du meilleur résultat possible (figure~\ref{fig:pred}a). La meilleure règle simple couvre \rRegle{} heure. Le gain est de \rGain{} heure par jour (\rGainBas{} à \rGainHaut).
+La méthode adaptative couvre \rKuprea{} heure de coupure par jour (intervalle à 95\,\% : \rKupreaBas{} à \rKupreaHaut), soit \rPartMax\,\% du meilleur résultat possible (figure~\ref{fig:pred}a). La règle mensuelle couvre \rRegle{} heure ; le gain est de \rGain{} heure par jour (\rGainBas{} à \rGainHaut). La fréquence par heure sur 60 jours ne couvre que \rHoraire{} heure, car les heures de coupure tournent d'un jour à l'autre.
 
 
-Le \emph{gradient boosting} n'atteint que \rBoosting{} heure chez des distributeurs inconnus, moins que la simple règle mensuelle : il apprend le rythme des distributeurs d'entraînement. La méthode adaptative égale ou approche la meilleure règle simple chez chaque distributeur, et la dépasse nettement à Nelson Mandela Bay, dont le cycle n'est ni hebdomadaire ni mensuel (figure~\ref{fig:pred}b).
+Le \emph{gradient boosting} atteint \rBoosting{} heure chez des distributeurs inconnus et \rLocal{} heure avec l'historique local. La méthode adaptative dépasse ce second modèle de \rGainLocal{} heure (\rGainLocalBas{} à \rGainLocalHaut). Elle égale ou approche la meilleure règle de calendrier chez chaque distributeur, et la dépasse nettement à Nelson Mandela Bay, dont le cycle n'est ni hebdomadaire ni mensuel (figure~\ref{fig:pred}b).
 
-Le résultat tient aussi de janvier à septembre 2023 (\rAutreKuprea{} heure, contre \rAutreRegle{} pour la règle mensuelle et \rAutreMaxi{} au mieux) et pour une fenêtre de quatre heures (\rQuatreKuprea, \rQuatreRegle{} et \rQuatreMaxi{} heure). Des mémoires de 30, 60 et 90 jours donnent le même score à deux décimales. Si l'enregistrement des coupures ne commence que trois mois avant le test, la méthode couvre encore \rTroisMois{} heure.
+Cependant, le cycle figé couvre \rFixe{} heure. L'écart avec la méthode adaptative n'est que de \rGainFixe{} heure, et son intervalle contient zéro. Le gain vient donc de la découverte du bon cycle pour chaque zone, et non de l'adaptation continue. Celle-ci n'a aidé légèrement que dans le contrôle de 2023 ci-dessous, où le cycle figé était choisi sur un historique plus court.
+
+Le résultat tient aussi de janvier à septembre 2023 (\rAutreKuprea{} heure, contre \rAutreRegle{} pour la règle mensuelle, \rAutreFixe{} pour le cycle figé et \rAutreMaxi{} au mieux) et pour une fenêtre de quatre heures (\rQuatreKuprea, \rQuatreRegle{} et \rQuatreMaxi{} heure). Des mémoires de 30, 60 et 90 jours donnent le même score à deux décimales. Si l'enregistrement des coupures ne commence que trois mois avant le test, la méthode couvre encore \rTroisMois{} heure.
+
+Après la période de test, le délestage s'est presque arrêté. Les données ne contiennent que \rApresJours{} autres jours avec des coupures, jusqu'en mai 2025. La méthode était déjà figée quand nous les avons examinés. Elle a couvert \rApresKuprea{} heure, contre \rApresRegle{} pour la règle mensuelle et \rApresMaxi{} au mieux. Cet échantillon est trop petit pour conclure, mais il suggère que la méthode ne convient pas à des coupures rares et isolées.
 
 \subsection{Verdict sur les hypothèses}
 Le tableau~\ref{tab:verdict} résume les preuves.
@@ -156,8 +181,8 @@ Le tableau~\ref{tab:verdict} résume les preuves.
 \small\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}p{21mm}L@{}}\toprule
  & Verdict & Preuve\\\midrule
 H1 & Plausible, non mesurée & Retrouvée dans la simulation, où elle avait été placée ; cohérente avec un témoignage de Tenke Fungurume\\
-H2 & Soutenue en partie & Fausse pour un minerai riche et homogène ; vraie dans KD dès une teneur de coupure de 0,6\,\%\\
-H3 & Soutenue en Afrique du Sud & Meilleure en moyenne que les règles simples, avec le seul historique local ; non testée en RDC\\\bottomrule
+H2 & Dépend de la teneur de coupure & Fausse pour un minerai riche et homogène ; vraie dans KD dès une teneur de coupure de 0,6\,\%. Le seuil de 1\,\% est une convention\\
+H3 & Soutenue en Afrique du Sud & Meilleure que les règles de calendrier, mais pas meilleure qu'un cycle figé bien choisi ; non testée en RDC\\\bottomrule
 \end{tabularx}\end{table}
 
 \section{Solution proposée}
@@ -169,7 +194,7 @@ Kuprea ne répare pas le réseau. Il aide une mine à mieux décider tant que le
 \item \textbf{Planifier.} Placer la maintenance dans la fenêtre qui a le plus de chances d'être sans courant.
 \end{enumerate}
 
-Les deux premières étapes sont automatisées dans un programme qui lit le fichier d'une mine. La troisième s'appuie sur la formule et sur le tableau de bord (figure~\ref{fig:dash}). La quatrième existe sous forme de module de recherche et n'est pas encore reliée au programme.
+Les deux premières étapes sont automatisées dans un programme qui lit le fichier d'une mine. La troisième s'appuie sur la formule et sur le tableau de bord (figure~\ref{fig:dash}). La quatrième existe sous forme de module de recherche et n'est pas encore reliée au programme. La méthode est donc une preuve de concept, et non un produit validé.
 
 
 Pour une usine de 10~millions de tonnes par an sans secours, avec une maintenance de deux heures chaque jour, la méthode adaptative ferait gagner environ \rHeuresGagnees{} heures de marche par an de plus que la règle mensuelle. À la teneur moyenne de KD, cela représente environ \rCuivreGagne{} tonnes de cuivre contenu. C'est un ordre de grandeur, et non une prévision.
@@ -177,24 +202,24 @@ Pour une usine de 10~millions de tonnes par an sans secours, avec une maintenanc
 Ces heures agissent aussi sur la teneur de coupure. Elles représentent \rPointsGagnes{} point de capacité. Avec 35\,\% de coûts fixes, la hausse de la teneur de coupure passerait de \rHausseMin\,\% à \rHausseApresMin\,\% pour la plus petite perte publiée, et de \rHausseMax\,\% à \rHausseApresMax\,\% pour la plus grande (équation~\ref{eq:rise}). Ce calcul combine des données de lieux différents et illustre seulement le mécanisme.
 
 \section{Discussion}
-Les coupures ont deux effets qu'il ne faut pas confondre. La production perdue est importante et visible, mais le cuivre reste dans le sol. Le minerai fantôme est plus petit, mais la roche peut partir définitivement au stérile. Son ampleur dépend de la quantité de roche proche de la teneur de coupure, et pas seulement des coupures. Une mine riche devrait donc d'abord réduire ses arrêts, alors qu'une mine qui travaille près de sa teneur de coupure devrait aussi vérifier le tri de son minerai.
+Les coupures ont deux effets qu'il ne faut pas confondre. La production perdue est importante et visible, mais le cuivre reste dans le sol. Le minerai fantôme est plus petit, mais la roche peut être perdue si elle part au stérile au lieu d'être stockée. Son ampleur dépend de la quantité de roche proche de la teneur de coupure, et pas seulement des coupures. Une mine riche devrait donc d'abord réduire ses arrêts, alors qu'une mine qui travaille près de sa teneur de coupure devrait aussi vérifier le tri de son minerai.
 
-Les résultats de prévision suggèrent une leçon pratique : reconnaître le rythme local a été plus utile qu'un modèle plus complexe. Ils posent aussi une condition. La méthode n'aide que si les coupures suivent un rythme, et une mine qui reçoit un calendrier fiable devrait simplement l'utiliser.
+Les résultats de prévision suggèrent une leçon pratique : reconnaître le cycle local a été plus utile qu'un modèle plus complexe, et un cycle figé a suffi. Ils posent aussi une condition. La méthode n'aide que si les coupures suivent un rythme, et une mine qui reçoit un calendrier fiable devrait simplement l'utiliser. En Afrique du Sud, où les calendriers sont publiés, son intérêt pratique est donc faible ; ces données servent à tester la méthode.
 
 \subsection{Limites}
 \begin{itemize}
 \item \textbf{Aucune donnée de mine.} Aucune mine congolaise n'a fourni de données d'exploitation. Les chiffres de la RDC viennent de rapports d'entreprises et ne peuvent pas être vérifiés de façon indépendante.
-\item \textbf{Lieux différents.} Le gisement se trouve en Arizona et les coupures sont sud-africaines. Rien ne montre encore que les coupures en RDC suivent un rythme régulier.
+\item \textbf{Lieux différents.} Le gisement se trouve en Arizona et les coupures sont sud-africaines. KD est un gisement pauvre, contrairement à Kamoa-Kakula, où l'effet devrait être plus faible. Les mines sud-africaines qui ont un accord de réduction de puissance sortent des calendriers de délestage ordinaires \cite{sithole2023}. Rien ne montre encore que les coupures en RDC suivent un rythme régulier.
 \item \textbf{Pertes publiées.} Les chiffres de la RDC mesurent du cuivre perdu, des heures perdues ou un objectif manqué, que nous traitons comme une perte de capacité. Ils ne permettent pas de classer les mines. Le chiffre de Tenke Fungurume est une déclaration à la presse, et non une mesure.
-\item \textbf{Coupures programmées.} Les données décrivent le calendrier, et non ce qui s'est réellement passé. Les pannes soudaines seront plus difficiles à prévoir.
-\item \textbf{Conception après examen.} La méthode adaptative a été conçue après avoir vu les erreurs du modèle de \emph{boosting} sur la période de test. Le contrôle sur 2023 réduit ce risque sans le supprimer.
-\item \textbf{Économie simplifiée.} Le modèle ignore le cobalt, la valeur de l'argent dans le temps, le stockage du minerai pauvre et l'achat des équipements. La part de 35\,\% de coûts fixes est une hypothèse.
-\item \textbf{Goulot d'étranglement.} L'équation~\ref{eq:cutoff} ne vaut que si l'usine limite la production, ce qu'il faut vérifier dans chaque mine.
+\item \textbf{Coupures programmées.} Les données décrivent le calendrier, et non ce qui s'est réellement passé. Les pannes soudaines seront plus difficiles à prévoir. Les \rCalendriers{} calendriers viennent de \rDistributeurs{} distributeurs seulement, ce qui explique la largeur des intervalles.
+\item \textbf{Conception après examen.} La méthode adaptative a été conçue après avoir vu les erreurs du modèle de \emph{boosting} sur la période de test. Le contrôle sur 2023 réduit ce risque sans le supprimer, et les données suivantes sont trop peu nombreuses pour un vrai test à l'aveugle.
+\item \textbf{Économie simplifiée.} Le modèle ignore le cobalt, le coût de reprise d'un stock et l'achat des équipements. L'équation~\ref{eq:lane} suppose un gisement uniforme. La part de 35\,\% de coûts fixes est une hypothèse.
+\item \textbf{Goulot d'étranglement.} L'équation~\ref{eq:cutoff} ne vaut que si l'usine limite la production. Nous n'avons pas pu le vérifier pour Kamoa-Kakula, KCC et Kinsevere.
 \item \textbf{Prix du diesel.} La valeur de 0,80~dollar par kWh vient d'une seule source secondaire.
 \end{itemize}
 
 \section{Conclusion}
-Les coupures de courant coûtent aux mines de cuivre plus que des heures perdues : elles peuvent aussi changer la roche qui mérite d'être traitée. Dans le gisement réel étudié, les pertes publiées par trois exploitations congolaises transformeraient \rSixMin\,\% à \rSixMax\,\% du cuivre rentable en minerai fantôme pour une teneur de coupure de 0,6\,\%, et beaucoup moins pour 0,4\,\%. Une méthode adaptative qui apprend le rythme des coupures a atteint \rPartMax\,\% du meilleur placement possible de la maintenance sur des calendriers sud-africains. La prochaine étape est de tester la méthode en quatre étapes avec plusieurs mois de données d'une mine de RDC.
+Les coupures de courant coûtent aux mines de cuivre plus que des heures perdues : elles peuvent aussi changer la roche qui mérite d'être traitée. Dans le gisement réel étudié, les pertes publiées par trois exploitations congolaises transformeraient \rSixMin\,\% à \rSixMax\,\% du cuivre rentable en minerai fantôme pour une teneur de coupure de 0,6\,\%, et beaucoup moins pour 0,4\,\%. Cette fourchette dépend fortement des prix et des coûts. Reconnaître le cycle local des coupures a permis d'atteindre \rPartMax\,\% du meilleur placement possible de la maintenance sur des calendriers sud-africains. Ces résultats montrent que la méthode est faisable, et non qu'elle fonctionne dans une mine congolaise. La prochaine étape est de la tester avec plusieurs mois de données d'une mine de RDC.
 
 \section*{Disponibilité des données et du code}
 Le code, les notebooks et les résultats agrégés se trouvent dans le dépôt Kuprea (\url{https://github.com/YannickMagayane/kurpea}), privé au moment de la rédaction. Le fichier KD et les données de délestage ne sont pas redistribués ; un script les télécharge depuis leurs sources d'origine. Les données de délestage sont réservées à un usage non commercial.
