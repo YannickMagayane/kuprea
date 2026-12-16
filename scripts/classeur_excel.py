@@ -40,6 +40,16 @@ TABLES = {
     "resume_zone": "Résumé par zone",
 }
 
+# Paramètres économiques à fournir par la mine : clé, valeur d'exemple, unité, explication
+PARAMETRES = [
+    ("prix_cuivre_usd_t", 9300, "$/t", "Prix de vente du cuivre"),
+    ("cout_minerai_usd_t", 58, "$/t", "Coût total par tonne de minerai, sans coupure"),
+    ("part_couts_fixes", 0.35, "0 à 1", "Part du coût payée même à l'arrêt"),
+    ("prix_reseau_usd_kwh", 0.10, "$/kWh", "Prix de l'électricité du réseau"),
+    ("prix_diesel_usd_kwh", 0.80, "$/kWh", "Coût de l'électricité des générateurs"),
+    ("prix_solaire_usd_kwh", 0.08, "$/kWh", "Coût de l'électricité solaire"),
+]
+
 
 def fond(couleur):
     return PatternFill("solid", fgColor=couleur)
@@ -421,13 +431,15 @@ def ecrire_modele(sortie):
         (
             "1. Ouvrez la feuille « donnees » et effacez les trois lignes d'exemple.",
             "2. Collez vos valeurs sans changer les titres de la première ligne.",
-            "3. Enregistrez dans donnees/entreprise/ : ce dossier n'est jamais publié.",
+            "3. Dans la feuille « parametres », remplacez les valeurs jaunes par les vôtres.",
+            "4. Enregistrez dans donnees/entreprise/ : ce dossier n'est jamais publié.",
+            "5. Lancez : uv run scripts/analyser_mine.py donnees/entreprise/votre_fichier.xlsx",
         ),
         4,
     ):
         ecrire(ws, f"A{i}", texte)
-    entetes(ws, 8, ["Colonne", "Obligatoire", "Explication"])
-    for i, ligne in enumerate(aide, 9):
+    entetes(ws, 10, ["Colonne", "Obligatoire", "Explication"])
+    for i, ligne in enumerate(aide, 11):
         for col, v in zip("ABC", ligne, strict=True):
             ecrire(ws, f"{col}{i}", v, gras=col == "A").border = TRAIT
     for col, largeur in zip("ABC", (28, 14, 62), strict=True):
@@ -449,6 +461,19 @@ def ecrire_modele(sortie):
         dv.error = message
         dv.add(plage)
         d.add_data_validation(dv)
+    x = wb.create_sheet("parametres")
+    x.sheet_properties.tabColor = CUIVRE
+    colonnes = ["parametre", "valeur", "unite", "explication"]
+    tableau(x, pd.DataFrame(PARAMETRES, columns=colonnes), ligne=1, noms=colonnes)
+    for i in range(2, len(PARAMETRES) + 2):
+        c = x.cell(i, 2)
+        c.font, c.fill, c.number_format = (
+            Font(name=POLICE, size=10, color="0000FF"),
+            fond("FFF6C2"),
+            "General",
+        )
+    for col, largeur in zip("ABCD", (28, 14, 12, 50), strict=True):
+        x.column_dimensions[col].width = largeur
     wb.save(dossier / "modele_kuprea.xlsx")
     exemple.to_csv(dossier / "modele_kuprea.csv", index=False)
 
