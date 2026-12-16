@@ -23,6 +23,9 @@ donnees/entreprise/
 # Données générées : volumineuses, reproductibles avec scripts/generer_donnees.py
 donnees/brutes/
 donnees/verite/
+
+# Données réelles : téléchargées depuis leur source, jamais republiées
+donnees/reelles/
 donnees/*.duckdb
 donnees/*.duckdb.wal
 
