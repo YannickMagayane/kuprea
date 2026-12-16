@@ -343,3 +343,50 @@ def creer_forages(rng, t, gis, sols, marche, n_an):
                 )
             )
     return tuple(pd.concat(v, ignore_index=True) for v in (colliers, carottes, decisions))
+
+
+def creer_verite(t, gis, forages, decisions, marche):
+    """Réponse cachée : quelles zones abandonnées contenaient du minerai, et pourquoi."""
+    n = len(t)
+    mieux = [np.zeros(n), np.zeros(n), np.full(n, np.nan), np.zeros(n)]
+    for dx in (-80, -40, 0, 40, 80):
+        for dy in (-80, -40, 0, 40, 80):
+            pt = minerai_au_point(t.x_m.to_numpy() + dx, t.y_m.to_numpy() + dy, gis)
+            m = pt[0] > mieux[0]
+            for a, b in zip(mieux, pt, strict=True):
+                a[m] = b[m]
+    cu, co, toit, ep = mieux
+    coupure_fin = marche.teneur_coupure_cu_pct.tail(12).mean()
+    v = pd.DataFrame(
+        {
+            "zone_id": t.zone_id,
+            "cu_vrai_pct": cu.round(4),
+            "co_vrai_pct": co.round(4),
+            "toit_m": toit.round(1),
+            "epaisseur_m": ep.round(1),
+            "rentable_aujourdhui": (cu >= coupure_fin) & (ep >= EPAISSEUR_MIN),
+        }
+    )
+    abandons = decisions[decisions.decision == "abandon"].set_index("zone_id").annee
+    v["annee_abandon"] = v.zone_id.map(abandons)
+    v["faux_sterile"] = v.annee_abandon.notna() & v.rentable_aujourdhui
+
+    _, _, toit_f, ep_f = minerai_au_point(
+        forages.x_m.to_numpy(dtype=float), forages.y_m.to_numpy(dtype=float), gis
+    )
+    utile = np.minimum(ep_f, EPAISSEUR_MIN)
+    f = pd.DataFrame(
+        {
+            "zone_id": forages.zone_id,
+            "recoupe": forages.meilleur_composite_cu_pct >= coupure_fin,
+            "court": forages.profondeur_m.to_numpy() < np.nan_to_num(toit_f + utile),
+            "sur_gisement": ~np.isnan(toit_f),
+        }
+    )
+    f = f.groupby("zone_id").any().reindex(v.zone_id, fill_value=False)
+    v["cause"] = np.select(
+        [~v.faux_sterile, f.recoupe.to_numpy(), f.court.to_numpy(), f.sur_gisement.to_numpy()],
+        ["aucune", "prix_trop_bas", "forage_trop_court", "teneur_locale_faible"],
+        default="forage_a_cote",
+    )
+    return v
