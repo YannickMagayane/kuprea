@@ -652,7 +652,168 @@
     "seuil 0,6 %": 8.269293153,
     "seuil 0,7 %": 17.71873137
    }
-  ]
+  ],
+  "lane": [
+   {
+    "équilibre (%)": 0.4,
+    "actualisation": "0%",
+    "seuil au début, stable": 0.4,
+    "fantôme, perte min": 0.0988388295,
+    "fantôme, perte max": 0.3497996863
+   },
+   {
+    "équilibre (%)": 0.4,
+    "actualisation": "5%",
+    "seuil au début, stable": 0.571,
+    "fantôme, perte min": 0.7142038743,
+    "fantôme, perte max": 1.963548713
+   },
+   {
+    "équilibre (%)": 0.4,
+    "actualisation": "8%",
+    "seuil au début, stable": 0.642,
+    "fantôme, perte min": 1.323722501,
+    "fantôme, perte max": 3.431563336
+   },
+   {
+    "équilibre (%)": 0.4,
+    "actualisation": "10%",
+    "seuil au début, stable": 0.681,
+    "fantôme, perte min": 1.735947146,
+    "fantôme, perte max": 4.342690833
+   },
+   {
+    "équilibre (%)": 0.5,
+    "actualisation": "0%",
+    "seuil au début, stable": 0.5,
+    "fantôme, perte min": 0.6365900229,
+    "fantôme, perte max": 1.600918336
+   },
+   {
+    "équilibre (%)": 0.5,
+    "actualisation": "5%",
+    "seuil au début, stable": 0.635,
+    "fantôme, perte min": 1.600909422,
+    "fantôme, perte max": 4.246471744
+   },
+   {
+    "équilibre (%)": 0.5,
+    "actualisation": "8%",
+    "seuil au début, stable": 0.692,
+    "fantôme, perte min": 2.242258231,
+    "fantôme, perte max": 5.653077721
+   },
+   {
+    "équilibre (%)": 0.5,
+    "actualisation": "10%",
+    "seuil au début, stable": 0.724,
+    "fantôme, perte min": 2.632259813,
+    "fantôme, perte max": 6.5622226
+   },
+   {
+    "équilibre (%)": 0.6,
+    "actualisation": "0%",
+    "seuil au début, stable": 0.6,
+    "fantôme, perte min": 2.114569866,
+    "fantôme, perte max": 5.840853633
+   },
+   {
+    "équilibre (%)": 0.6,
+    "actualisation": "5%",
+    "seuil au début, stable": 0.7,
+    "fantôme, perte min": 3.1677795,
+    "fantôme, perte max": 8.090780878
+   },
+   {
+    "équilibre (%)": 0.6,
+    "actualisation": "8%",
+    "seuil au début, stable": 0.745,
+    "fantôme, perte min": 3.799775774,
+    "fantôme, perte max": 9.383733777
+   },
+   {
+    "équilibre (%)": 0.6,
+    "actualisation": "10%",
+    "seuil au début, stable": 0.77,
+    "fantôme, perte min": 4.120339447,
+    "fantôme, perte max": 10.01272277
+   },
+   {
+    "équilibre (%)": 0.7,
+    "actualisation": "0%",
+    "seuil au début, stable": 0.7,
+    "fantôme, perte min": 4.810782852,
+    "fantôme, perte max": 12.68172299
+   },
+   {
+    "équilibre (%)": 0.7,
+    "actualisation": "5%",
+    "seuil au début, stable": 0.77,
+    "fantôme, perte min": 5.818216509,
+    "fantôme, perte max": 14.1455869
+   },
+   {
+    "équilibre (%)": 0.7,
+    "actualisation": "8%",
+    "seuil au début, stable": 0.802,
+    "fantôme, perte min": 6.097372999,
+    "fantôme, perte max": 15.15579934
+   },
+   {
+    "équilibre (%)": 0.7,
+    "actualisation": "10%",
+    "seuil au début, stable": 0.821,
+    "fantôme, perte min": 6.42759681,
+    "fantôme, perte max": 15.87881733
+   }
+  ],
+  "sensibilite": {
+   "central": 8.261492001,
+   "lignes": [
+    {
+     "cle": "recuperation",
+     "hypothèse": "Récupération : ±5 points",
+     "bas": 6.381191289,
+     "haut": 11.90611067,
+     "ecart": 5.524919377
+    },
+    {
+     "cle": "surcout",
+     "hypothèse": "Minerai traité au diesel : 0 à 10 %",
+     "bas": 8.261492001,
+     "haut": 14.10663502,
+     "ecart": 5.845143022
+    },
+    {
+     "cle": "perte",
+     "hypothèse": "Capacité perdue : 10,6 à 22,0 %",
+     "bas": 4.103587805,
+     "haut": 11.10264854,
+     "ecart": 6.999060731
+    },
+    {
+     "cle": "fixe",
+     "hypothèse": "Part de coûts fixes : 20 à 50 %",
+     "bas": 4.704987151,
+     "haut": 12.90822549,
+     "ecart": 8.203238334
+    },
+    {
+     "cle": "cout",
+     "hypothèse": "Coût par tonne : ±20 %",
+     "bas": 2.388203563,
+     "haut": 22.20161157,
+     "ecart": 19.81340801
+    },
+    {
+     "cle": "prix",
+     "hypothèse": "Prix du cuivre : ±20 %",
+     "bas": 3.28135542,
+     "haut": 25.89983237,
+     "ecart": 22.61847696
+    }
+   ]
+  }
  },
  "delestage": {
   "zones": 639,
@@ -714,46 +875,61 @@
   "moyennes": {
    "Au hasard": 0.1885058954,
    "Comme hier": 0.2434835217,
+   "Fréquence par heure (60 jours)": 0.2622580038,
    "Même jour de la semaine": 0.4287631827,
    "Boosting (autres distributeurs)": 0.6027306971,
    "Même jour du mois (12 mois)": 0.6323837105,
+   "Boosting (historique local)": 0.732768362,
+   "Meilleur cycle fixé avant le test": 0.968177025,
    "Kuprea (adaptative)": 0.9735635599,
    "Maximum possible": 1.134724576
   },
   "intervalles": {
    "Au hasard": [
-    0.1422162505,
-    0.2331793786
+    0.1287032201,
+    0.2660665039
    ],
    "Comme hier": [
-    0.1842628884,
-    0.298137706
+    0.1155687383,
+    0.4422645793
+   ],
+   "Fréquence par heure (60 jours)": [
+    0.20130354,
+    0.3352208231
    ],
    "Même jour de la semaine": [
-    0.3422780987,
-    0.5035454131
+    0.2022100349,
+    0.6585325319
    ],
    "Boosting (autres distributeurs)": [
-    0.4701359229,
-    0.7229375525
+    0.3988276047,
+    0.8244267068
    ],
    "Même jour du mois (12 mois)": [
-    0.5062519533,
-    0.7429986537
+    0.3023431722,
+    1.069218134
+   ],
+   "Boosting (historique local)": [
+    0.5555009324,
+    0.947878895
+   ],
+   "Meilleur cycle fixé avant le test": [
+    0.7332009576,
+    1.278081456
    ],
    "Kuprea (adaptative)": [
-    0.7805323098,
-    1.132427486
+    0.7415003001,
+    1.277223248
    ],
    "Maximum possible": [
-    0.9185806349,
-    1.315158389
+    0.8586509174,
+    1.473277205
    ]
   },
   "gain": 0.3411798493,
   "gain_ic": [
-   0.2751684943,
-   0.3973554524
+   0.1112662549,
+   0.5691219661
   ],
   "memoire": {
    "30": 0.9651760834,
@@ -766,6 +942,42 @@
    "12": 0.9734505655,
    "tout (15 mois)": 0.9735635599
   },
+  "ecarts": [
+   {
+    "comparaison": "Fréquence par heure (60 jours)",
+    "gain": 0.7113055561,
+    "bas": 0.5156256775,
+    "haut": 0.9912557691
+   },
+   {
+    "comparaison": "Même jour du mois (12 mois)",
+    "gain": 0.3411798493,
+    "bas": 0.1112662549,
+    "haut": 0.5691219661
+   },
+   {
+    "comparaison": "Boosting (historique local)",
+    "gain": 0.2407951979,
+    "bas": 0.1104838785,
+    "haut": 0.4122187959
+   },
+   {
+    "comparaison": "Meilleur cycle fixé avant le test",
+    "gain": 0.00538653484,
+    "bas": -0.004195169546,
+    "haut": 0.02887936475
+   }
+  ],
+  "apres_2024": {
+   "jours": 11,
+   "moyennes": {
+    "Kuprea (adaptative)": 0.4270681823,
+    "Même jour du mois (12 mois)": 0.4086969701,
+    "Meilleur cycle fixé avant le test": 0.4742424247,
+    "Au hasard": 0.1654841898,
+    "Maximum possible": 1.03039394
+   }
+  },
   "par_distributeur": [
    {
     "distributeur": "Buffalo City (East London)",
@@ -774,9 +986,12 @@
     "Comme hier": 0.1115075825,
     "Même jour de la semaine": 0.1252403608,
     "Même jour du mois (12 mois)": 1.066701358,
+    "Fréquence par heure (60 jours)": 0.2129051442,
+    "Meilleur cycle fixé avant le test": 1.066701358,
     "Kuprea (adaptative)": 1.066701358,
     "Maximum possible": 1.091713748,
-    "Boosting (autres distributeurs)": 0.2674596094
+    "Boosting (autres distributeurs)": 0.2674596094,
+    "Boosting (historique local)": 0.5647685599
    },
    {
     "distributeur": "Cape Town",
@@ -785,9 +1000,12 @@
     "Comme hier": 0.4304378531,
     "Même jour de la semaine": 0.1936793785,
     "Même jour du mois (12 mois)": 1.028401601,
+    "Fréquence par heure (60 jours)": 0.2867231638,
+    "Meilleur cycle fixé avant le test": 1.028401601,
     "Kuprea (adaptative)": 1.027165725,
     "Maximum possible": 1.197540019,
-    "Boosting (autres distributeurs)": 0.562694209
+    "Boosting (autres distributeurs)": 0.562694209,
+    "Boosting (historique local)": 0.6437441148
    },
    {
     "distributeur": "City Power (Johannesburg)",
@@ -796,9 +1014,12 @@
     "Comme hier": 0.2390007062,
     "Même jour de la semaine": 0.2369350284,
     "Même jour du mois (12 mois)": 0.4728048495,
+    "Fréquence par heure (60 jours)": 0.3186264124,
+    "Meilleur cycle fixé avant le test": 0.4728048495,
     "Kuprea (adaptative)": 0.5665136537,
     "Maximum possible": 1.367161017,
-    "Boosting (autres distributeurs)": 0.5158250941
+    "Boosting (autres distributeurs)": 0.5158250941,
+    "Boosting (historique local)": 0.5473693505
    },
    {
     "distributeur": "Eskom (clients directs)",
@@ -807,9 +1028,12 @@
     "Comme hier": 0.5578448682,
     "Même jour de la semaine": 0.1819385593,
     "Même jour du mois (12 mois)": 1.302971987,
+    "Fréquence par heure (60 jours)": 0.2709010122,
+    "Meilleur cycle fixé avant le test": 1.302971987,
     "Kuprea (adaptative)": 1.302971987,
     "Maximum possible": 1.442873117,
-    "Boosting (autres distributeurs)": 0.8628442797
+    "Boosting (autres distributeurs)": 0.8628442797,
+    "Boosting (historique local)": 0.9276571328
    },
    {
     "distributeur": "eThekwini (Durban)",
@@ -818,9 +1042,12 @@
     "Comme hier": 0.05357619272,
     "Même jour de la semaine": 0.7359129787,
     "Même jour du mois (12 mois)": 0.1287193974,
+    "Fréquence par heure (60 jours)": 0.2016144852,
+    "Meilleur cycle fixé avant le test": 0.7359129787,
     "Kuprea (adaptative)": 0.7332058224,
     "Maximum possible": 0.7753884181,
-    "Boosting (autres distributeurs)": 0.6245193817
+    "Boosting (autres distributeurs)": 0.6245193817,
+    "Boosting (historique local)": 0.6546688638
    },
    {
     "distributeur": "Ekurhuleni (Gauteng)",
@@ -829,9 +1056,12 @@
     "Comme hier": 0.5050156939,
     "Même jour de la semaine": 0.1114249845,
     "Même jour du mois (12 mois)": 1.328392976,
+    "Fréquence par heure (60 jours)": 0.1949529195,
+    "Meilleur cycle fixé avant le test": 1.328392976,
     "Kuprea (adaptative)": 1.328392976,
     "Maximum possible": 1.43925926,
-    "Boosting (autres distributeurs)": 0.7119585723
+    "Boosting (autres distributeurs)": 0.7119585723,
+    "Boosting (historique local)": 0.8579284421
    },
    {
     "distributeur": "Emfuleni (Gauteng)",
@@ -840,9 +1070,12 @@
     "Comme hier": 0.129452223,
     "Même jour de la semaine": 0.6243838533,
     "Même jour du mois (12 mois)": 0.2283591255,
+    "Fréquence par heure (60 jours)": 0.2742978794,
+    "Meilleur cycle fixé avant le test": 0.6243838533,
     "Kuprea (adaptative)": 0.618242856,
     "Maximum possible": 0.6914517318,
-    "Boosting (autres distributeurs)": 0.5208138868
+    "Boosting (autres distributeurs)": 0.5208138868,
+    "Boosting (historique local)": 0.5585441742
    },
    {
     "distributeur": "Mangaung (Bloemfontein)",
@@ -851,9 +1084,12 @@
     "Comme hier": 0.4639516636,
     "Même jour de la semaine": 1.487774639,
     "Même jour du mois (12 mois)": 0.4071092278,
+    "Fréquence par heure (60 jours)": 0.3423101067,
+    "Meilleur cycle fixé avant le test": 1.487774639,
     "Kuprea (adaptative)": 1.478358443,
     "Maximum possible": 1.578138732,
-    "Boosting (autres distributeurs)": 1.338151287
+    "Boosting (autres distributeurs)": 1.338151287,
+    "Boosting (historique local)": 1.414453861
    },
    {
     "distributeur": "Msunduzi (Pietermaritzburg)",
@@ -862,9 +1098,12 @@
     "Comme hier": 0.120527307,
     "Même jour de la semaine": 1.439516635,
     "Même jour du mois (12 mois)": 0.2797080979,
+    "Fréquence par heure (60 jours)": 0.3655367231,
+    "Meilleur cycle fixé avant le test": 1.439516635,
     "Kuprea (adaptative)": 1.427087257,
     "Maximum possible": 1.517168864,
-    "Boosting (autres distributeurs)": 1.3782172
+    "Boosting (autres distributeurs)": 1.3782172,
+    "Boosting (historique local)": 1.399387947
    },
    {
     "distributeur": "Nelson Mandela Bay (Gqeberha)",
@@ -873,9 +1112,12 @@
     "Comme hier": 0.07288631182,
     "Même jour de la semaine": 0.09165427692,
     "Même jour du mois (12 mois)": 0.2640747349,
+    "Fréquence par heure (60 jours)": 0.3628555853,
+    "Meilleur cycle fixé avant le test": 1.077862028,
     "Kuprea (adaptative)": 1.077862028,
     "Maximum possible": 1.353285757,
-    "Boosting (autres distributeurs)": 0.08757062147
+    "Boosting (autres distributeurs)": 0.08757062147,
+    "Boosting (historique local)": 0.6872435325
    }
   ],
   "controles": [
@@ -904,6 +1146,18 @@
     "test, 4 h": 0.8781360646
    },
    {
+    "methode": "Fréquence par heure (60 jours)",
+    "test, 2 h": 0.2622580038,
+    "janvier à septembre 2023, 2 h": 0.4185869966,
+    "test, 4 h": 0.4942363466
+   },
+   {
+    "methode": "Meilleur cycle fixé avant le test",
+    "test, 2 h": 0.968177025,
+    "janvier à septembre 2023, 2 h": 1.269721002,
+    "test, 4 h": 1.241229756
+   },
+   {
     "methode": "Kuprea (adaptative)",
     "test, 2 h": 0.9735635599,
     "janvier à septembre 2023, 2 h": 1.356925215,
@@ -918,6 +1172,12 @@
    {
     "methode": "Boosting (autres distributeurs)",
     "test, 2 h": 0.6027306971,
+    "janvier à septembre 2023, 2 h": null,
+    "test, 4 h": null
+   },
+   {
+    "methode": "Boosting (historique local)",
+    "test, 2 h": 0.732768362,
     "janvier à septembre 2023, 2 h": null,
     "test, 4 h": null
    }
@@ -936,6 +1196,12 @@
     "cuivre contenu (t/an)": 834.501926
    },
    {
+    "methode": "Fréquence par heure (60 jours)",
+    "heures sauvées par an": 95.72417139,
+    "minerai en plus (t/an)": 109274.1683,
+    "cuivre contenu (t/an)": 898.8485453
+   },
+   {
     "methode": "Même jour de la semaine",
     "heures sauvées par an": 156.4985617,
     "minerai en plus (t/an)": 178651.3261,
@@ -952,6 +1218,18 @@
     "heures sauvées par an": 230.8200543,
     "minerai en plus (t/an)": 263493.2127,
     "cuivre contenu (t/an)": 2167.396877
+   },
+   {
+    "methode": "Boosting (historique local)",
+    "heures sauvées par an": 267.4604521,
+    "minerai en plus (t/an)": 305320.1508,
+    "cuivre contenu (t/an)": 2511.449667
+   },
+   {
+    "methode": "Meilleur cycle fixé avant le test",
+    "heures sauvées par an": 353.3846141,
+    "minerai en plus (t/an)": 403407.0938,
+    "cuivre contenu (t/an)": 3318.27627
    },
    {
     "methode": "Kuprea (adaptative)",
