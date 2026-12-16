@@ -3,7 +3,7 @@
 Décision prise chaque jour à 18 h : seules les heures déjà écoulées sont utilisées.
 
 - Méthode adaptative (retenue) : 31 règles de répétition sont suivies en continu. Pour chaque zone,
-  on applique celle qui a le mieux réussi récemment. Aucun entraînement préalable.
+  on applique celle qui a le mieux réussi récemment. Il faut l'historique de la zone.
 - Modèle de boosting (comparaison) : appris sur certains distributeurs, jugé sur les autres.
 """
 
