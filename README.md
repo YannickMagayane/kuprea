@@ -57,7 +57,8 @@ in its own way, so they cannot be ranked.
 | Kinsevere, 2025 | target cut by about 14,000 t | 21.0% |
 
 Applied to the KD deposit, these losses turn 2.1% to 5.8% of the profitable copper into ghost ore with a
-0.6% cut-off. Sources are in the article.
+0.6% cut-off, assuming 35% fixed costs. The result is very sensitive: changing only the copper price by ±20%
+moves the central case from 8% to between 3% and 26%. Sources are in the article.
 
 **Predicting outages** (South Africa, October 2023 to March 2024). Every day at 6 p.m., the method picks
 tomorrow's best 2-hour maintenance window, so that the stop falls during an outage.
@@ -65,13 +66,18 @@ tomorrow's best 2-hour maintenance window, so that the stop falls during an outa
 | Method | Outage hours covered per day |
 |---|---|
 | Same as yesterday | 0.24 |
+| Hourly frequency over the last 60 days | 0.26 |
 | Gradient boosting, on utilities it has never seen | 0.60 |
 | Same day of the month, last 12 months | 0.63 |
+| Gradient boosting, with local history | 0.73 |
+| Best cycle of each area, fixed before the test | 0.97 |
 | **Kuprea adaptive method** | **0.97** |
 | Best possible | 1.13 |
 
 The adaptive method follows 31 repetition rules and uses the one that worked best recently in each area.
-It needs about three months of local outage history, but no data from other utilities. It cannot predict outages that follow no rhythm.
+It needs about three months of local outage history, but no data from other utilities. A fixed, well-chosen cycle does equally
+well: the benefit comes from finding the right rhythm, not from adapting. The method cannot predict outages
+that follow no rhythm, and it failed to beat the monthly rule clearly on the 11 outage days after the test.
 
 ## Dashboard and article
 

@@ -34,7 +34,8 @@ originalité et limites. Version à lire dans un navigateur : `01_minerai_fantom
 
 `notebooks/02_donnees_reelles.ipynb` : vrai gisement (KD, Arizona) et prévision de vrais délestages
 (Afrique du Sud). La méthode adaptative couvre
-0,97 h de coupure par jour, contre 0,63 h pour la meilleure règle simple et 1,13 h au maximum.
+0,97 h de coupure par jour, contre 0,63 h pour la règle du même jour du mois et 1,13 h au maximum.
+Le meilleur cycle de chaque zone, figé avant le test, fait aussi bien : le gain vient du bon rythme.
 Télécharger d'abord : `uv run scripts/telecharger_reel.py`.
 
 ```bash
