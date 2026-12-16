@@ -4,7 +4,8 @@ Décision prise chaque jour à 18 h : seules les heures déjà écoulées sont u
 
 - Méthode adaptative (retenue) : 31 règles de répétition sont suivies en continu. Pour chaque zone,
   on applique celle qui a le mieux réussi récemment. Il faut l'historique de la zone.
-- Modèle de boosting (comparaison) : appris sur certains distributeurs, jugé sur les autres.
+- Règle fixe (comparaison) : la même sélection, faite une seule fois avant la période de test.
+- Modèle de boosting (comparaison) : avec ou sans l'historique du distributeur jugé.
 """
 
 import numpy as np
@@ -129,6 +130,37 @@ def choix_adaptatif(gains, fenetre=60):
     jours = np.arange(gains.shape[2])
     fin = np.maximum(jours - 1, 0)
     return (cumul[:, :, fin] - cumul[:, :, np.maximum(fin - fenetre, 0)]).argmax(axis=0)
+
+
+def choix_fixe(gains, debut):
+    """Pour chaque zone, la règle qui a le mieux réussi avant le jour d'indice `debut`.
+
+    La veille du premier jour est exclue, car elle n'est pas terminée au moment de décider.
+    """
+    meilleure = gains[:, :, : debut - 1].sum(axis=2).argmax(axis=0)
+    return np.repeat(meilleure[:, None], gains.shape[2], axis=1)
+
+
+def score_horaire(h, jour, fenetre=60):
+    """Fréquence de coupure de chaque heure, sur les `fenetre` derniers jours complets."""
+    return h[:, max(jour - 1 - fenetre, 0) : jour - 1].mean(axis=1)
+
+
+def intervalle_groupe(x, groupes, periodes, tirages=2000, graine=0):
+    """Intervalle à 95 % d'une moyenne (zones, jours), par double bootstrap.
+
+    On tire au hasard des groupes de zones entiers ET des périodes entières : deux zones du même
+    distributeur, ou deux jours de la même semaine, ne sont pas indépendants.
+    """
+    groupes, periodes = np.asarray(groupes), np.asarray(periodes)
+    g, p = np.unique(groupes), np.unique(periodes)
+    somme = np.array([[x[groupes == a][:, periodes == b].sum() for b in p] for a in g])
+    nombre = np.array([[(groupes == a).sum() * (periodes == b).sum() for b in p] for a in g])
+    hasard, sortie = np.random.default_rng(graine), []
+    for _ in range(tirages):
+        i = np.ix_(hasard.integers(0, len(g), len(g)), hasard.integers(0, len(p), len(p)))
+        sortie.append(somme[i].sum() / nombre[i].sum())
+    return np.percentile(sortie, [2.5, 97.5])
 
 
 def gains_des_regles(h, dates, duree):

@@ -5,9 +5,12 @@ from prevision_coupures import (
     DEBUT_REGLES,
     appliquer_choix,
     choix_adaptatif,
+    choix_fixe,
     fenetres,
     gains_des_regles,
+    intervalle_groupe,
     meilleure_fenetre,
+    score_horaire,
     serie_horaire,
     variables,
 )
@@ -77,3 +80,24 @@ def test_les_regles_n_utilisent_pas_le_futur():
     debut = gains_des_regles(h, dates, 2)[:, :, : a - DEBUT_REGLES]
     h[:, a:] = 9
     np.testing.assert_array_equal(debut, gains_des_regles(h, dates, 2)[:, :, : a - DEBUT_REGLES])
+
+
+def test_choix_fixe_ignore_la_veille_et_la_suite():
+    gains = np.zeros((2, 1, 10))
+    gains[0, 0, :4] = 1  # la règle 0 gagne avant le test
+    gains[1, 0, 4:] = 9  # la règle 1 gagne ensuite, y compris la veille (indice 4)
+    assert (choix_fixe(gains, 5) == 0).all()
+
+
+def test_score_horaire_ignore_la_veille():
+    h = np.zeros((1, 10, 24))
+    h[0, 9] = 1
+    assert score_horaire(h, 10).sum() == 0
+    assert score_horaire(h, 11, 5)[0, 0] == pytest.approx(0.2)
+
+
+def test_l_intervalle_groupe_tient_compte_des_zones_liees():
+    """Des zones identiques dans un groupe n'apportent pas d'information en plus."""
+    x = np.repeat(np.array([[0.0], [1.0]]), 50, axis=0) * np.ones((1, 14))
+    bas, haut = intervalle_groupe(x, np.repeat(["a", "b"], 50), np.repeat([1, 2], 7))
+    assert bas == 0 and haut == 1
