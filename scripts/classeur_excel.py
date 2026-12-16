@@ -120,3 +120,66 @@ def tableau(ws, d, ligne=4, noms=None):
     ws.freeze_panes = ws.cell(ligne + 1, 1)
     ws.print_title_rows = f"{ligne}:{ligne}"
     return fin
+
+
+def synthese(con):
+    return con.execute("""
+        SELECT mine, year(jour) AS annee, count(*) AS jours,
+               round(sum(alimentation_t)) AS minerai_traite_t,
+               round(sum(cuivre_produit_t)) AS cuivre_produit_t,
+               round(sum(heures_sans_courant), 1) AS heures_sans_courant,
+               round(sum(energie_kwh - energie_diesel_kwh - energie_solaire_kwh) / 1e3) AS reseau_mwh,
+               round(sum(energie_diesel_kwh) / 1e3) AS diesel_mwh,
+               round(sum(energie_solaire_kwh) / 1e3) AS solaire_mwh
+        FROM production_jour GROUP BY ALL ORDER BY ALL""").df()
+
+
+def style_graphique(g, titre, unite, ancre, ws, largeur=14.6, hauteur=8.2):
+    g.title, g.y_axis.title = titre, unite
+    g.width, g.height = largeur, hauteur
+    g.roundedCorners = False
+    g.title.overlay = g.y_axis.title.overlay = False
+    g.legend.position, g.legend.overlay = "b", False
+    g.x_axis.delete = g.y_axis.delete = False
+    g.y_axis.majorGridlines.spPr = GraphicalProperties(ln=LineProperties(solidFill="E6E6E6"))
+    g.x_axis.tickLblSkip = 2
+    g.y_axis.number_format = "#,##0"
+    g.x_axis.number_format = "0"
+    for s, couleur in zip(g.series, SERIES, strict=False):
+        if isinstance(g, LineChart):
+            s.graphicalProperties.line.solidFill = couleur
+            s.graphicalProperties.line.width = 28000
+            s.smooth = False
+        else:
+            s.graphicalProperties.solidFill = couleur
+            s.graphicalProperties.line.solidFill = BLANC
+    ws.add_chart(g, ancre)
+
+
+def feuille_series(wb, s, fin):
+    """Séries par année, en formules liées à la synthèse : elles alimentent les graphiques."""
+    ws = feuille(wb, "Séries", "Séries annuelles", "Calculées depuis la feuille Synthèse", 10, GRIS)
+    mines, annees = sorted(s.mine.unique()), range(s.annee.min(), s.annee.max() + 1)
+    noms = ["Année", *[f"{m} cuivre (t)" for m in mines], *[f"{m} heures/jour" for m in mines]]
+    entetes(ws, 4, [*noms, "Réseau (GWh)", "Diesel (GWh)", "Solaire (GWh)"])
+    existe = set(zip(s.mine, s.annee, strict=True))
+
+    def somme(col, i, mine=None):
+        filtre = f',Synthèse!$A$5:$A${fin},"{mine}"' if mine else ""
+        return f"SUMIFS(Synthèse!${col}$5:${col}${fin},Synthèse!$B$5:$B${fin},$A{i}{filtre})"
+
+    for i, an in enumerate(annees, 5):
+        ecrire(ws, f"A{i}", int(an), gras=True, fmt="0")
+        for k, mine in enumerate(mines):
+            if (mine, an) in existe:
+                ecrire(ws, f"{lettre(2 + k)}{i}", "=" + somme("E", i, mine), fmt="#,##0")
+                heures = f"={somme('F', i, mine)}/{somme('C', i, mine)}"
+                ecrire(ws, f"{lettre(5 + k)}{i}", heures, fmt="0.00")
+        for k, col in enumerate("GHI"):
+            ecrire(ws, f"{lettre(8 + k)}{i}", f"={somme(col, i)}/1000", fmt="#,##0.0")
+        for j in range(1, 11):
+            ws.cell(i, j).border = TRAIT
+    for j in range(1, 11):
+        ws.column_dimensions[lettre(j)].width = 16
+    ws.freeze_panes = "B5"
+    return ws, mines, 4 + len(annees)
