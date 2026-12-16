@@ -190,3 +190,54 @@ def creer_marche(rng):
 
 def coupure_annuelle(marche):
     return marche.groupby(marche.mois.dt.year).teneur_coupure_cu_pct.mean()
+
+
+def poids_exploration(t, annee):
+    """Biais d'observation : près des routes et des zones sûres d'abord."""
+    portee = 1200 + 260 * (annee - ANNEES[0])
+    return np.exp(-t.distance_route_m.to_numpy() / portee - 1.6 * t.insecurite.to_numpy())
+
+
+def points_dans_zones(rng, t, z):
+    h = PAS / 2
+    return (
+        t.x_m.to_numpy()[z] + rng.uniform(-h, h, len(z)),
+        t.y_m.to_numpy()[z] + rng.uniform(-h, h, len(z)),
+    )
+
+
+def creer_sols(rng, t, gis, n_an):
+    blocs = []
+    for an in ANNEES:
+        n = int(n_an * part_annee(an) / 365)
+        p = poids_exploration(t, an)
+        z = rng.choice(len(t), n, p=p / p.sum())
+        x, y = points_dans_zones(rng, t, z)
+        cu, co, toit, _ = minerai_au_point(x, y, gis)
+        # Une couverture épaisse ou un gisement profond masque le signal en surface
+        signal = np.exp(-t.couverture_m.to_numpy()[z] / 18 - np.nan_to_num(toit) / 140)
+        roche = t.code_roche.to_numpy()[z]
+        lot = rng.integers(0, 60, n)
+        biais = rng.normal(1, 0.04, 60)[lot]
+        ppm_cu = (FOND_CU[roche] * rng.lognormal(0, 0.45, n) + 900 * cu * signal) * biais
+        ppm_co = (FOND_CO[roche] * rng.lognormal(0, 0.5, n) + 1500 * co * signal) * biais
+        ppm_cu[rng.random(n) < 0.015] = np.nan  # analyses perdues
+        ppm_co[rng.random(n) < 0.02] = np.nan
+        blocs.append(
+            pd.DataFrame(
+                {
+                    "date_prelevement": dates_hasard(rng, an, n),
+                    "zone_id": z.astype("int32"),
+                    "x_m": x.round(1).astype("float32"),
+                    "y_m": y.round(1).astype("float32"),
+                    "profondeur_cm": rng.integers(15, 80, n).astype("int16"),
+                    "cuivre_ppm": ppm_cu.round(1).astype("float32"),
+                    "cobalt_ppm": ppm_co.round(1).astype("float32"),
+                    "ph_sol": rng.normal(5.6, 0.5, n).round(2).astype("float32"),
+                    "lot_laboratoire": (an * 100 + lot).astype("int32"),
+                }
+            )
+        )
+    s = pd.concat(blocs, ignore_index=True)
+    s.insert(0, "echantillon_id", np.arange(len(s), dtype="int32"))
+    return s
