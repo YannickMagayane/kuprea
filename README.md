@@ -34,7 +34,7 @@ Kuprea calls that last part **ghost ore**: copper lost because of electricity, n
 | How much capacity is lost? | 4.0%, 8.2% and 18.0% for the three mines |
 | Is the loss over when power returns? | No. Restarting adds 0.6 to 2.6 points of lost capacity |
 | Is diesel backup worth running? | Yes: about $1,070M of margin kept for $262M of extra energy cost, excluding equipment |
-| Is diesel worth it for poor rock? | No. At $0.80/kWh, the cut-off grade rises from 0.44% to 0.73% copper |
+| Is diesel worth it for poor rock? | No. At $0.80/kWh, the cut-off grade rises from 0.44% to 0.74% copper |
 | Is ghost ore large? | No, not here: about 0.01% of the profitable copper |
 | When could it matter? | With very variable grades, above 1% once 14% of capacity is lost |
 
@@ -47,19 +47,33 @@ The starting hypothesis, that ghost ore would be large, was **not** confirmed fo
 grade is 0.3% or 0.4%. It reaches 4.8% of the profitable copper with a 0.6% cut-off and 20% of
 capacity lost, assuming 35% fixed costs.
 
-**Predicting outages with machine learning** (South Africa, 2022 to 2024). Every day at 6 p.m., the
-model picks tomorrow's best 2-hour maintenance window, so that the stop falls during an outage.
-It is judged on later months.
+**Losses published in the DRC.** Ivanhoe Mines estimated that Kamoa-Kakula lost about 36,000 tonnes of
+copper to intermittent power in the first nine months of 2024, or 10.6% of potential output. Applied to
+the KD deposit, this loss turns 0.1% to 4.8% of the profitable copper into ghost ore, depending on the
+initial cut-off grade (0.4% to 0.7%).
 
-| Method | Outage hours covered, new areas | Outage hours covered, new utilities |
-|---|---|---|
-| Same time as yesterday | 0.23 | 0.18 |
-| Same day last month | 0.37 | 0.33 |
-| **Kuprea model** | **0.76** | **0.38** |
-| Best possible | 1.11 | 1.08 |
+**Predicting outages** (South Africa, October 2023 to March 2024). Every day at 6 p.m., the method picks
+tomorrow's best 2-hour maintenance window, so that the stop falls during an outage.
 
-The model doubles the best simple rule when it already knows the type of schedule. It **barely helps
-with a utility it has never seen**, so it must be retrained on the local grid.
+| Method | Outage hours covered per day |
+|---|---|
+| Same as yesterday | 0.24 |
+| Gradient boosting, on utilities it has never seen | 0.60 |
+| Same day of the month, last 12 months | 0.63 |
+| **Kuprea adaptive method** | **0.97** |
+| Best possible | 1.13 |
+
+The adaptive method follows 31 repetition rules and uses the one that worked best recently in each area.
+It needs no prior training. It cannot predict outages that follow no rhythm.
+
+## Dashboard and article
+
+- **Interactive dashboard**, in English and French: download `notebooks/tableau_de_bord.html` and open it
+  in a browser.
+- **Article** (preprint, not peer reviewed): [English](article/kuprea_en.pdf), [French](article/kuprea_fr.pdf).
+  To rebuild it: `uv run scripts/article.py --pdf` (requires LaTeX).
+
+![Kuprea dashboard](article/figures/dashboard_en.png)
 
 ## Analyse your own mine
 
@@ -104,6 +118,11 @@ The code, notebook and workbook are written in French.
 |---|---|
 | `notebooks/01_minerai_fantome.ipynb` | Full analysis, with method, originality and limitations |
 | `notebooks/02_donnees_reelles.ipynb` | Tests on a real deposit and real outage schedules |
+| `notebooks/03_tableau_de_bord.ipynb` | Checks the results and shows the dashboard |
+| `article/` | Article in English and French: LaTeX source, figures, bibliography |
+| `resultats/` | Aggregated results exported by notebooks 1 and 2 |
+| `scripts/article.py` | Builds the figures, numbers and PDFs of the article |
+| `scripts/tableau_de_bord.py` | Builds the dashboard |
 | `scripts/analyser_mine.py` | Analyses a mining company's file |
 | `scripts/prevision_coupures.py` | Outage prediction model |
 | `scripts/telecharger_reel.py` | Downloads the real data |

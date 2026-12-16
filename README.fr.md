@@ -33,12 +33,19 @@ Options : `--graine 42` (résultat reproductible), `--echelle 0.05` (version ré
 originalité et limites. Version à lire dans un navigateur : `01_minerai_fantome.html`.
 
 `notebooks/02_donnees_reelles.ipynb` : vrai gisement (KD, Arizona) et prévision de vrais délestages
-(Afrique du Sud). L'IA double la meilleure règle simple sur des zones nouvelles, mais n'apporte presque
-rien sur un distributeur jamais vu. Télécharger d'abord : `uv run scripts/telecharger_reel.py`.
+(Afrique du Sud). La méthode adaptative couvre
+0,97 h de coupure par jour, contre 0,63 h pour la meilleure règle simple et 1,13 h au maximum.
+Télécharger d'abord : `uv run scripts/telecharger_reel.py`.
 
 ```bash
 uv run --with jupyterlab jupyter lab notebooks/
 ```
+
+## Tableau de bord et article
+
+- Tableau de bord interactif : ouvrir `notebooks/tableau_de_bord.html` dans un navigateur.
+- Article (prépublication, non évaluée par des pairs) : [français](article/kuprea_fr.pdf),
+  [anglais](article/kuprea_en.pdf). Pour le recompiler : `uv run scripts/article.py --pdf` (LaTeX requis).
 
 ## Analyser sa propre mine
 
