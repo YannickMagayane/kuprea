@@ -637,3 +637,54 @@ def creer_base(sortie):
         noms = [*TRI, "production_jour", "resume_zone"]
         comptes = {n: con.execute(f"SELECT count(*) FROM {n}").fetchone()[0] for n in noms}
     return comptes
+
+
+def generer(sortie, graine=42, echelle=1.0):
+    rng = np.random.default_rng(graine)
+    brutes, dossier_verite = sortie / "brutes", sortie / "verite"
+    brutes.mkdir(parents=True, exist_ok=True)
+    dossier_verite.mkdir(parents=True, exist_ok=True)
+
+    t = creer_territoire(rng)
+    gis = creer_gisements(rng, t)
+    marche = creer_marche(rng)
+    sols = creer_sols(rng, t, gis, SOLS_AN * echelle)
+    forages, carottes, decisions = creer_forages(rng, t, gis, sols, marche, FORAGES_AN * echelle)
+    verite = creer_verite(t, gis, forages, decisions, marche)
+    zones = t.assign(type_roche=ROCHES[t.code_roche]).drop(columns="code_roche").round(2)
+    tables = {
+        "zones": zones,
+        "marche_mensuel": marche,
+        "echantillons_sol": sols,
+        "forages": forages,
+        "carottes": carottes,
+        "decisions": decisions,
+        "secours_electrique": pd.DataFrame(
+            SECOURS, columns=["mine", "type_secours", "annee_installation", "part_usine"]
+        ),
+    }
+    for nom, d in tables.items():
+        d.to_parquet(brutes / f"{nom}.parquet", index=False, compression="zstd")
+    verite.to_parquet(dossier_verite / "verite_zones.parquet", index=False)
+    gis.to_parquet(dossier_verite / "gisements.parquet", index=False)
+    del tables, sols, carottes
+
+    ecrire_exploitation(rng, brutes, marche, TRAJETS_JOUR * echelle)
+    comptes = creer_base(sortie)
+    ecrire_classeurs(sortie)
+    return comptes, verite
+
+
+if __name__ == "__main__":
+    a = argparse.ArgumentParser(description=__doc__)
+    a.add_argument("--graine", type=int, default=42)
+    a.add_argument("--echelle", type=float, default=1.0)
+    a.add_argument("--sortie", type=Path, default=Path(__file__).parents[1] / "donnees")
+    o = a.parse_args()
+    comptes, verite = generer(o.sortie, o.graine, o.echelle)
+    for nom, n in comptes.items():
+        print(f"{nom:18s} {n:>12,}")
+    print(f"{'TOTAL':18s} {sum(comptes.values()):>12,}")
+    print("\nZones abandonnées :", int(verite.annee_abandon.notna().sum()))
+    print("Faux stériles     :", int(verite.faux_sterile.sum()))
+    print(verite[verite.faux_sterile].cause.value_counts().to_string())
