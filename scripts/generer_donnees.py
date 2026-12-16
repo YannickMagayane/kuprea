@@ -390,3 +390,21 @@ def creer_verite(t, gis, forages, decisions, marche):
         default="forage_a_cote",
     )
     return v
+
+
+def simuler_coupures(rng, nj, pluie, intensite=1.0):
+    """Coupures de courant continues, de 20 minutes à 5 heures."""
+    coupe = np.zeros(nj * PAR_JOUR, bool)
+    for jour, nombre in enumerate(rng.poisson(intensite * np.where(pluie, 0.9, 0.4))):
+        for _ in range(nombre):
+            debut = jour * PAR_JOUR + rng.integers(0, PAR_JOUR)
+            coupe[debut : debut + int(rng.integers(20, 301) * PAR_JOUR / 1440)] = True
+    return coupe.reshape(nj, PAR_JOUR)
+
+
+def minutes_depuis_retour(coupe):
+    """Minutes écoulées depuis le retour du courant (infini si aucune coupure avant)."""
+    i = np.arange(coupe.size)
+    derniere = np.maximum.accumulate(np.where(coupe.ravel(), i, -1))
+    ecoule = np.where(derniere >= 0, (i - derniere) * 1440 / PAR_JOUR, np.inf)
+    return ecoule.reshape(coupe.shape)
