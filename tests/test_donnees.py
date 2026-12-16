@@ -90,3 +90,56 @@ def test_pile_pleine_detourne_les_camions():
     )
     assert accepte.tolist() == [True, True, False, False]
     assert (traite[0], ten[0], pile, metal) == (10.0, 2.0, 10.0, 20.0)
+
+
+def test_minutes_depuis_retour():
+    pas = 1440 / generer_donnees.PAR_JOUR
+    coupe = np.array([[False, True, True, False, False]])
+    assert minutes_depuis_retour(coupe).tolist() == [[np.inf, 0, 0, pas, 2 * pas]]
+
+
+def test_les_coupures_reduisent_la_production(jeu):
+    _, con, _, _ = jeu
+    for mine in MINES:
+        sans, avec = con.execute(f"""
+            SELECT avg(cuivre_produit_t) FILTER (heures_sans_courant = 0),
+                   avg(cuivre_produit_t) FILTER (heures_sans_courant >= 4)
+            FROM production_jour WHERE mine = '{mine}'""").fetchone()
+        assert avec < 0.96 * sans
+
+
+def test_liens_et_unicite(jeu):
+    _, con, _, _ = jeu
+    assert un(con, "SELECT count(*) FROM carottes ANTI JOIN forages USING (forage_id)") == 0
+    assert un(con, "SELECT count(*) FROM forages ANTI JOIN zones USING (zone_id)") == 0
+    assert un(con, "SELECT count(*) - count(DISTINCT zone_id) FROM decisions") == 0
+    assert un(con, "SELECT count(*) - count(DISTINCT forage_id) FROM forages") == 0
+
+
+def test_pendant_une_coupure_seul_le_secours_tourne(jeu):
+    _, con, _, _ = jeu
+    sans_secours = "coupure_courant AND mine = 'MINE_C' AND year(horodatage) < 2022"
+    assert un(con, f"SELECT sum(alimentation_t) FROM usine_minute WHERE {sans_secours}") == 0
+    reseau = "abs(energie_kwh - energie_diesel_kwh - energie_solaire_kwh)"
+    assert un(con, f"SELECT max({reseau}) FROM usine_minute WHERE coupure_courant") < 0.2
+    assert (
+        un(con, "SELECT max(energie_diesel_kwh) FROM usine_minute WHERE NOT coupure_courant") == 0
+    )
+    assert un(con, "SELECT sum(energie_diesel_kwh) FROM usine_minute WHERE mine = 'MINE_A'") > 0
+
+
+def test_solaire_seulement_le_jour_et_apres_installation(jeu):
+    _, con, _, _ = jeu
+    debut, matin, soir = con.execute("""
+        SELECT min(year(horodatage)), min(hour(horodatage)), max(hour(horodatage))
+        FROM usine_minute WHERE energie_solaire_kwh > 0""").fetchone()
+    assert debut == 2020
+    assert (matin, soir) >= (6, 17) and soir < 18
+
+
+def test_redemarrage_part_du_niveau_secouru():
+    coupe = np.array([[False, True, False, False]])
+    marche, perturbe = regime_usine(coupe, np.full((1, 4), 0.4))
+    assert marche[0, 0] == 1 and marche[0, 1] == 0.4
+    assert 0.4 < marche[0, 2] < marche[0, 3] <= 1
+    assert perturbe[0, 1] == 0 and 0 < perturbe[0, 2] < 0.6
