@@ -63,8 +63,8 @@ ul{margin:8px 0 0;padding-left:20px}li{margin-bottom:6px;max-width:80ch}
 
 <h2 data-t="h_prev"></h2><p class="sous" data-t="p_prev"></p>
 <div class="deux">
-  <div class="carte"><div class="barre"><h3 data-t="c_methodes"></h3><select id="controle" data-label="c_periode"></select></div><div class="graphe" id="g_methodes"></div><details><summary data-t="tableau"></summary><div class="defile" id="t_methodes"></div></details></div>
-  <div class="carte"><div class="barre"><h3 data-t="c_distrib"></h3><select id="distributeur" data-label="c_choix"></select></div><div class="graphe" id="g_distrib"></div><details><summary data-t="tableau"></summary><div class="defile" id="t_distrib"></div></details></div>
+  <div class="carte"><div class="barre"><h3 data-t="c_methodes"></h3><select id="controle" data-label="c_periode"></select></div><p class="sous" data-t="n_methodes"></p><div class="graphe" id="g_methodes"></div><details><summary data-t="tableau"></summary><div class="defile" id="t_methodes"></div></details></div>
+  <div class="carte"><div class="barre"><h3 data-t="c_distrib"></h3><select id="distributeur" data-label="c_choix"></select></div><p class="sous" data-t="n_distrib"></p><div class="graphe" id="g_distrib"></div><details><summary data-t="tableau"></summary><div class="defile" id="t_distrib"></div></details></div>
 </div>
 
 <h2 data-t="h_sim"></h2><p class="sous" data-t="p_sim"></p>
@@ -87,7 +87,7 @@ const T={fr:{
 titre:"Kuprea : le coût caché des coupures de courant dans les mines de cuivre",
 chapeau:"Résultats des notebooks 01 et 02. Chaque section indique si ses données sont réelles ou simulées.",
 reel:"Données réelles",simule:"Données simulées",
-k1:"de la production possible perdue à Kamoa-Kakula, janvier à septembre 2024 (chiffres publiés par Ivanhoe Mines)",
+k1:"de capacité perdue à cause du courant, selon la mine et l'année, d'après les chiffres publiés par Kamoa-Kakula, KCC et Kinsevere (RDC)",
 k2:"du maximum possible atteint par l'IA pour placer la maintenance pendant une coupure",
 k3:"de coupure couverte en plus par jour, par rapport à la meilleure règle simple",
 k4:"du cuivre rentable devient fantôme dans les trois mines simulées (35 % de coûts fixes)",
@@ -101,17 +101,17 @@ avis_haut:"Seuil supérieur à la teneur maximale du gisement (1,83 %) : rien n'
 avis_ok:"Valable seulement si l'usine limite la production.",
 h_prev:"Prévoir les coupures pour placer la maintenance",
 p_prev:"Chaque jour à 18 h, il faut choisir 2 heures de maintenance pour le lendemain. Plus elles tombent pendant une coupure, moins elles coûtent. Données réelles : délestages programmés en Afrique du Sud.",
-c_methodes:"Heures de coupure couvertes par jour",c_distrib:"Par distributeur, examen, 2 h",c_periode:"Période et durée",c_choix:"Distributeur",
+c_methodes:"Toutes les zones : quelle méthode choisit le mieux ?",n_methodes:"Heures de coupure couvertes par jour, en moyenne sur toutes les zones. Plus la barre est longue, mieux c'est.",c_distrib:"Le résultat par ville ou compagnie d'électricité",n_distrib:"Chaque distributeur d'électricité sud-africain a son propre rythme de coupures. Arrêt de 2 h, octobre 2023 à mars 2024.",c_periode:"Période et durée",c_choix:"Distributeur d'électricité",
 h_sim:"Trois mines simulées, 2006 à 2026",p_sim:"Mines A, B et C sont fictives. Ces graphiques vérifient la méthode de mesure ; ils ne décrivent aucune mine réelle.",
 c_perte:"Capacité perdue (% du normal)",c_annees:"Heures sans réseau par jour",c_reprise:"Après le retour du courant",c_energie:"Secours : marge maintenue et surcoût (M$)",
 debit:"Débit",recuperation:"Récupération",axe_min:"minutes après le retour du courant",axe_debit:"% du débit normal",axe_recup:"points d'écart",axe_h:"heures par jour",
 marge:"marge maintenue",surcout:"surcoût d'énergie",tableau:"Voir les valeurs",h_lim:"Ce que ces résultats ne prouvent pas",
-limites:["Aucune mine réelle n'a encore fourni ses données.","Les coupures sud-africaines suivent un calendrier. Des pannes sans rythme resteraient imprévisibles, et rien ne prouve encore que les coupures de RDC ont un rythme régulier.","Appliquer la perte de Kamoa-Kakula au gisement KD est un scénario : la roche de ces deux sites est différente.","Le redémarrage et la part de secours des mines simulées ont été placés dans le simulateur. Les retrouver n'est pas une découverte."]
+limites:["Aucune mine réelle n'a encore fourni ses données.","Les coupures sud-africaines suivent un calendrier. Des pannes sans rythme resteraient imprévisibles, et rien ne prouve encore que les coupures de RDC ont un rythme régulier.","Appliquer les pertes de Kamoa-Kakula, KCC et Kinsevere au gisement KD est un scénario : leur roche est différente, et chaque société mesure sa perte à sa façon.","Le redémarrage et la part de secours des mines simulées ont été placés dans le simulateur. Les retrouver n'est pas une découverte."]
 },en:{
 titre:"Kuprea: the hidden cost of power outages in copper mines",
 chapeau:"Results from notebooks 01 and 02. Each section states whether its data are real or simulated.",
 reel:"Real data",simule:"Simulated data",
-k1:"of potential output lost at Kamoa-Kakula, January to September 2024 (figures published by Ivanhoe Mines)",
+k1:"of capacity lost to power problems, depending on mine and year, from figures published by Kamoa-Kakula, KCC and Kinsevere (DRC)",
 k2:"of the best possible result reached by the AI when placing maintenance during an outage",
 k3:"more outage time covered per day than with the best simple rule",
 k4:"of profitable copper becomes ghost ore in the three simulated mines (35% fixed costs)",
@@ -125,18 +125,18 @@ avis_haut:"Cut-off above the highest grade of the deposit (1.83%): nothing is pr
 avis_ok:"Only valid if the plant limits production.",
 h_prev:"Predict outages to place maintenance",
 p_prev:"Every day at 6 p.m., a 2-hour maintenance window must be chosen for the next day. The more it falls during an outage, the less it costs. Real data: scheduled load shedding in South Africa.",
-c_methodes:"Outage hours covered per day",c_distrib:"By utility, test period, 2 h",c_periode:"Period and duration",c_choix:"Utility",
+c_methodes:"All areas: which method chooses best?",n_methodes:"Outage hours covered per day, averaged over all areas. A longer bar is better.",c_distrib:"Result by city or power company",n_distrib:"Each South African electricity supplier has its own outage rhythm. 2-hour stop, October 2023 to March 2024.",c_periode:"Period and duration",c_choix:"Electricity supplier",
 h_sim:"Three simulated mines, 2006 to 2026",p_sim:"Mines A, B and C are fictional. These charts check the measurement method; they do not describe any real mine.",
 c_perte:"Capacity lost (% of normal)",c_annees:"Hours without grid power per day",c_reprise:"After power returns",c_energie:"Backup: margin kept and extra cost (US$ M)",
 debit:"Throughput",recuperation:"Recovery",axe_min:"minutes after power returns",axe_debit:"% of normal throughput",axe_recup:"points from normal",axe_h:"hours per day",
 marge:"margin kept",surcout:"extra energy cost",tableau:"Show values",h_lim:"What these results do not prove",
-limites:["No real mine has provided its data yet.","South African outages follow a schedule. Failures without any rhythm would remain unpredictable, and nothing yet proves that outages in the DRC follow a regular rhythm.","Applying the Kamoa-Kakula loss to the KD deposit is a scenario: the rock at these two sites is different.","The restart delay and backup share of the simulated mines were built into the simulator. Finding them again is not a discovery."]
+limites:["No real mine has provided its data yet.","South African outages follow a schedule. Failures without any rhythm would remain unpredictable, and nothing yet proves that outages in the DRC follow a regular rhythm.","Applying the losses of Kamoa-Kakula, KCC and Kinsevere to the KD deposit is a scenario: their rock is different, and each company measures its loss in its own way.","The restart delay and backup share of the simulated mines were built into the simulator. Finding them again is not a discovery."]
 }};
 // Noms des données (en français dans les fichiers) affichés en anglais
-const EN={"Au hasard":"Random","Comme hier":"Same as yesterday","Même jour de la semaine":"Same weekday",[REGLE]:"Same day of month (12 months)",[KUPREA]:"Kuprea (adaptive)",[MAX]:"Best possible",[BOOST]:"Boosting (other utilities)",
-"examen, 2 h":"Test, Oct 2023 to Mar 2024, 2 h","janvier à septembre 2023, 2 h":"January to September 2023, 2 h","examen, 4 h":"Test, Oct 2023 to Mar 2024, 4 h",
-"pendant la coupure":"during the outage","au redémarrage":"during restart","cuivre mal récupéré":"copper poorly recovered","aucun secours":"no backup","diesel":"diesel","diesel + solaire":"diesel + solar","methode":"method","distributeur":"utility","calendriers":"schedules","mine":"mine","total":"total"};
-const FR={"examen, 2 h":"Examen, oct. 2023 à mars 2024, 2 h","janvier à septembre 2023, 2 h":"Janvier à septembre 2023, 2 h","examen, 4 h":"Examen, oct. 2023 à mars 2024, 4 h"};
+const EN={"Au hasard":"Random","Comme hier":"Same as yesterday","Même jour de la semaine":"Same weekday",[REGLE]:"Same day of month (12 months)",[KUPREA]:"Kuprea (adaptive)",[MAX]:"Best possible",[BOOST]:"Standard AI (boosting)",
+"test, 2 h":"Oct 2023 to Mar 2024, 2 h stop","janvier à septembre 2023, 2 h":"Jan to Sep 2023, 2 h stop","test, 4 h":"Oct 2023 to Mar 2024, 4 h stop",
+"pendant la coupure":"during the outage","au redémarrage":"during restart","cuivre mal récupéré":"copper poorly recovered","aucun secours":"no backup","diesel":"diesel","diesel + solaire":"diesel + solar","methode":"method","distributeur":"electricity supplier","Eskom (clients directs)":"Eskom (direct customers)","calendriers":"schedules","mine":"mine","total":"total"};
+const FR={[BOOST]:"IA classique (boosting)",methode:"méthode",distributeur:"distributeur d'électricité","test, 2 h":"Oct. 2023 à mars 2024, arrêt de 2 h","janvier à septembre 2023, 2 h":"Janv. à sept. 2023, arrêt de 2 h","test, 4 h":"Oct. 2023 à mars 2024, arrêt de 4 h"};
 let langue=new URLSearchParams(location.search).get("lang")==="en"?"en":"fr", mesure="debit";
 const t=k=>T[langue][k], nom=k=>(langue==="en"?EN[k]:FR[k])??k;
 const n=(x,d=2)=>x==null?"–":x.toLocaleString(langue,{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -144,6 +144,7 @@ const pc=(x,d=1)=>n(x,d)+(langue==="fr"?" %":"%");
 const $=id=>document.getElementById(id);
 
 const ref=S.reference, KD=R.kd, perteRdc=k=>KD.scenario_rdc.find(x=>x["perte publiée"]===k)["capacité perdue (%)"];
+const SITES=[...new Set(KD.scenario_rdc.map(x=>x["perte publiée"]))], PERTES=SITES.map(perteRdc);
 const BASE={perte:perteRdc("Kamoa-Kakula 2024"),fixe:35,prix:ref.prix,cout:ref.cout,recup:100*ref.recuperation,diesel:0};
 const etat={...BASE};
 const CURSEURS=[["perte",0,60,.1,x=>pc(x)],["fixe",0,80,1,x=>pc(x,0)],["prix",4000,16000,50,x=>n(x,0)+" $/t"],["cout",15,120,.5,x=>n(x,1)+" $/t"],["recup",50,98,.5,x=>pc(x)],["diesel",0,30,.5,x=>n(x,1)+" $/t"]];
@@ -161,9 +162,9 @@ const mise=(x,y,plus={})=>({margin:{l:54,r:14,t:10,b:46},paper_bgcolor:"rgba(0,0
 function tableau(id,lignes,cols,d=2){$(id).innerHTML="<table><thead><tr>"+cols.map(c=>`<th scope="col">${nom(c)}</th>`).join("")+"</tr></thead><tbody>"+lignes.map(l=>"<tr>"+cols.map(c=>`<td>${typeof l[c]==="number"?n(l[c],Number.isInteger(l[c])?0:d):nom(l[c]??"–")}</td>`).join("")+"</tr>").join("")+"</tbody></table>"}
 
 function chiffres(){const f=S.minerai_fantome.find(x=>x["coûts fixes"]==="35%")["part du cuivre rentable (%)"];
- const c=[[pc(BASE.perte),"k1",1],[pc(100*P.moyennes[KUPREA]/P.moyennes[MAX],0),"k2",1],["+"+n(60*P.gain,0)+" min","k3",1],[pc(f,2),"k4",0]];
+ const c=[[n(Math.min(...PERTES),0)+"–"+pc(Math.max(...PERTES),0),"k1",1],[pc(100*P.moyennes[KUPREA]/P.moyennes[MAX],0),"k2",1],["+"+n(60*P.gain,0)+" min","k3",1],[pc(f,2),"k4",0]];
  $("chiffres").innerHTML=c.map(([v,k,r])=>`<div><div class="valeur">${v}</div><p>${t(k)}</p><span class="origine ${r?"reel":"simule"}">${t(r?"reel":"simule")}</span></div>`).join("")}
-function curseurs(){$("scenarios").innerHTML=[["Kamoa-Kakula 2024"],["Katanga Mining 2012"]].map(([k])=>`<button data-s="${k}" aria-pressed="${Math.abs(etat.perte-perteRdc(k))<.06}">${k}</button>`).join("");
+function curseurs(){$("scenarios").innerHTML=SITES.map(k=>`<button data-s="${k}" aria-pressed="${Math.abs(etat.perte-perteRdc(k))<.005}">${k}</button>`).join("");
  $("curseurs").innerHTML=CURSEURS.map(([k,a,b,p,f])=>`<label><span>${t(k)}<output id="o_${k}">${f(etat[k])}</output></span><input type="range" id="${k}" min="${a}" max="${b}" step="${p}" value="${etat[k]}"></label>`).join("")}
 function simulateur(){const r=calcul(etat),H=KD.histogramme,max=Math.max(...H.mt)*1.12;
  $("bilan").innerHTML=[["stable",pc(r.stable,2)],["vrai",pc(r.vrai,2)],["hausse",pc(r.hausse)],["fantome",r.fantome==null?"–":pc(r.fantome)]].map(([k,v])=>`<div><div class="valeur">${v}</div><p>${t(k)}</p></div>`).join("");
@@ -173,7 +174,7 @@ function simulateur(){const r=calcul(etat),H=KD.histogramme,max=Math.max(...H.mt
   annotations:[{x:r.vrai,y:max*.97,text:t("zone"),showarrow:false,xanchor:"left",xshift:6,font:{color:ENCRE}}]}}),CONF);
  $("avis").innerHTML=`<p class="avis">${t(r.stable>1.83?"avis_haut":r.stable<.3?"avis_bas":"avis_ok")}</p>`;
  CURSEURS.forEach(([k,,,,f])=>{$("o_"+k).textContent=f(etat[k])});
- document.querySelectorAll("[data-s]").forEach(b=>b.setAttribute("aria-pressed",Math.abs(etat.perte-perteRdc(b.dataset.s))<.06))}
+ document.querySelectorAll("[data-s]").forEach(b=>b.setAttribute("aria-pressed",Math.abs(etat.perte-perteRdc(b.dataset.s))<.005))}
 const couleur=k=>k===KUPREA?BLEU:GRIS;
 function barres(id,paires,ic){const p=paires.filter(([,v])=>v!=null).sort((a,b)=>a[1]-b[1]);
  const haut=p.map(([k,v])=>ic?ic[k][1]:v),xmax=Math.max(...haut)*1.17;
@@ -181,8 +182,8 @@ function barres(id,paires,ic){const p=paires.filter(([,v])=>v!=null).sort((a,b)=
   error_x:ic?{type:"data",symmetric:false,array:p.map(([k,v])=>ic[k][1]-v),arrayminus:p.map(([k,v])=>v-ic[k][0]),color:"#5b6670",thickness:1.5,width:3}:{visible:false}}],
   mise(t("axe_h"),"",{yaxis:{automargin:true,title:{text:""}},xaxis:{range:[0,xmax]},autre:{showlegend:false,annotations:p.map(([k,v],i)=>({x:haut[i],y:nom(k),text:n(v)+" h",showarrow:false,xanchor:"left",xshift:5,font:{color:ENCRE}}))}}),CONF)}
 function prevision(){const c=$("controle").value;
- barres("g_methodes",P.controles.map(l=>[l.methode,l[c]]),c==="examen, 2 h"?P.intervalles:null);
- tableau("t_methodes",P.controles,["methode","examen, 2 h","janvier à septembre 2023, 2 h","examen, 4 h"]);
+ barres("g_methodes",P.controles.map(l=>[l.methode,l[c]]),c==="test, 2 h"?P.intervalles:null);
+ tableau("t_methodes",P.controles,["methode","test, 2 h","janvier à septembre 2023, 2 h","test, 4 h"]);
  const l=P.par_distributeur.find(x=>x.distributeur===$("distributeur").value),m=Object.keys(P.moyennes);
  barres("g_distrib",m.map(k=>[k,l[k]]));tableau("t_distrib",P.par_distributeur,["distributeur","calendriers",...m])}
 const MINES=["MINE_A","MINE_B","MINE_C"],CM=[BLEU,ORANGE,VERT],nm=m=>m.replace("MINE_","Mine ");
@@ -208,7 +209,7 @@ function tout(){document.documentElement.lang=langue;document.title=t("titre");
  document.querySelectorAll("[data-t]").forEach(e=>{e.textContent=t(e.dataset.t)});
  document.querySelectorAll("[data-langue]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.langue===langue));
  $("limites").innerHTML=t("limites").map(x=>`<li>${x}</li>`).join("");
- options("controle",["examen, 2 h","janvier à septembre 2023, 2 h","examen, 4 h"]);options("distributeur",P.par_distributeur.map(l=>l.distributeur));
+ options("controle",["test, 2 h","janvier à septembre 2023, 2 h","test, 4 h"]);options("distributeur",P.par_distributeur.map(l=>l.distributeur));
  chiffres();curseurs();simulateur();prevision();simulation()}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.langue){langue=b.dataset.langue;tout()}
