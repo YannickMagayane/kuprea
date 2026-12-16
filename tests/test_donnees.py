@@ -53,3 +53,19 @@ def test_un_camion_ne_fait_pas_deux_trajets_a_la_fois():
     fin = c.horodatage + pd.to_timedelta(c.duree_min, unit="min")
     suivant = c.groupby("camion_id").horodatage.shift(-1)
     assert (fin > suivant).mean() < 0.0005
+
+
+def test_la_verite_reste_hors_de_la_base(jeu):
+    _, con, _, _ = jeu
+    colonnes = {r[0] for r in con.execute("SELECT column_name FROM duckdb_columns()").fetchall()}
+    assert not colonnes & {"faux_sterile", "cu_vrai_pct", "cause", "rentable_aujourdhui"}
+
+
+def test_periode_et_activite_quotidienne(jeu):
+    _, con, _, _ = jeu
+    for mine, debut in MINES.items():
+        attendu = (FIN - pd.Timestamp(f"{debut}-01-01")).days + 1
+        requete = f"SELECT count(*) FROM production_jour WHERE mine = '{mine}'"
+        assert un(con, requete) == attendu
+    assert pd.Timestamp(un(con, "SELECT max(jour) FROM production_jour")) == FIN
+    assert pd.Timestamp(un(con, "SELECT max(date_forage) FROM forages")) <= FIN
