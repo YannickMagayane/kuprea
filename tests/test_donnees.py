@@ -69,3 +69,24 @@ def test_periode_et_activite_quotidienne(jeu):
         assert un(con, requete) == attendu
     assert pd.Timestamp(un(con, "SELECT max(jour) FROM production_jour")) == FIN
     assert pd.Timestamp(un(con, "SELECT max(date_forage) FROM forages")) <= FIN
+
+
+def test_bilan_de_masse_avec_pile(jeu):
+    """Tout ce qui entre à l'usine est traité ou attend dans une pile de taille limitée."""
+    _, con, _, _ = jeu
+    mini, maxi = con.execute("""
+        SELECT min(pile), max(pile) FROM (
+            SELECT sum(coalesce(tonnes_usine, 0) - alimentation_t)
+                   OVER (PARTITION BY mine ORDER BY jour) AS pile
+            FROM production_jour)""").fetchone()
+    assert mini > -1
+    assert maxi <= PILE_JOURS * CAPACITE_PAR_TRAJET * TRAJETS_JOUR * 0.05 + 1
+
+
+def test_pile_pleine_detourne_les_camions():
+    tonnes, teneur = np.full(4, 10.0), np.array([1.0, 3.0, 2.0, 2.0])
+    accepte, traite, ten, (pile, metal) = alimenter_usine(
+        tonnes, teneur, np.zeros(4, int), np.ones(4, bool), np.array([10.0]), 10.0, (0.0, 0.0)
+    )
+    assert accepte.tolist() == [True, True, False, False]
+    assert (traite[0], ten[0], pile, metal) == (10.0, 2.0, 10.0, 20.0)
