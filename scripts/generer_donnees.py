@@ -439,3 +439,28 @@ def regime_usine(coupe, secours):
     marche = np.where(coupe, secours, remontee)
     perturbe = np.where(coupe, 0.0, (1 - avant) * np.exp(-ecoule / TAU_REPRISE_MIN))
     return marche, perturbe
+
+
+def alimenter_usine(tonnes, teneur, rep, candidat, capacite, pile_max, stock):
+    """File d'attente camions -> pile -> usine, jour par jour.
+
+    Un camion est détourné quand la pile est pleine. La pile est supposée bien mélangée.
+    Renvoie les camions acceptés, les tonnes et la teneur traitées par jour, et la pile finale
+    (tonnes, métal en t.%).
+    """
+    accepte = np.zeros(len(tonnes), bool)
+    traite, ten_jour = np.zeros(len(capacite)), np.zeros(len(capacite))
+    limites = np.searchsorted(rep, np.arange(len(capacite) + 1))
+    pile, metal = stock
+    for j, cap in enumerate(capacite):
+        idx = np.arange(limites[j], limites[j + 1])
+        idx = idx[candidat[idx]]
+        idx = idx[pile + np.cumsum(tonnes[idx]) <= pile_max + cap]
+        accepte[idx] = True
+        pile += tonnes[idx].sum()
+        metal += (tonnes[idx] * teneur[idx]).sum()
+        traite[j] = min(pile, cap)
+        ten_jour[j] = metal / pile if pile > 0 else 0.0
+        pile -= traite[j]
+        metal -= traite[j] * ten_jour[j]
+    return accepte, traite, ten_jour, (pile, metal)
