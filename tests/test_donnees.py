@@ -143,3 +143,34 @@ def test_redemarrage_part_du_niveau_secouru():
     assert marche[0, 0] == 1 and marche[0, 1] == 0.4
     assert 0.4 < marche[0, 2] < marche[0, 3] <= 1
     assert perturbe[0, 1] == 0 and 0 < perturbe[0, 2] < 0.6
+
+
+def test_causes_coherentes(jeu):
+    _, _, _, verite = jeu
+    assert verite.faux_sterile.any()
+    assert ((verite.cause == "aucune") == ~verite.faux_sterile).all()
+    assert verite.loc[verite.faux_sterile, "annee_abandon"].notna().all()
+
+
+def test_meme_graine_meme_resultat(jeu, tmp_path):
+    _, _, comptes, verite = jeu
+    comptes2, verite2 = generer(tmp_path, graine=7, echelle=0.05)
+    assert comptes2 == comptes
+    pd.testing.assert_frame_equal(verite, verite2)
+
+
+def test_modele_import_excel_et_csv_identiques(jeu):
+    sortie, _, _, _ = jeu
+    d = sortie / "modele_import"
+    excel = pd.read_excel(d / "modele_kuprea.xlsx", sheet_name="donnees")
+    csv = pd.read_csv(d / "modele_kuprea.csv", parse_dates=["date"])
+    pd.testing.assert_frame_equal(excel, csv, check_dtype=False)
+
+
+def test_classeur_complet_et_synthese_exacte(jeu):
+    sortie, con, _, _ = jeu
+    feuilles = pd.read_excel(sortie / "apercu_kuprea.xlsx", sheet_name=None, header=None)
+    assert {"Accueil", "Tableau de bord", "Synthèse", "Simulateur"} <= set(feuilles)
+    cuivre = pd.to_numeric(feuilles["Synthèse"].iloc[4:, 4]).sum()
+    attendu = un(con, "SELECT sum(cuivre_produit_t) FROM production_jour")
+    assert cuivre == pytest.approx(attendu, rel=1e-3)
