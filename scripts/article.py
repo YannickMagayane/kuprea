@@ -212,6 +212,9 @@ def chiffres(s, r, langue):
     ctrl = {x["methode"]: x for x in p["controles"]}
     val = {x["methode"]: x for x in p["valeur"]}
     redem = {k: x["au redémarrage"] + x["cuivre mal récupéré"] for k, x in perte.items()}
+    # Lien entre les deux parties : les heures gagnées réduisent la capacité perdue
+    heures = val[KUPREA]["heures sauvées par an"] - val[REGLE]["heures sauvées par an"]
+    disponible = 1 - sc["Kamoa-Kakula", "35%"]["capacité perdue (%)"] / 100 + heures / 8760
     autre, quatre = "janvier à septembre 2023, 2 h", "examen, 4 h"
     c = {
         "LignesTotal": n(sum(s["lignes"].values()) / 1e6, 1),
@@ -240,7 +243,8 @@ def chiffres(s, r, langue):
         "Gain": n(p["gain"]), "GainBas": n(p["gain_ic"][0]), "GainHaut": n(p["gain_ic"][1]),
         "AutreKuprea": n(ctrl[KUPREA][autre]), "AutreRegle": n(ctrl[REGLE][autre]), "AutreMaxi": n(ctrl[MAXIMUM][autre]),
         "QuatreKuprea": n(ctrl[KUPREA][quatre]), "QuatreRegle": n(ctrl[REGLE][quatre]), "QuatreMaxi": n(ctrl[MAXIMUM][quatre]),
-        "HeuresGagnees": n(val[KUPREA]["heures sauvées par an"] - val[REGLE]["heures sauvées par an"], 0),
+        "HeuresGagnees": n(heures, 0), "PointsGagnes": n(100 * heures / 8760, 1),
+        "HausseApres": n(35 * (1 / disponible - 1), 1), "TroisMois": n(p["historique"]["3"]),
         "CuivreGagne": n(round(val[KUPREA]["cuivre contenu (t/an)"] - val[REGLE]["cuivre contenu (t/an)"], -2), 0),
     }  # fmt: skip
     lignes = [f"\\newcommand{{\\r{cle}}}{{{v}}}" for cle, v in c.items()]
