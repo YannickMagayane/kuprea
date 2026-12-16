@@ -241,3 +241,105 @@ def creer_sols(rng, t, gis, n_an):
     s = pd.concat(blocs, ignore_index=True)
     s.insert(0, "echantillon_id", np.arange(len(s), dtype="int32"))
     return s
+
+
+def meilleur_composite(teneur, trou, n_trous):
+    """Meilleure moyenne sur 6 m consécutifs dans chaque trou."""
+    cumul = np.concatenate([[0], np.cumsum(teneur)])
+    moyenne = (cumul[COMPOSITE:] - cumul[:-COMPOSITE]) / COMPOSITE
+    meme_trou = trou[: len(moyenne)] == trou[COMPOSITE - 1 :]
+    resultat = np.zeros(n_trous)
+    np.maximum.at(resultat, trou[: len(moyenne)][meme_trou], moyenne[meme_trou])
+    return resultat
+
+
+def creer_forages(rng, t, gis, sols, marche, n_an):
+    """Simule ciblage, carottage, résultat et abandon, année par année."""
+    coupure = coupure_annuelle(marche)
+    fond = FOND_CU[t.code_roche]
+    roche_zone = t.code_roche.to_numpy()
+    annee_sol = sols.date_prelevement.dt.year.to_numpy()
+    somme, compte = np.zeros(len(t)), np.zeros(len(t))
+    ouverte = np.ones(len(t), bool)  # ni découverte ni abandonnée
+    n_trous = np.zeros(len(t), int)
+    colliers, carottes, decisions = [], [], []
+    id0 = 0
+    for an in ANNEES:
+        n = int(n_an * part_annee(an) / 365)
+        s = sols[(annee_sol == an) & sols.cuivre_ppm.notna()]
+        np.add.at(somme, s.zone_id.to_numpy(), np.log(s.cuivre_ppm.to_numpy(dtype=float)))
+        np.add.at(compte, s.zone_id.to_numpy(), 1)
+        anomalie = np.where(compte > 0, somme / np.maximum(compte, 1) - np.log(fond), 0)
+        p = np.exp(1.5 * anomalie.clip(-1, 3)) * poids_exploration(t, an) * ouverte * (compte > 0)
+        z = rng.choice(len(t), n, p=p / p.sum())
+        x, y = points_dans_zones(rng, t, z)
+        nb = np.ceil(rng.lognormal(5.05, 0.45, n).clip(45, 520) / INTERVALLE).astype(int)
+        prof = nb * INTERVALLE
+        cu, co, toit, ep = minerai_au_point(x, y, gis)
+        ids = np.arange(id0, id0 + n, dtype="int32")
+        id0 += n
+
+        trou = np.repeat(np.arange(n), nb)
+        de = (np.arange(len(trou)) - np.repeat(np.cumsum(nb) - nb, nb)) * INTERVALLE
+        milieu = de + INTERVALLE / 2
+        dedans = (milieu >= toit[trou]) & (milieu <= (toit + ep)[trou])
+        bruit = rng.lognormal(0, 0.28, len(trou))
+        roche = roche_zone[z][trou]
+        a_cu = np.where(dedans, cu[trou], FOND_CU[roche] / 1e4) * bruit
+        a_co = np.where(dedans, co[trou], FOND_CO[roche] / 1e4) * bruit
+        meilleur = meilleur_composite(a_cu, trou, n)
+        succes = meilleur >= coupure[an]
+
+        colliers.append(
+            pd.DataFrame(
+                {
+                    "forage_id": ids,
+                    "date_forage": dates_hasard(rng, an, n),
+                    "zone_id": z.astype("int32"),
+                    "x_m": x.round(1).astype("float32"),
+                    "y_m": y.round(1).astype("float32"),
+                    "profondeur_m": prof.astype("float32"),
+                    "cout_usd": (prof * rng.normal(185, 18, n) * 1.02 ** (an - ANNEES[0])).round(0),
+                    "meilleur_composite_cu_pct": meilleur.round(4),
+                    "coupure_annee_cu_pct": round(float(coupure[an]), 4),
+                    "resultat": np.where(succes, "mineralise", "sterile"),
+                }
+            )
+        )
+        a_cu[rng.random(len(trou)) < 0.01] = np.nan
+        carottes.append(
+            pd.DataFrame(
+                {
+                    "forage_id": ids[trou],
+                    "de_m": de.astype("float32"),
+                    "a_m": (de + INTERVALLE).astype("float32"),
+                    "cuivre_pct": a_cu.round(4).astype("float32"),
+                    "cobalt_pct": a_co.round(4).astype("float32"),
+                    "recuperation_carotte_pct": rng.normal(93, 5, len(trou))
+                    .clip(40, 100)
+                    .round(1)
+                    .astype("float32"),
+                }
+            )
+        )
+
+        np.add.at(n_trous, z, 1)
+        trouve = np.unique(z[succes])
+        echec = np.setdiff1d(np.unique(z), trouve)
+        # Plus il y a de trous stériles, plus l'abandon est probable
+        abandon = echec[rng.random(len(echec)) < 1 - 0.45 ** n_trous[echec]]
+        ouverte[trouve] = False
+        ouverte[abandon] = False
+        for zones, nom in ((trouve, "decouverte"), (abandon, "abandon")):
+            decisions.append(
+                pd.DataFrame(
+                    {
+                        "zone_id": zones.astype("int32"),
+                        "annee": np.int16(an),
+                        "decision": nom,
+                        "nombre_forages": n_trous[zones].astype("int16"),
+                        "coupure_annee_cu_pct": round(float(coupure[an]), 4),
+                    }
+                )
+            )
+    return tuple(pd.concat(v, ignore_index=True) for v in (colliers, carottes, decisions))
