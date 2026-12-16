@@ -64,7 +64,7 @@ tomorrow's best 2-hour maintenance window, so that the stop falls during an outa
 | Best possible | 1.13 |
 
 The adaptive method follows 31 repetition rules and uses the one that worked best recently in each area.
-It needs no prior training. It cannot predict outages that follow no rhythm.
+It needs about three months of local outage history, but no data from other utilities. It cannot predict outages that follow no rhythm.
 
 ## Dashboard and article
 
